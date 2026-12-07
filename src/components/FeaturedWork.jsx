@@ -1,0 +1,88 @@
+import { Link } from 'react-router-dom'
+import { motion } from 'framer-motion'
+import ActionButton from './ActionButton'
+import { PROJECTS } from '../data/projects'
+import './FeaturedWork.css'
+
+export default function FeaturedWork() {
+  return (
+    <section className="featured-work">
+      <div className="container">
+        <div className="featured-work__header">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="eyebrow featured-work__eyebrow">
+              [ SELECTED WORK — 2024/26 ]
+            </span>
+            <h2 className="display-section">
+              Featured work<span className="accent-dot">.</span>
+            </h2>
+          </motion.div>
+
+          <motion.div
+            className="featured-work__header-right"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <p className="featured-work__sub">
+              Identity systems, product launches and motion-first websites for
+              founders who refuse to blend in.
+            </p>
+            <ActionButton to="/work" variant="dark">
+              ALL WORK
+            </ActionButton>
+          </motion.div>
+        </div>
+
+        <div className="bento-work-grid">
+          {PROJECTS.map((project, index) => (
+            <motion.article
+              key={project.slug}
+              className={`work-card work-card--${project.layout}`}
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{
+                duration: 0.75,
+                delay: (index % 2) * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+            >
+              <Link to={`/work/${project.slug}`} className="work-card__link">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="work-card__img"
+                  loading="lazy"
+                />
+                <div className="work-card__gradient" aria-hidden="true" />
+
+                <div className="work-card__top">
+                  <span className="work-pill work-pill--dark">
+                    {project.category}
+                  </span>
+                  <span className="work-pill work-pill--cream">
+                    {project.year}
+                  </span>
+                </div>
+
+                <div className="work-card__bottom">
+                  <span className="mono-label work-card__client">
+                    {project.client}
+                  </span>
+                  <h3 className="work-card__title">{project.title}</h3>
+                </div>
+              </Link>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
