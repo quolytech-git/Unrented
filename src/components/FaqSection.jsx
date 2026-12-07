@@ -6,33 +6,33 @@ import './FaqSection.css'
 const FAQ_ITEMS = [
   {
     num: '01',
-    question: 'What services does Kontra provide?',
+    question: 'What is Unrented?',
     answer:
-      'Brand strategy, visual identity, web design and development in Framer, and motion systems. Hire us for one discipline or the full journey.',
+      'Unrented is the open-source part of quolytech.com. It holds QuolyTech’s free, open-source tools—built on the principle: Tools you own, not rent.',
   },
   {
     num: '02',
-    question: 'How long does a brand identity take?',
+    question: 'Are the tools really free to self-host?',
     answer:
-      'Most identity projects run six to eight weeks from kick-off to final toolkit. Strategy-only sprints take two to three weeks.',
+      'Yes. Every tool in the Unrented catalog is open-source under permissive licensing with zero per-seat fees or recurring SaaS renewals.',
   },
   {
     num: '03',
-    question: 'What does a project cost?',
+    question: 'Can QuolyTech set it up on our servers?',
     answer:
-      'Identity projects start from $6,500. After a short intro call we send a fixed quote with clear deliverables, so there are no surprise invoices.',
+      'Yes. While all code is free to deploy yourself, QuolyTech offers fixed-scope managed setup, SaaS data migration, and custom extensions.',
   },
   {
     num: '04',
-    question: 'Do you work with early-stage startups?',
+    question: 'Do we keep 100% ownership of our data?',
     answer:
-      'Yes. Our lean Launch package for pre-seed and seed teams covers naming support, a core identity and launch assets.',
+      'Always. Your database, backups, custom domains, and API keys live on your own infrastructure—never behind a vendor paywall.',
   },
   {
     num: '05',
-    question: 'Can we edit the website ourselves?',
+    question: 'Where does Unrented live?',
     answer:
-      'Absolutely. We build in Framer with a tidy CMS, so your team can update pages, projects and articles without touching code.',
+      'Unrented is a dedicated section of quolytech.com under quolytech.com/unrented/, sharing the same React app, CMS pipeline, sitemap, and llms.txt.',
   },
 ]
 
@@ -59,10 +59,10 @@ export default function FaqSection() {
               Need answers<span className="accent-dot">?</span>
             </h2>
             <p className="faq-desc">
-              Everything you need to know about working with Kontra. Still
-              curious? A real human replies within one working day.
+              Everything you need to know about Unrented by QuolyTech. Tools you
+              own, not rent.
             </p>
-            <ActionButton to="/contact" variant="dark">
+            <ActionButton to="/unrented/contact" variant="dark">
               ASK A QUESTION
             </ActionButton>
           </motion.div>

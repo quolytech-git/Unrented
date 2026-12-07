@@ -26,16 +26,16 @@ export default function CtaBanner() {
             <StarburstIcon size={28} />
           </div>
 
-          <span className="eyebrow cta-banner__eyebrow">[ GOT A BRIEF? ]</span>
+          <span className="eyebrow cta-banner__eyebrow">[ TOOLS YOU OWN, NOT RENT. ]</span>
 
           <h2 className="display-cta cta-banner__title">
-            LET&apos;S CUT THE
+            STOP RENTING
             <br />
-            <span className="accent-dot">NOISE.</span>
+            <span className="accent-dot">SOFTWARE.</span>
           </h2>
 
-          <ActionButton to="/contact" variant="dark">
-            GET A CUSTOM QUOTE
+          <ActionButton to="/unrented/contact" variant="dark">
+            DEPLOY WITH US
           </ActionButton>
         </motion.div>
       </div>

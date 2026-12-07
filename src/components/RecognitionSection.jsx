@@ -5,49 +5,49 @@ import './RecognitionSection.css'
 
 const RECOGNITION_ROWS = [
   {
-    project: 'Halden rebrand',
-    recognition: 'Design Annual - Shortlist',
-    category: 'Identity',
+    project: 'QuolyCRM',
+    recognition: 'MIT License — Self-Hosted CRM',
+    category: 'CRM',
     year: '2026',
-    slug: 'sit-down-revolution',
+    slug: 'quoly-crm-open-source',
+    image:
+      'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
+  },
+  {
+    project: 'QuolyForms',
+    recognition: 'MIT License — Intake & Webhooks',
+    category: 'Forms',
+    year: '2026',
+    slug: 'quoly-forms-builder',
     image:
       'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
   },
   {
-    project: 'Orbit Records',
-    recognition: 'Motion Index - Feature',
-    category: 'Motion',
+    project: 'Pulse Analytics',
+    recognition: 'MIT License — Cookie-Free Telemetry',
+    category: 'Analytics',
     year: '2025',
-    slug: 'analog-reissued',
+    slug: 'quoly-pulse-analytics',
     image:
       'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
   },
   {
-    project: 'Pulse Finance',
-    recognition: 'Brand Journal - Case study',
-    category: 'Brand system',
+    project: 'Flow Runner',
+    recognition: 'MIT License — Event Workflows',
+    category: 'Automation',
     year: '2025',
-    slug: 'fluid-systems-for-fintech',
+    slug: 'quoly-flow-automations',
     image:
       'https://framerusercontent.com/images/D72AieMUE2d0OQ15rl4YleGb9E.jpg?width=1600&height=1205',
   },
   {
-    project: 'Norra Labs',
-    recognition: 'Web Review - Site of the month',
-    category: 'Web',
+    project: 'QuolyDocs',
+    recognition: 'MIT License — Wiki & llms.txt',
+    category: 'Docs',
     year: '2025',
-    slug: 'chrome-character',
+    slug: 'quoly-docs-knowledge',
     image:
       'https://framerusercontent.com/images/yUhrSDrqgiqK9WbgJ4EVuBq3Mk.png?width=1200&height=800',
-  },
-  {
-    project: 'Ember Energy',
-    recognition: 'Type Review - Honourable mention',
-    category: 'Typography',
-    year: '2024',
-    slug: 'ember-a-brand-that-glows',
-    image:
-      'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
   },
 ]
 
@@ -74,15 +74,15 @@ export default function RecognitionSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow recognition-eyebrow">
-              [ RECOGNITION &amp; PRESS ]
+              [ OPEN-SOURCE REPOSITORY ]
             </span>
             <h2 className="display-subsection">
-              We don’t chase awards<span className="accent-dot">.</span>
+              Every tool, inspectable<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
           <span className="mono-label recognition-note">
-            SELECTED PRESS — 2024/26
+            TOOLS YOU OWN, NOT RENT.
           </span>
         </div>
 
@@ -102,7 +102,7 @@ export default function RecognitionSection() {
             {RECOGNITION_ROWS.map((row, index) => (
               <Link
                 key={row.project}
-                to={`/work/${row.slug}`}
+                to={`/unrented/work/${row.slug}`}
                 className="recognition-row"
                 onMouseEnter={() => setHoveredIndex(index)}
               >

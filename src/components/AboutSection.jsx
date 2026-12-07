@@ -3,9 +3,9 @@ import { motion } from 'framer-motion'
 import './AboutSection.css'
 
 const STATS = [
-  { value: '12', suffix: '+', label: 'YEARS OF PRACTICE' },
-  { value: '140', suffix: '+', label: 'BRANDS LAUNCHED' },
-  { value: '86', suffix: '%', label: 'RETURN CLIENTS' },
+  { value: '100', suffix: '%', label: 'OPEN-SOURCE CODE' },
+  { value: '0', suffix: '$', label: 'PER-SEAT LICENSE FEES' },
+  { value: '5', suffix: '+', label: 'SELF-HOSTED TOOLS' },
 ]
 
 export default function AboutSection() {
@@ -16,14 +16,14 @@ export default function AboutSection() {
       <div className="about-card section-card-shell">
         <div className="about-header">
           <div>
-            <span className="eyebrow about-eyebrow">[ ABOUT US ]</span>
+            <span className="eyebrow about-eyebrow">[ ABOUT UNRENTED ]</span>
             <h2 className="display-subsection about-title">
-              Small team<span className="accent-dot">.</span> Big footprint
+              Tools you own<span className="accent-dot">,</span> not rent
               <span className="accent-dot">.</span>
             </h2>
           </div>
           <span className="mono-label about-est">
-            EST. 2014 — LISBON / REMOTE
+            QUOLYTECH.COM/UNRENTED/
           </span>
         </div>
 
@@ -86,22 +86,21 @@ export default function AboutSection() {
                       loading="lazy"
                     />
                   </div>
-                  <div className="polaroid-caption">Léa Marchetti</div>
+                  <div className="polaroid-caption">QuolyTech Open Source</div>
                 </div>
 
                 {/* Back */}
                 <div className="polaroid-face polaroid-back">
                   <span className="mono-label polaroid-back__tag">
-                    [ NOTE FROM THE FOUNDER ]
+                    [ UNRENTED MANIFESTO ]
                   </span>
                   <p className="polaroid-back__note">
-                    Hi there, nice to meet you ♡ I&apos;m the founder of Kontra.
-                    We’re a brand design agency helping ambitious businesses build
-                    brands that stand out and mean something. We turn complex
-                    ideas into clear positioning, distinctive identities, and
-                    cohesive brand experiences.
+                    Tools you own, not rent. Unrented is the open-source part of
+                    quolytech.com. Every tool here is free, inspectable, and
+                    self-hostable—so your business never loses control of its
+                    own software or data.
                   </p>
-                  <span className="polaroid-back__sig">— Léa Marchetti</span>
+                  <span className="polaroid-back__sig">— QuolyTech Team</span>
                 </div>
               </motion.div>
             </div>
@@ -120,24 +119,24 @@ export default function AboutSection() {
             transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="about-bio__top">
-              <h3 className="about-bio__heading">Based in Lisbon, Portugal</h3>
+              <h3 className="about-bio__heading">Part of QuolyTech.com</h3>
               <div className="about-availability">
                 <span className="about-availability__dot" aria-hidden="true" />
                 <span className="mono-label">
-                  AVAILABLE FOR NEW WORK — Q1 2027
+                  MIT LICENSED — FREE FOREVER
                 </span>
               </div>
               <p className="about-bio__copy">
-                We&apos;re a senior team of strategists, designers and motion
-                directors. No handoffs, no juniors hidden behind a pitch deck —
-                the people you meet are the people who do the work.
+                Unrented holds QuolyTech&apos;s free, open-source tools. Clone
+                the repository, run it on your own server, and keep 100%
+                ownership of your workflows, data, and source code.
               </p>
             </div>
 
             <div className="about-bio__footer">
-              <div className="about-bio__name">Léa Marchetti</div>
+              <div className="about-bio__name">QuolyTech</div>
               <div className="mono-label about-bio__role">
-                FOUNDER &amp; CREATIVE DIRECTOR
+                OPEN-SOURCE DIVISION
               </div>
             </div>
           </motion.div>

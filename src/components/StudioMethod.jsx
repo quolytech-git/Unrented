@@ -5,42 +5,42 @@ import './StudioMethod.css'
 const METHOD_STEPS = [
   {
     num: '01',
-    title: '1. Discover',
+    title: '1. Audit Subscriptions',
     description:
-      'Workshops, interviews and an honest audit. We map the market and find the tension your brand can own.',
-    duration: '1 — 2 WEEKS',
+      'Map every rented SaaS tool, per-seat fee, and locked-in export across your team.',
+    duration: 'DAY 1',
     theme: 'wave-orange',
   },
   {
     num: '02',
-    title: '2. Research & Strategy',
+    title: '2. Pick Your Tools',
     description:
-      'Positioning, naming direction and a brand platform distilled into one idea the team can repeat.',
-    duration: '2 — 3 WEEKS',
+      'Choose the free, open-source Unrented modules you need—CRM, Forms, Pulse, Flow, or Docs.',
+    duration: 'DAY 2',
     theme: 'wave-obsidian',
   },
   {
     num: '03',
-    title: '3. Design',
+    title: '3. Self-Host or Deploy',
     description:
-      'Two bold routes, one chosen and pushed hard: logo, type, colour, motion and the system that binds them.',
-    duration: '3 — 6 WEEKS',
+      'Clone the MIT-licensed repo and spin it up on your own VPS, Docker host, or cloud.',
+    duration: '15 MINS',
     theme: 'wave-silver',
   },
   {
     num: '04',
-    title: '4. Build & Test',
+    title: '4. Migrate Data',
     description:
-      'We craft the site and assets, then test everything on real screens, real shelves and real people.',
-    duration: '6 — 7 WEEKS',
+      'Import CSVs and connect webhooks cleanly so your team keeps every historical record.',
+    duration: '1 — 2 DAYS',
     theme: 'wave-ember',
   },
   {
     num: '05',
-    title: '5. Launch & Support',
+    title: '5. Own Forever',
     description:
-      'Guidelines, toolkit and launch assets, plus support so the brand keeps growing after day one.',
-    duration: '8 WEEKS +',
+      'Zero renewals, zero seat taxes, and full source access whenever you want to extend it.',
+    duration: 'FOREVER',
     theme: 'wave-chrome',
   },
 ]
@@ -80,15 +80,14 @@ export default function StudioMethod() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="eyebrow method-eyebrow">[ OUR PROCESS ]</span>
+            <span className="eyebrow method-eyebrow">[ HOW TO OWN IT ]</span>
             <h2 className="display-section">
-              Studio Method<span className="accent-dot">.</span>
+              Unrented Path<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
           <p className="method-subtitle">
-            Five clear stages, one senior team. You always know what happens
-            next and why.
+            Five simple steps from rented software to tools you own, not rent.
           </p>
         </div>
       </div>
