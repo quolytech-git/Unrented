@@ -6,6 +6,8 @@
   z-index: 100;
   padding-inline: var(--page-gutter);
   pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .navbar-glass {

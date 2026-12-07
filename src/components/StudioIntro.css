@@ -33,7 +33,7 @@
 
 .studio-intro__word {
   display: inline;
-  transition: color 0.1s linear;
+  will-change: color;
 }
 
 @media (max-width: 900px) {

@@ -7,7 +7,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-cream);
   color: var(--text-dark);
   -webkit-font-smoothing: antialiased;
