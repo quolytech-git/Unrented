@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion'
 import ActionButton from './ActionButton'
 import './Hero.css'
 
-const HERO_LINES = ['BRANDS THAT', 'REFUSE TO', 'BLEND IN']
+const HERO_LINES = ['TOOLS YOU', 'OWN, NOT', 'RENT']
 
 export default function Hero() {
   const pointerX = useMotionValue(0)
@@ -84,7 +84,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                [ INDEPENDENT BRAND &amp; MOTION STUDIO ]
+                [ QUOLYTECH OPEN-SOURCE DIVISION ]
               </motion.span>
 
               <h1 className="hero-title">
@@ -117,11 +117,11 @@ export default function Hero() {
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="hero-desc">
-                Kontra builds motion-driven brand systems, uniting strategy,
-                identity, web and motion into one evolving brand.
+                Tools you own, not rent. Unrented is the open-source part of
+                quolytech.com — holding QuolyTech&apos;s free, open-source tools.
               </p>
-              <ActionButton to="/work" variant="dark">
-                VIEW PROJECTS
+              <ActionButton to="/unrented/work" variant="dark">
+                VIEW TOOLS
               </ActionButton>
             </motion.div>
           </div>
@@ -132,10 +132,10 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="mono-label">STRATEGY</span>
-            <span className="mono-label">IDENTITY</span>
-            <span className="mono-label">WEB &amp; MOTION</span>
-            <span className="mono-label">LISBON, PT</span>
+            <span className="mono-label">OPEN SOURCE</span>
+            <span className="mono-label">SELF-HOSTED</span>
+            <span className="mono-label">ZERO LOCK-IN</span>
+            <span className="mono-label">QUOLYTECH.COM</span>
             <button
               type="button"
               onClick={scrollToExplore}
@@ -161,7 +161,7 @@ export default function Hero() {
           transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero-wordmark" aria-hidden="true">
-            Kontra<sup className="hero-wordmark__reg">®</sup>
+            Unrented<sup className="hero-wordmark__reg">®</sup>
           </div>
         </motion.div>
       </div>

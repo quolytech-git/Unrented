@@ -10,10 +10,10 @@ export default function Footer() {
         <div className="footer-inner">
           <div className="footer-top">
             <div className="footer-brand-info">
-              <div className="footer-company">Kontra Creative Co.</div>
-              <div className="footer-location">Lisbon - Portugal</div>
-              <a href="mailto:hello@kontra.studio" className="footer-email">
-                hello@kontra.studio
+              <div className="footer-company">Unrented by QuolyTech</div>
+              <div className="footer-location">quolytech.com/unrented/</div>
+              <a href="mailto:hello@quolytech.com" className="footer-email">
+                hello@quolytech.com
               </a>
             </div>
 
@@ -22,32 +22,32 @@ export default function Footer() {
                 <span className="mono-label footer-col__title">INDEX</span>
                 <ul className="footer-col__list">
                   <li>
-                    <Link to="/" className="footer-link">
+                    <Link to="/unrented/" className="footer-link">
                       Home
                     </Link>
                   </li>
                   <li>
-                    <Link to="/work" className="footer-link">
-                      Work
+                    <Link to="/unrented/work" className="footer-link">
+                      Tools
                     </Link>
                   </li>
                   <li>
-                    <Link to="/services" className="footer-link">
+                    <Link to="/unrented/services" className="footer-link">
                       Services
                     </Link>
                   </li>
                   <li>
-                    <Link to="/studio" className="footer-link">
-                      Studio
+                    <Link to="/unrented/studio" className="footer-link">
+                      About
                     </Link>
                   </li>
                   <li>
-                    <Link to="/blogs" className="footer-link">
-                      Blogs
+                    <Link to="/unrented/blogs" className="footer-link">
+                      Notes
                     </Link>
                   </li>
                   <li>
-                    <Link to="/contact" className="footer-link">
+                    <Link to="/unrented/contact" className="footer-link">
                       Contact
                     </Link>
                   </li>
@@ -58,17 +58,17 @@ export default function Footer() {
                 <span className="mono-label footer-col__title">LEGAL</span>
                 <ul className="footer-col__list">
                   <li>
-                    <Link to="/legal#privacy" className="footer-link">
+                    <Link to="/unrented/legal#privacy" className="footer-link">
                       Privacy Policy
                     </Link>
                   </li>
                   <li>
-                    <Link to="/legal#terms" className="footer-link">
+                    <Link to="/unrented/legal#terms" className="footer-link">
                       Terms
                     </Link>
                   </li>
                   <li>
-                    <Link to="/legal#cookies" className="footer-link">
+                    <Link to="/unrented/legal#cookies" className="footer-link">
                       Cookies
                     </Link>
                   </li>
@@ -80,22 +80,22 @@ export default function Footer() {
                 <ul className="footer-col__list">
                   <li>
                     <a
-                      href="https://www.framer.com"
+                      href="https://github.com/quolytech-git"
                       target="_blank"
                       rel="noreferrer"
                       className="footer-link"
                     >
-                      Framer ↗
+                      GitHub ↗
                     </a>
                   </li>
                   <li>
                     <a
-                      href="https://contra.com"
+                      href="https://quolytech.com"
                       target="_blank"
                       rel="noreferrer"
                       className="footer-link"
                     >
-                      Contra ↗
+                      QuolyTech ↗
                     </a>
                   </li>
                   <li>
@@ -114,14 +114,14 @@ export default function Footer() {
           </div>
 
           <div className="footer-wordmark" aria-hidden="true">
-            Kontra
+            Unrented
             <span className="footer-wordmark__badge">®</span>
           </div>
 
           <div className="footer-meta mono-label">
-            <span>© 2026 KONTRA CREATIVE CO.</span>
-            <span>BUILT IN FRAMER</span>
-            <span className="footer-coords">38.7223° N, 9.1393° W</span>
+            <span>© 2026 QUOLYTECH — UNRENTED</span>
+            <span>TOOLS YOU OWN, NOT RENT.</span>
+            <span className="footer-coords">QUOLYTECH.COM/UNRENTED/</span>
           </div>
         </div>
       </div>

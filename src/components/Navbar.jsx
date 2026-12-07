@@ -5,10 +5,10 @@ import ActionButton from './ActionButton'
 import './Navbar.css'
 
 const NAV_ITEMS = [
-  { label: 'WORK', to: '/work' },
-  { label: 'SERVICES', to: '/services' },
-  { label: 'STUDIO', to: '/studio' },
-  { label: 'BLOGS', to: '/blogs' },
+  { label: 'TOOLS', to: '/unrented/work' },
+  { label: 'SERVICES', to: '/unrented/services' },
+  { label: 'ABOUT', to: '/unrented/studio' },
+  { label: 'NOTES', to: '/unrented/blogs' },
 ]
 
 export function StarburstIcon({ size = 22 }) {
@@ -56,11 +56,11 @@ export default function Navbar() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         aria-label="Primary navigation"
       >
-        <Link to="/" className="navbar-brand">
+        <Link to="/unrented/" className="navbar-brand">
           <span className="navbar-brand__icon">
             <StarburstIcon size={20} />
           </span>
-          <span className="navbar-brand__wordmark">Kontra</span>
+          <span className="navbar-brand__wordmark">Unrented</span>
         </Link>
 
         <ul className="navbar-links">
@@ -83,8 +83,8 @@ export default function Navbar() {
 
         <div className="navbar-actions">
           <div className="navbar-cta-desktop">
-            <ActionButton to="/contact" variant="cream">
-              GET AN ESTIMATE
+            <ActionButton to="/unrented/contact" variant="cream">
+              GET STARTED
             </ActionButton>
           </div>
           <button
@@ -124,8 +124,8 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="navbar-mobile-cta">
-              <ActionButton to="/contact" variant="cream">
-                GET AN ESTIMATE
+              <ActionButton to="/unrented/contact" variant="cream">
+                GET STARTED
               </ActionButton>
             </div>
           </motion.div>
