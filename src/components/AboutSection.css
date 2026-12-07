@@ -51,6 +51,11 @@
 .about-stat-row {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border-light-14);
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.about-stat-row:hover {
+  transform: translateX(4px);
 }
 
 .about-stat-row:last-child {

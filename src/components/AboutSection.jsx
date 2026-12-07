@@ -33,7 +33,7 @@ export default function AboutSection() {
             className="about-bento-card about-stats"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             {STATS.map((stat) => (
@@ -54,7 +54,7 @@ export default function AboutSection() {
             className="about-bento-card about-polaroid-col"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             <div
@@ -95,7 +95,7 @@ export default function AboutSection() {
                     [ NOTE FROM THE FOUNDER ]
                   </span>
                   <p className="polaroid-back__note">
-                    Hi there, Nice to meet you ♡ I&apos;m the founder of Kontra.
+                    Hi there, nice to meet you ♡ I&apos;m the founder of Kontra.
                     We’re a brand design agency helping ambitious businesses build
                     brands that stand out and mean something. We turn complex
                     ideas into clear positioning, distinctive identities, and
@@ -116,7 +116,7 @@ export default function AboutSection() {
             className="about-bento-card about-bio"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="about-bio__top">
