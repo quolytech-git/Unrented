@@ -1,0 +1,137 @@
+.marquee-section {
+  padding-block: clamp(44px, 5vw, 72px);
+}
+
+.marquee-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.marquee-eyebrow {
+  color: var(--text-muted-warm);
+}
+
+.marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--border-dark-12);
+  border-bottom: 1px solid var(--border-dark-12);
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+.marquee-rail {
+  display: flex;
+  width: max-content;
+  animation: kontramarquee 30s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-rail {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.marquee-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  height: 92px;
+  padding-inline: 28px;
+  border-right: 1px solid var(--border-dark-12);
+  color: var(--bg-black);
+  transition: background-color 0.25s ease;
+}
+
+.marquee-cell:hover {
+  background-color: rgba(12, 12, 12, 0.03);
+}
+
+.client-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: var(--bg-black);
+  opacity: 0.85;
+  transition: opacity 0.25s ease;
+}
+
+.marquee-cell:hover .client-mark {
+  opacity: 1;
+}
+
+.client-mark--halden {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-size: 22px;
+}
+
+.client-mark--norra {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.client-mark--pulse {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.client-mark--orbit {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.client-mark--ember {
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  font-style: italic;
+  font-size: 23px;
+}
+
+.client-mark--fieldnote {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.14em;
+}
+
+.client-mark--kiln {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-size: 21px;
+}
+
+.client-mark--vela {
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  font-size: 16px;
+}
+
+@keyframes kontramarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
