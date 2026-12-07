@@ -1,18 +1,27 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 import ActionButton from './ActionButton'
 import './Hero.css'
 
 const HERO_LINES = ['BRANDS THAT', 'REFUSE TO', 'BLEND IN']
 
 export default function Hero() {
-  const [cursor, setCursor] = useState({ x: 50, y: 40, active: false })
+  const pointerX = useMotionValue(0)
+  const pointerY = useMotionValue(0)
+  const pointerOpacity = useMotionValue(0)
+
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24, mass: 0.6 })
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24, mass: 0.6 })
+  const smoothOpacity = useSpring(pointerOpacity, { stiffness: 150, damping: 28 })
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    const x = ((e.clientX - rect.left) / rect.width) * 100
-    const y = ((e.clientY - rect.top) / rect.height) * 100
-    setCursor({ x, y, active: true })
+    pointerX.set(e.clientX - rect.left)
+    pointerY.set(e.clientY - rect.top)
+    pointerOpacity.set(0.55)
+  }
+
+  const handleMouseLeave = () => {
+    pointerOpacity.set(0)
   }
 
   const scrollToExplore = () => {
@@ -25,46 +34,43 @@ export default function Hero() {
       <div
         className="hero-card section-card-shell"
         onMouseMove={handleMouseMove}
-        onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
+        onMouseLeave={handleMouseLeave}
       >
-        {/* Animated Fluid Mesh & Grain Background */}
+        {/* GPU-Composited Fluid Mesh & Grain Background */}
         <div className="hero-mesh" aria-hidden="true">
-          <div
+          <motion.div
             className="hero-pointer-glow"
             style={{
-              left: `${cursor.x}%`,
-              top: `${cursor.y}%`,
-              opacity: cursor.active ? 0.55 : 0,
+              x: smoothX,
+              y: smoothY,
+              opacity: smoothOpacity,
             }}
           />
           <motion.div
             className="hero-blob hero-blob--one"
             animate={{
-              x: ['-6%', '8%', '-4%'],
-              y: ['-4%', '6%', '-4%'],
-              scale: [1, 1.12, 0.96, 1],
-              rotate: [0, 14, -8, 0],
+              x: ['-4%', '5%', '-4%'],
+              y: ['-3%', '4%', '-3%'],
+              scale: [1, 1.06, 1],
             }}
-            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
             className="hero-blob hero-blob--two"
             animate={{
-              x: ['6%', '-10%', '4%'],
-              y: ['8%', '-6%', '8%'],
-              scale: [1.05, 0.92, 1.1, 1.05],
-              rotate: [0, -18, 10, 0],
+              x: ['4%', '-6%', '4%'],
+              y: ['5%', '-4%', '5%'],
+              scale: [1.04, 0.96, 1.04],
             }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
             className="hero-blob hero-blob--three"
             animate={{
-              x: ['-4%', '5%', '-4%'],
-              y: ['4%', '-8%', '4%'],
-              scale: [0.95, 1.1, 0.95],
+              x: ['-3%', '4%', '-3%'],
+              y: ['3%', '-5%', '3%'],
             }}
-            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
           />
           <div className="hero-grain" />
         </div>
@@ -74,9 +80,9 @@ export default function Hero() {
             <div className="hero-left">
               <motion.span
                 className="eyebrow hero-eyebrow"
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
                 [ INDEPENDENT BRAND &amp; MOTION STUDIO ]
               </motion.span>
@@ -86,12 +92,12 @@ export default function Hero() {
                   <span key={line} className="hero-title__mask">
                     <motion.span
                       className="hero-title__line"
-                      initial={{ y: '100%', opacity: 0 }}
+                      initial={{ y: '105%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
                       transition={{
-                        duration: 0.65,
-                        delay: 0.05 + index * 0.06,
-                        ease: [0.16, 1, 0.3, 1],
+                        duration: 0.75,
+                        delay: 0.06 + index * 0.07,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       {line}
@@ -106,9 +112,9 @@ export default function Hero() {
 
             <motion.div
               className="hero-right"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="hero-desc">
                 Kontra builds motion-driven brand systems, uniting strategy,
@@ -124,7 +130,7 @@ export default function Hero() {
             className="hero-meta-bar"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="mono-label">STRATEGY</span>
             <span className="mono-label">IDENTITY</span>
@@ -139,7 +145,7 @@ export default function Hero() {
               <motion.span
                 className="hero-scroll-arrow"
                 animate={{ y: [0, 3, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               >
                 ↓
               </motion.span>
@@ -150,9 +156,9 @@ export default function Hero() {
 
         <motion.div
           className="hero-wordmark-wrap"
-          initial={{ y: 40, opacity: 0 }}
+          initial={{ y: 28, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero-wordmark" aria-hidden="true">
             Kontra<sup className="hero-wordmark__reg">®</sup>

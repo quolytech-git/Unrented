@@ -23,78 +23,79 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+  transform: translateZ(0);
 }
 
 .hero-pointer-glow {
   position: absolute;
-  width: 38vw;
-  height: 38vw;
-  min-width: 280px;
-  min-height: 280px;
-  transform: translate(-50%, -50%);
+  left: 0;
+  top: 0;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  margin-top: -260px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 102, 52, 0.32) 0%,
-    rgba(255, 77, 29, 0.08) 45%,
+    rgba(255, 102, 52, 0.28) 0%,
+    rgba(255, 77, 29, 0.08) 42%,
     transparent 70%
   );
-  filter: blur(60px);
-  transition: left 0.35s var(--ease-expo), top 0.35s var(--ease-expo), opacity 0.4s ease;
+  will-change: transform, opacity;
   pointer-events: none;
 }
 
 .hero-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  mix-blend-mode: screen;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .hero-blob--one {
-  width: 62vw;
-  height: 55vh;
-  top: 16%;
-  right: -12%;
+  width: 72vw;
+  height: 68vh;
+  top: 6%;
+  right: -18%;
   background: radial-gradient(
-    circle at 40% 40%,
-    rgba(255, 77, 29, 0.78) 0%,
-    rgba(214, 48, 12, 0.45) 45%,
-    rgba(11, 11, 11, 0) 75%
+    circle at 45% 45%,
+    rgba(255, 77, 29, 0.56) 0%,
+    rgba(214, 48, 12, 0.26) 38%,
+    rgba(11, 11, 11, 0) 70%
   );
 }
 
 .hero-blob--two {
-  width: 56vw;
-  height: 52vh;
-  bottom: 4%;
-  left: -10%;
+  width: 68vw;
+  height: 64vh;
+  bottom: -6%;
+  left: -16%;
   background: radial-gradient(
-    circle at 55% 50%,
-    rgba(255, 77, 29, 0.68) 0%,
-    rgba(180, 38, 10, 0.35) 50%,
-    rgba(11, 11, 11, 0) 75%
+    circle at 50% 50%,
+    rgba(255, 77, 29, 0.48) 0%,
+    rgba(180, 38, 10, 0.22) 42%,
+    rgba(11, 11, 11, 0) 72%
   );
 }
 
 .hero-blob--three {
-  width: 44vw;
-  height: 44vh;
-  top: 38%;
-  left: 28%;
+  width: 52vw;
+  height: 52vh;
+  top: 32%;
+  left: 24%;
   background: radial-gradient(
     circle,
-    rgba(255, 115, 58, 0.35) 0%,
-    rgba(11, 11, 11, 0) 70%
+    rgba(255, 115, 58, 0.22) 0%,
+    rgba(11, 11, 11, 0) 68%
   );
 }
 
 .hero-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.22;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  opacity: 0.08;
+  background-image: radial-gradient(rgba(244, 239, 232, 0.45) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
 }
 
 .hero-inner {
@@ -135,6 +136,7 @@
 
 .hero-title__line {
   display: block;
+  will-change: transform, opacity;
 }
 
 .hero-right {
