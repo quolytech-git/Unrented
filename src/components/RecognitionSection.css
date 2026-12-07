@@ -102,7 +102,7 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 20;
-  transform: translate(64px, -95%);
+  transform: translate(120px, -102%);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(244, 239, 232, 0.28);
   background: var(--bg-black);
