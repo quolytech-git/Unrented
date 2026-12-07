@@ -32,9 +32,16 @@ export default function ServicesSection() {
                   onClick={() => setActiveIndex(index)}
                   className={`services-tab ${isActive ? 'services-tab--active' : ''}`}
                 >
-                  <span className="services-tab__dash" aria-hidden="true">
-                    {isActive ? '— ' : ''}
-                  </span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="servicesActiveDash"
+                      className="services-tab__dash"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      aria-hidden="true"
+                    >
+                      —{' '}
+                    </motion.span>
+                  )}
                   <span>{service.title}</span>
                 </button>
               )

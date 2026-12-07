@@ -119,8 +119,15 @@
   font-size: 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(244, 239, 232, 0.38);
+  background-color: rgba(11, 11, 11, 0.16);
+  border: 1px solid rgba(244, 239, 232, 0.55);
   color: var(--bg-cream);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-expo);
+}
+
+.services-tag:hover {
+  background-color: rgba(11, 11, 11, 0.28);
+  transform: translateY(-1px);
 }
 
 .services-details__footer {
