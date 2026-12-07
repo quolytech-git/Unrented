@@ -10,10 +10,26 @@
   gap: clamp(24px, 3vw, 40px);
 }
 
+.cta-banner__badge {
+  color: var(--accent-orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .cta-banner__eyebrow {
   color: var(--text-muted-warm);
 }
 
 .cta-banner__title {
   color: var(--bg-black);
+}
+
+.cta-banner__mask {
+  display: block;
+  overflow: hidden;
+}
+
+.cta-banner__line {
+  display: block;
 }

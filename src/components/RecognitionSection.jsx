@@ -82,7 +82,7 @@ export default function RecognitionSection() {
           </motion.div>
 
           <span className="mono-label recognition-note">
-            SAMPLE ENTRIES — REPLACE WITH YOURS
+            SELECTED PRESS — 2024/26
           </span>
         </div>
 
