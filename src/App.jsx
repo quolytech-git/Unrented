@@ -1,7 +1,50 @@
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import HomePage from './pages/HomePage'
+import WorkPage from './pages/WorkPage'
+import CaseStudyPage from './pages/CaseStudyPage'
+import ServicesPage from './pages/ServicesPage'
+import StudioPage from './pages/StudioPage'
+import BlogsPage from './pages/BlogsPage'
+import ContactPage from './pages/ContactPage'
+import LegalPage from './pages/LegalPage'
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.querySelector(hash)
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [pathname, hash])
+
+  return null
+}
+
 export default function App() {
   return (
-    <main>
-      <h1>Kontra Studio</h1>
-    </main>
+    <>
+      <ScrollToTop />
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/work" element={<WorkPage />} />
+        <Route path="/work/:slug" element={<CaseStudyPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/studio" element={<StudioPage />} />
+        <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/legal" element={<LegalPage />} />
+        <Route path="*" element={<HomePage />} />
+      </Routes>
+      <Footer />
+    </>
   )
 }
