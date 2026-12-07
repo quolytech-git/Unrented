@@ -1,0 +1,23 @@
+# Unrented by QuolyTech
+
+> Tools you own, not rent.
+
+Unrented is the open-source part of quolytech.com. It holds QuolyTech's free, open-source tools.
+
+## Routes
+
+- [Home](https://quolytech.com/unrented/)
+- [Open-Source Tools Catalog](https://quolytech.com/unrented/work)
+- [Managed Setup & Services](https://quolytech.com/unrented/services)
+- [About Unrented](https://quolytech.com/unrented/studio)
+- [Notes](https://quolytech.com/unrented/blogs)
+- [Contact](https://quolytech.com/unrented/contact)
+- [Legal](https://quolytech.com/unrented/legal)
+
+## Open-Source Tools
+
+- **QuolyCRM**: Self-hosted open-source CRM with zero per-seat fees (`https://quolytech.com/unrented/work/quoly-crm-open-source`)
+- **QuolyForms**: Privacy-first form builder & webhook router (`https://quolytech.com/unrented/work/quoly-forms-builder`)
+- **Pulse Analytics**: Cookie-free, sub-2KB web analytics (`https://quolytech.com/unrented/work/quoly-pulse-analytics`)
+- **Flow Runner**: Event-driven workflow automation engine (`https://quolytech.com/unrented/work/quoly-flow-automations`)
+- **QuolyDocs**: Markdown-native team wiki with sitemap & llms.txt export (`https://quolytech.com/unrented/work/quoly-docs-knowledge`)

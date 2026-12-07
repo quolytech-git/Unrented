@@ -5,7 +5,7 @@ import { PROJECTS } from '../data/projects'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
 
-const FILTERS = ['ALL', 'IDENTITY', 'MOTION', 'WEB', 'STRATEGY']
+const FILTERS = ['ALL', 'CRM', 'FORMS', 'ANALYTICS', 'AUTOMATION']
 
 export default function WorkPage() {
   const [filter, setFilter] = useState('ALL')
@@ -19,13 +19,13 @@ export default function WorkPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ SELECTED WORK — 2024/26 ]</span>
+          <span className="eyebrow subpage-eyebrow">[ OPEN-SOURCE CATALOG — 2025/26 ]</span>
           <h1 className="display-section">
-            Work<span className="accent-dot">.</span>
+            Tools<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Identity systems, product launches and motion-first websites for
-            founders who refuse to blend in.
+            Tools you own, not rent. Free, open-source software built by
+            QuolyTech to replace recurring SaaS subscriptions.
           </p>
 
           <div className="work-filters" role="group" aria-label="Filter projects">
@@ -60,7 +60,7 @@ export default function WorkPage() {
                   ease: [0.16, 1, 0.3, 1],
                 }}
               >
-                <Link to={`/work/${project.slug}`} className="work-card__link">
+                <Link to={`/unrented/work/${project.slug}`} className="work-card__link">
                   <img
                     src={project.image}
                     alt={project.title}

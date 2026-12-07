@@ -19,8 +19,8 @@ export default function CaseStudyPage() {
             <span className="eyebrow subpage-eyebrow">
               [ {project.client} — {project.year} ]
             </span>
-            <Link to="/work" className="mono-label case-back-link">
-              ← ALL WORK
+            <Link to="/unrented/work" className="mono-label case-back-link">
+              ← ALL TOOLS
             </Link>
           </div>
           <h1 className="display-subsection case-title">
@@ -70,8 +70,8 @@ export default function CaseStudyPage() {
               <span className="mono-label case-label">NEXT PROJECT</span>
               <h2 className="case-next-title">{nextProject.title}</h2>
             </div>
-            <ActionButton to={`/work/${nextProject.slug}`} variant="dark">
-              VIEW CASE STUDY
+            <ActionButton to={`/unrented/work/${nextProject.slug}`} variant="dark">
+              VIEW TOOL
             </ActionButton>
           </div>
         </div>
