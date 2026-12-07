@@ -16,10 +16,10 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow featured-work__eyebrow">
-              [ SELECTED WORK — 2024/26 ]
+              [ OPEN-SOURCE CATALOG — 2025/26 ]
             </span>
             <h2 className="display-section">
-              Featured work<span className="accent-dot">.</span>
+              Open tools<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
@@ -31,11 +31,11 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="featured-work__sub">
-              Identity systems, product launches and motion-first websites for
-              founders who refuse to blend in.
+              Tools you own, not rent. Free, open-source software built by
+              QuolyTech to replace recurring per-seat SaaS subscriptions.
             </p>
-            <ActionButton to="/work" variant="dark">
-              ALL WORK
+            <ActionButton to="/unrented/work" variant="dark">
+              ALL TOOLS
             </ActionButton>
           </motion.div>
         </div>
@@ -54,7 +54,7 @@ export default function FeaturedWork() {
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
-              <Link to={`/work/${project.slug}`} className="work-card__link">
+              <Link to={`/unrented/work/${project.slug}`} className="work-card__link">
                 <img
                   src={project.image}
                   alt={project.title}

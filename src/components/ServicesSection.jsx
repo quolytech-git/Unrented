@@ -12,9 +12,9 @@ export default function ServicesSection() {
     <section className="services-wrapper">
       <div className="services-card section-card-shell">
         <div className="services-header">
-          <span className="eyebrow services-eyebrow">[ WHAT WE DO ]</span>
+          <span className="eyebrow services-eyebrow">[ HOW IT WORKS ]</span>
           <h2 className="display-section">
-            Services<span className="accent-dot-dark">.</span>
+            Ownership<span className="accent-dot-dark">.</span>
           </h2>
         </div>
 
@@ -97,7 +97,7 @@ export default function ServicesSection() {
 
             <div className="services-details__footer">
               <span className="mono-label services-price">{active.price}</span>
-              <ActionButton to="/services" variant="dark">
+              <ActionButton to="/unrented/services" variant="dark">
                 EXPLORE
               </ActionButton>
             </div>
