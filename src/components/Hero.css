@@ -12,6 +12,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding-top: 124px;
+  padding-bottom: clamp(16px, 2.2vw, 28px);
   overflow: hidden;
 }
 
@@ -22,6 +23,25 @@
   pointer-events: none;
   overflow: hidden;
   z-index: 0;
+}
+
+.hero-pointer-glow {
+  position: absolute;
+  width: 38vw;
+  height: 38vw;
+  min-width: 280px;
+  min-height: 280px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 102, 52, 0.32) 0%,
+    rgba(255, 77, 29, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  transition: left 0.35s var(--ease-expo), top 0.35s var(--ease-expo), opacity 0.4s ease;
+  pointer-events: none;
 }
 
 .hero-blob {
@@ -149,6 +169,10 @@
   transition: color 0.25s ease, transform 0.25s ease;
 }
 
+.hero-scroll-arrow {
+  display: inline-block;
+}
+
 .hero-scroll-btn:hover {
   color: var(--accent-orange);
   transform: translateY(2px);
@@ -158,20 +182,20 @@
   position: relative;
   z-index: 2;
   padding-inline: clamp(12px, 2vw, 32px);
+  padding-bottom: 6px;
   margin-top: clamp(16px, 3vw, 40px);
-  overflow: hidden;
+  overflow: visible;
   user-select: none;
 }
 
 .hero-wordmark {
   font-family: var(--font-sans);
-  font-size: clamp(92px, 23.5vw, 345px);
+  font-size: clamp(82px, 22vw, 325px);
   font-weight: 600;
-  line-height: 0.78;
+  line-height: 0.88;
   letter-spacing: -0.06em;
   color: var(--bg-cream);
   white-space: nowrap;
-  transform: translateY(8%);
 }
 
 .hero-wordmark__reg {
@@ -183,6 +207,11 @@
 }
 
 @media (max-width: 960px) {
+  .hero-card {
+    min-height: auto;
+    padding-top: 108px;
+  }
+
   .hero-top {
     grid-template-columns: 1fr;
   }

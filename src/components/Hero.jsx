@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from './ActionButton'
 import './Hero.css'
@@ -5,6 +6,15 @@ import './Hero.css'
 const HERO_LINES = ['BRANDS THAT', 'REFUSE TO', 'BLEND IN']
 
 export default function Hero() {
+  const [cursor, setCursor] = useState({ x: 50, y: 40, active: false })
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width) * 100
+    const y = ((e.clientY - rect.top) / rect.height) * 100
+    setCursor({ x, y, active: true })
+  }
+
   const scrollToExplore = () => {
     const el = document.getElementById('trusted-logos')
     if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -12,9 +22,21 @@ export default function Hero() {
 
   return (
     <section className="hero-wrapper">
-      <div className="hero-card section-card-shell">
+      <div
+        className="hero-card section-card-shell"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
+      >
         {/* Animated Fluid Mesh & Grain Background */}
         <div className="hero-mesh" aria-hidden="true">
+          <div
+            className="hero-pointer-glow"
+            style={{
+              left: `${cursor.x}%`,
+              top: `${cursor.y}%`,
+              opacity: cursor.active ? 0.55 : 0,
+            }}
+          />
           <motion.div
             className="hero-blob hero-blob--one"
             animate={{
@@ -64,11 +86,11 @@ export default function Hero() {
                   <span key={line} className="hero-title__mask">
                     <motion.span
                       className="hero-title__line"
-                      initial={{ y: '105%', opacity: 0 }}
+                      initial={{ y: '100%', opacity: 0 }}
                       animate={{ y: '0%', opacity: 1 }}
                       transition={{
-                        duration: 0.85,
-                        delay: 0.1 + index * 0.08,
+                        duration: 0.65,
+                        delay: 0.05 + index * 0.06,
                         ease: [0.16, 1, 0.3, 1],
                       }}
                     >
@@ -113,7 +135,15 @@ export default function Hero() {
               onClick={scrollToExplore}
               className="mono-label hero-scroll-btn"
             >
-              (SCROLL TO EXPLORE ↓)
+              (SCROLL TO EXPLORE{' '}
+              <motion.span
+                className="hero-scroll-arrow"
+                animate={{ y: [0, 3, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                ↓
+              </motion.span>
+              )
             </button>
           </motion.div>
         </div>
