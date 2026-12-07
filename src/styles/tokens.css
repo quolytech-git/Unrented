@@ -1,0 +1,39 @@
+:root {
+  /* Core Palette */
+  --bg-cream: #f4efe8;
+  --bg-black: #0b0b0b;
+  --surface-dark: #151515;
+  --accent-orange: #ff4d1d;
+
+  /* Text Hierarchy */
+  --text-dark: #0b0b0b;
+  --text-light: #f4efe8;
+  --text-muted-warm: #7d7870;
+  --text-light-warm: #b5aea4;
+  --text-mid-gray: #6b6a66;
+  --text-cream-72: rgba(244, 239, 232, 0.72);
+  --text-cream-90: rgba(244, 239, 232, 0.9);
+  --text-cream-50: rgba(244, 239, 232, 0.5);
+
+  /* Hairlines & Surfaces */
+  --border-dark-12: rgba(12, 12, 12, 0.12);
+  --border-light-14: rgba(244, 239, 232, 0.14);
+  --surface-cream-8: rgba(244, 239, 232, 0.08);
+  --nav-glass: rgba(11, 11, 11, 0.86);
+
+  /* Typography */
+  --font-sans: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1440px;
+  --page-gutter: clamp(16px, 2.5vw, 32px);
+  --radius-sm: 6px;
+  --radius-btn: 10px;
+  --radius-nav: 14px;
+  --radius-card: 16px;
+  --radius-section: 20px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
