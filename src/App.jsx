@@ -35,13 +35,30 @@ export default function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/unrented" element={<HomePage />} />
+        <Route path="/unrented/" element={<HomePage />} />
+
         <Route path="/work" element={<WorkPage />} />
+        <Route path="/unrented/work" element={<WorkPage />} />
+
         <Route path="/work/:slug" element={<CaseStudyPage />} />
+        <Route path="/unrented/work/:slug" element={<CaseStudyPage />} />
+
         <Route path="/services" element={<ServicesPage />} />
+        <Route path="/unrented/services" element={<ServicesPage />} />
+
         <Route path="/studio" element={<StudioPage />} />
+        <Route path="/unrented/studio" element={<StudioPage />} />
+
         <Route path="/blogs" element={<BlogsPage />} />
+        <Route path="/unrented/blogs" element={<BlogsPage />} />
+
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/unrented/contact" element={<ContactPage />} />
+
         <Route path="/legal" element={<LegalPage />} />
+        <Route path="/unrented/legal" element={<LegalPage />} />
+
         <Route path="*" element={<HomePage />} />
       </Routes>
       <Footer />
