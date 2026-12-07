@@ -12,7 +12,7 @@ export default function FeaturedWork() {
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow featured-work__eyebrow">
@@ -27,7 +27,7 @@ export default function FeaturedWork() {
             className="featured-work__header-right"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="featured-work__sub">
@@ -47,7 +47,7 @@ export default function FeaturedWork() {
               className={`work-card work-card--${project.layout}`}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
+              viewport={{ once: true, amount: 0.08 }}
               transition={{
                 duration: 0.75,
                 delay: (index % 2) * 0.08,

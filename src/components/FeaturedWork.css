@@ -1,5 +1,6 @@
 .featured-work {
-  padding-block: clamp(56px, 7vw, 108px);
+  padding-top: clamp(32px, 4.5vw, 64px);
+  padding-bottom: clamp(56px, 7vw, 108px);
 }
 
 .featured-work__header {
