@@ -1,0 +1,160 @@
+.recognition-section {
+  padding-block: clamp(56px, 7vw, 108px);
+}
+
+.recognition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.recognition-eyebrow {
+  color: var(--text-muted-warm);
+  margin-bottom: 16px;
+}
+
+.recognition-note {
+  color: var(--text-muted-warm);
+  font-size: 12px;
+}
+
+.recognition-table-wrap {
+  position: relative;
+}
+
+.recognition-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1.5fr 1fr 0.6fr;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-dark-12);
+  color: var(--text-muted-warm);
+  font-size: 12px;
+}
+
+.recognition-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.recognition-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.5fr 1fr 0.6fr;
+  gap: 16px;
+  align-items: center;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border-dark-12);
+  transition: border-color 0.25s ease, padding-inline 0.3s var(--ease-expo);
+}
+
+.recognition-row:hover {
+  border-bottom-color: var(--bg-black);
+}
+
+.recognition-project {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--bg-black);
+}
+
+.recognition-project__slot {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.2em;
+  line-height: 1.2em;
+  overflow: hidden;
+}
+
+.recognition-project__primary,
+.recognition-project__clone {
+  display: block;
+  transition: transform 0.38s var(--ease-expo), color 0.25s ease;
+}
+
+.recognition-project__clone {
+  color: var(--accent-orange);
+}
+
+.recognition-row:hover .recognition-project__primary,
+.recognition-row:hover .recognition-project__clone {
+  transform: translateY(-1.2em);
+}
+
+.recognition-cell {
+  font-size: 16px;
+  color: var(--text-mid-gray);
+}
+
+.recognition-year-col {
+  text-align: right;
+}
+
+.recognition-float {
+  position: absolute;
+  width: 220px;
+  height: 270px;
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transform: translate(24px, -60%);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(244, 239, 232, 0.25);
+  background: var(--bg-black);
+}
+
+.recognition-float__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recognition-float__pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--bg-cream);
+  color: var(--bg-black);
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .recognition-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .recognition-head {
+    display: none;
+  }
+
+  .recognition-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+  }
+
+  .recognition-project {
+    grid-column: 1 / 2;
+  }
+
+  .recognition-year-col {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  .recognition-cell:not(.recognition-year-col) {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+
+  .recognition-float {
+    display: none;
+  }
+}
