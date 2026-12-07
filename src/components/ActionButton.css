@@ -1,0 +1,110 @@
+.action-btn-wrap {
+  display: inline-flex;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding: 6px 6px 6px 18px;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease-expo),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.35s var(--ease-expo);
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.action-btn--cream {
+  background-color: var(--bg-cream);
+  color: var(--bg-black);
+}
+
+.action-btn--cream:hover {
+  background-color: #ffffff;
+}
+
+.action-btn--dark {
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  border: 1px solid var(--border-light-14);
+}
+
+.action-btn--dark:hover {
+  background-color: #191919;
+  border-color: rgba(244, 239, 232, 0.28);
+}
+
+.action-btn--orange {
+  background-color: var(--accent-orange);
+  color: var(--bg-cream);
+}
+
+.action-btn--orange:hover {
+  background-color: #ff5d32;
+}
+
+.action-btn__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.action-btn--cream .action-btn__badge,
+.action-btn--dark .action-btn__badge {
+  background-color: var(--accent-orange);
+  color: var(--bg-cream);
+}
+
+.action-btn--orange .action-btn__badge {
+  background-color: var(--bg-cream);
+  color: var(--bg-black);
+}
+
+.action-btn__arrow {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.38s var(--ease-expo), opacity 0.28s ease;
+}
+
+.action-btn__arrow--primary {
+  transform: translate(0, 0);
+  opacity: 1;
+}
+
+.action-btn__arrow--clone {
+  transform: translate(-18px, -18px);
+  opacity: 0;
+}
+
+.action-btn:hover .action-btn__arrow--primary {
+  transform: translate(18px, 18px);
+  opacity: 0;
+}
+
+.action-btn:hover .action-btn__arrow--clone {
+  transform: translate(0, 0);
+  opacity: 1;
+}
