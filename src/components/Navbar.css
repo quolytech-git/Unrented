@@ -64,7 +64,7 @@
   list-style: none;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(16px, 1.9vw, 28px);
 }
 
 .navbar-link {
@@ -177,7 +177,7 @@
   width: 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .navbar-links,
   .navbar-cta-desktop {
     display: none;

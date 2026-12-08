@@ -6,9 +6,11 @@ import './Navbar.css'
 
 const NAV_ITEMS = [
   { label: 'TOOLS', to: '/unrented/work' },
+  { label: 'PRICING', to: '/unrented/pricing' },
+  { label: 'BUILDERS', to: '/unrented/builders' },
+  { label: 'DEVELOPERS', to: '/unrented/developers' },
   { label: 'SERVICES', to: '/unrented/services' },
-  { label: 'ABOUT', to: '/unrented/studio' },
-  { label: 'NOTES', to: '/unrented/blogs' },
+  { label: 'SUPPORT', to: '/unrented/support' },
 ]
 
 export function StarburstIcon({ size = 22 }) {
