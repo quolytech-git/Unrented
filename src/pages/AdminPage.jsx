@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
 import { StarburstIcon } from '../components/Navbar'
 import ActionButton from '../components/ActionButton'
@@ -444,7 +444,15 @@ export default function AdminPage() {
             </motion.div>
           )}
 
-          {/* OVERVIEW */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={section}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {/* OVERVIEW */}
           {section === 'overview' && (
             <div className="admin-stack">
               <div className="admin-kpis">
@@ -1077,6 +1085,8 @@ export default function AdminPage() {
               </div>
             </div>
           )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </main>
