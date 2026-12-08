@@ -14,7 +14,7 @@ export default function ServicesSection() {
         <div className="services-header">
           <span className="eyebrow services-eyebrow">[ HOW IT WORKS ]</span>
           <h2 className="display-section">
-            Ownership<span className="accent-dot-dark">.</span>
+            Own your stack<span className="accent-dot-dark">.</span>
           </h2>
         </div>
 

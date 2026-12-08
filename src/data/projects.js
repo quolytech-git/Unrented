@@ -1,87 +1,87 @@
 export const PROJECTS = [
   {
     slug: 'quoly-crm-open-source',
-    title: 'QuolyCRM - Own your pipeline',
-    client: 'OPEN-SOURCE CRM',
+    title: 'QuolyCRM replaces HubSpot & Salesforce',
+    client: 'REPLACES $150/SEAT CRM RENTALS',
     category: 'CRM, SELF-HOSTED',
     year: '2026',
     layout: 'wide-left',
     image:
       'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
     summary:
-      'A free, open-source CRM built for teams tired of per-seat SaaS renewals—deployable on your own infrastructure in minutes.',
+      'Free, open-source CRM you host on your own server. Full pipeline, contacts, and webhooks without paying per-seat rent.',
     deliverables: ['MIT License', 'Docker Compose', 'REST & Webhooks', 'CSV Importer'],
     challenge:
-      'Growing teams get locked into expensive per-seat CRM subscriptions where exporting or customizing data costs extra.',
+      'CRM vendors hook you on a free tier, then charge thousands a month the moment your team grows or needs basic exports.',
     outcome:
-      'Tools you own, not rent. Full pipeline, contact timeline, and API access running on your own Postgres instance with zero seat fees.',
+      'Tools you own, not rent. Clone it once, connect your Postgres database, and add unlimited teammates for $0.',
   },
   {
     slug: 'quoly-forms-builder',
-    title: 'QuolyForms - Zero-lock-in intake',
-    client: 'OPEN-SOURCE FORMS',
+    title: 'QuolyForms replaces Typeform',
+    client: 'REPLACES $59/MO FORM BUILDERS',
     category: 'FORMS, AUTOMATION',
     year: '2026',
     layout: 'narrow-right',
     image:
       'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
     summary:
-      'Privacy-first form builder and webhook router with conditional logic, custom domains, and full data ownership.',
+      'Fast, privacy-first forms with conditional logic and webhook routing—without monthly submission caps.',
     deliverables: ['MIT License', 'Schema Builder', 'Webhook Router', 'Spam Shield'],
     challenge:
-      'Standard form SaaS tools gate basic conditional logic and webhook integrations behind pricey monthly tiers.',
+      'Form SaaS apps lock conditional logic, custom domains, and webhook triggers behind expensive monthly plans.',
     outcome:
-      'Unlimited submissions, native webhook routing, and embeddable React widgets you host once and own forever.',
+      'Unlimited forms, unlimited responses, and clean React embeds running on infrastructure you control.',
   },
   {
     slug: 'quoly-pulse-analytics',
-    title: 'Pulse - Lightweight web analytics',
-    client: 'OPEN-SOURCE ANALYTICS',
+    title: 'Pulse replaces Mixpanel & GA',
+    client: 'REPLACES BLOATED ANALYTICS',
     category: 'ANALYTICS, PRIVACY',
     year: '2025',
     layout: 'narrow-left',
     image:
       'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
     summary:
-      'Cookie-free, sub-2KB analytics script with real-time funnels and zero third-party data sharing.',
+      'Sub-2KB cookie-free analytics that tracks real funnels and keeps your visitor data out of third-party ad networks.',
     deliverables: ['MIT License', 'Sub-2KB Script', 'Funnel API', 'GDPR Ready'],
     challenge:
-      'Heavy analytics suites slow down page loads and rent back your own visitor metrics on a monthly meter.',
+      'Analytics tools slow down your site and meter your own traffic back to you every month.',
     outcome:
-      'Clean, fast telemetry stored directly in your own database with instant CSV/JSON export.',
+      'Instant page-speed-friendly telemetry stored in your own database with one-click JSON and CSV export.',
   },
   {
     slug: 'quoly-flow-automations',
-    title: 'Flow - Visual workflow runner',
-    client: 'OPEN-SOURCE WORKFLOWS',
+    title: 'Flow replaces Zapier',
+    client: 'REPLACES PER-TASK BILLING',
     category: 'AUTOMATION, API',
     year: '2025',
     layout: 'wide-right',
     image:
       'https://framerusercontent.com/images/D72AieMUE2d0OQ15rl4YleGb9E.jpg?width=1600&height=1205',
     summary:
-      'Event-driven workflow engine connecting your CRM, email, and webhooks without per-task SaaS billing.',
+      'Self-hosted workflow runner that connects your apps, cron jobs, and webhooks without charging per task.',
     deliverables: ['MIT License', 'Cron & Webhooks', 'Retry Queue', 'TypeScript SDK'],
     challenge:
-      'Per-task automation platforms penalize scale, turning simple background syncs into unpredictable monthly bills.',
+      'Automation platforms punish you for growing—every extra webhook or sync spikes your monthly bill.',
     outcome:
-      'Predictable, self-hosted execution with full logs, replayable jobs, and zero task limits.',
+      'Run millions of background jobs on your own box with full execution logs, retries, and zero task limits.',
   },
   {
     slug: 'quoly-docs-knowledge',
-    title: 'Docs - Team wiki & llms.txt',
-    client: 'OPEN-SOURCE DOCS',
+    title: 'QuolyDocs replaces Notion',
+    client: 'REPLACES PER-USER WIKIS',
     category: 'DOCS, LLMS.TXT',
     year: '2025',
     layout: 'full',
     image:
       'https://framerusercontent.com/images/yUhrSDrqgiqK9WbgJ4EVuBq3Mk.png?width=1200&height=800',
     summary:
-      'Markdown-native documentation and internal knowledge base that automatically generates sitemap.xml and llms.txt.',
+      'Plain-text, Git-backed team wiki and public docs engine that ships sitemap.xml and llms.txt out of the box.',
     deliverables: ['MIT License', 'MDX Engine', 'Sitemap Pipeline', 'llms.txt Export'],
     challenge:
-      'Documentation platforms lock team knowledge behind proprietary editors and charge per contributor.',
+      'Wiki tools trap company knowledge in proprietary formats and charge for every new employee who opens a doc.',
     outcome:
-      'Plain-text Git-backed docs with instant prerendering and AI-ready llms.txt output out of the box.',
+      'Fast markdown docs you own in Git forever, with instant prerendering and AI-ready llms.txt built in.',
   },
 ]

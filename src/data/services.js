@@ -1,35 +1,35 @@
 export const SERVICES = [
   {
     id: 'self-hosted',
-    title: 'Open-Source Tools',
-    badge: '01 — OPEN-SOURCE TOOLS',
+    title: 'Free Open-Source',
+    badge: '01 — FREE FOREVER',
     description:
-      'Free, MIT-licensed business tools you clone, self-host, and own outright—with zero per-seat SaaS fees.',
+      'Grab the repo, spin up Docker, and drop a paid SaaS app today. Zero seat fees, zero subscriptions, zero catch.',
     tags: ['MIT LICENSE', 'DOCKER', 'ZERO LOCK-IN', 'FREE FOREVER'],
-    price: '$0 / OPEN SOURCE',
-    timeline: 'DEPLOY IN MINUTES',
+    price: '$0 / FOREVER',
+    timeline: 'DEPLOY IN 10 MINS',
     image:
       'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
   },
   {
     id: 'setup',
-    title: 'Managed Setup',
-    badge: '02 — MANAGED SETUP',
+    title: 'Done-For-You Setup',
+    badge: '02 — ONE-TIME SETUP',
     description:
-      'We deploy, configure, and secure your Unrented stack on your own cloud or VPS so your team owns every key.',
-    tags: ['YOUR CLOUD', 'SSL & BACKUPS', 'SSO', 'HANDOVER'],
-    price: 'ONE-TIME SETUP',
+      'Don’t want to touch servers? We install and lock down your Unrented stack on your own cloud, then hand you the keys.',
+    tags: ['YOUR CLOUD', 'SSL & BACKUPS', 'SSO', 'FULL HANDOVER'],
+    price: 'ONE-TIME FEE',
     timeline: '1 — 2 WEEKS',
     image:
       'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
   },
   {
     id: 'migration',
-    title: 'SaaS Migration',
-    badge: '03 — SAAS MIGRATION',
+    title: 'Drop a Paid App',
+    badge: '03 — CLEAN EXIT',
     description:
-      'Clean data export from rented SaaS tools into open-source databases with zero downtime or lost history.',
-    tags: ['DATA EXPORT', 'SCHEMA MAP', 'API SYNC', 'CLEANUP'],
+      'We pull your contacts, forms, and history out of rented SaaS tools and move everything cleanly into databases you own.',
+    tags: ['DATA EXPORT', 'SCHEMA MAP', 'ZERO DOWNTIME', 'CLEANUP'],
     price: 'FIXED SCOPE',
     timeline: '2 — 3 WEEKS',
     image:
@@ -37,11 +37,11 @@ export const SERVICES = [
   },
   {
     id: 'custom',
-    title: 'Custom Extensions',
-    badge: '04 — CUSTOM EXTENSIONS',
+    title: 'Custom Builds',
+    badge: '04 — YOUR CODE',
     description:
-      'Tailored plugins, integrations, and workflows built directly on top of Unrented tools—code you own 100%.',
-    tags: ['REACT', 'NODE / API', 'WEBHOOKS', 'FULL SOURCE'],
+      'Need a specific workflow or integration? We build it directly on top of Unrented and hand over 100% of the source.',
+    tags: ['REACT', 'NODE / API', 'WEBHOOKS', 'YOU OWN THE CODE'],
     price: 'CUSTOM QUOTE',
     timeline: '2 — 4 WEEKS',
     image:

@@ -16,10 +16,10 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow featured-work__eyebrow">
-              [ OPEN-SOURCE CATALOG — 2025/26 ]
+              [ FREE ALTERNATIVES — 2025/26 ]
             </span>
             <h2 className="display-section">
-              Open tools<span className="accent-dot">.</span>
+              Drop paid apps<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
@@ -31,11 +31,11 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="featured-work__sub">
-              Tools you own, not rent. Free, open-source software built by
-              QuolyTech to replace recurring per-seat SaaS subscriptions.
+              Free, open-source replacements for the SaaS apps charging you
+              monthly rent. Clone once, host anywhere, own it forever.
             </p>
             <ActionButton to="/unrented/work" variant="dark">
-              ALL TOOLS
+              SEE ALL TOOLS
             </ActionButton>
           </motion.div>
         </div>
