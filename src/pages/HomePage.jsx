@@ -1,5 +1,6 @@
 import Hero from '../components/Hero'
 import LogoMarquee from '../components/LogoMarquee'
+import FilmReelSection from '../components/FilmReelSection'
 import StudioIntro from '../components/StudioIntro'
 import FeaturedWork from '../components/FeaturedWork'
 import ServicesSection from '../components/ServicesSection'
@@ -17,6 +18,7 @@ export default function HomePage() {
     <main>
       <Hero />
       <LogoMarquee />
+      <FilmReelSection />
       <StudioIntro />
       <FeaturedWork />
       <ServicesSection />
