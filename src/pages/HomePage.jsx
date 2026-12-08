@@ -7,6 +7,7 @@ import AboutSection from '../components/AboutSection'
 import StudioMethod from '../components/StudioMethod'
 import TestimonialsSection from '../components/TestimonialsSection'
 import RecognitionSection from '../components/RecognitionSection'
+import SavingsTickerSection from '../components/SavingsTickerSection'
 import FaqSection from '../components/FaqSection'
 import CtaBanner from '../components/CtaBanner'
 
@@ -22,6 +23,7 @@ export default function HomePage() {
       <StudioMethod />
       <TestimonialsSection />
       <RecognitionSection />
+      <SavingsTickerSection />
       <FaqSection />
       <CtaBanner />
     </main>
