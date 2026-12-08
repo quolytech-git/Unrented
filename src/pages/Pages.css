@@ -139,6 +139,142 @@
   letter-spacing: -0.035em;
 }
 
+/* Setup Guide on Tool Detail */
+.setup-guide-card {
+  margin-top: 48px;
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  border-radius: var(--radius-section);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--border-light-14);
+}
+
+.setup-guide-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-light-14);
+}
+
+.setup-guide-eyebrow {
+  color: var(--text-cream-72);
+  margin-bottom: 12px;
+}
+
+.setup-guide-title {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.setup-guide-badge {
+  color: var(--accent-orange);
+  font-size: 12px;
+}
+
+.setup-steps-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.setup-step-row {
+  padding-block: 24px;
+  border-bottom: 1px solid var(--border-light-14);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.setup-step-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.setup-step-num {
+  color: var(--accent-orange);
+  font-size: 12px;
+}
+
+.setup-step-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.setup-terminal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-light-14);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.setup-terminal-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--bg-cream);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.setup-copy-btn {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--surface-cream-8);
+  border: 1px solid var(--border-light-14);
+  color: var(--bg-cream);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.setup-copy-btn:hover {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.setup-env-section {
+  padding-top: 28px;
+}
+
+.setup-env-table {
+  margin-top: 12px;
+  border-top: 1px solid var(--border-light-14);
+}
+
+.setup-env-row {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr 1.2fr;
+  gap: 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border-light-14);
+  align-items: center;
+}
+
+.setup-env-key {
+  color: var(--accent-orange);
+  font-size: 12px;
+}
+
+.setup-env-ex {
+  color: var(--bg-cream);
+  font-size: 12px;
+  text-transform: none;
+}
+
+.setup-env-note {
+  color: var(--text-cream-72);
+  font-size: 14px;
+}
+
 /* Services Matrix */
 .services-matrix {
   border-top: 1px solid var(--border-dark-12);
@@ -383,8 +519,14 @@
   .service-matrix-row,
   .blogs-grid,
   .contact-grid,
-  .form-row {
+  .form-row,
+  .setup-env-row {
     grid-template-columns: 1fr;
+  }
+
+  .setup-guide-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .case-next-bar {
