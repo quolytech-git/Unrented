@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
 
@@ -14,11 +14,12 @@ const AI_FILTERS = [
 ]
 
 export default function WorkPage() {
+  const { tools } = useTools()
   const [filter, setFilter] = useState('ALL')
   const [aiFilter, setAiFilter] = useState('all')
   const [query, setQuery] = useState('')
 
-  const filtered = PROJECTS.filter((p) => {
+  const filtered = tools.filter((p) => {
     const matchesCat = filter === 'ALL' || p.category.includes(filter)
     const matchesAi = aiFilter === 'all' || p.aiFilter === aiFilter
     const q = query.trim().toLowerCase()

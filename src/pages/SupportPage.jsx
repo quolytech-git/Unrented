@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import './Pages.css'
 
-const APP_CHOICES = [
-  'The Unrented website itself',
-  ...PROJECTS.map((p) => p.title),
-  'Something else — feedback or idea',
-]
-
 export default function SupportPage() {
+  const { tools } = useTools()
+  const APP_CHOICES = [
+    'The Unrented website itself',
+    ...tools.map((p) => p.title),
+    'Something else — feedback or idea',
+  ]
   const [selectedApp, setSelectedApp] = useState(APP_CHOICES[0])
   const [details, setDetails] = useState('')
   const [email, setEmail] = useState('')

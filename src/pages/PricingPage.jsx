@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
 import CtaBanner from '../components/CtaBanner'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import './Pages.css'
 
 const PLANS = [
@@ -30,8 +30,9 @@ const PLANS = [
 ]
 
 export default function PricingPage() {
+  const { tools } = useTools()
   const [seats, setSeats] = useState(5)
-  const saasCost = PROJECTS.reduce((acc, p) => acc + p.replacesPriceMo, 0) * Math.max(1, Math.round(seats / 3))
+  const saasCost = tools.reduce((acc, p) => acc + (p.replacesPriceMo || 0), 0) * Math.max(1, Math.round(seats / 3))
 
   return (
     <main className="subpage">
