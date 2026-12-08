@@ -11,13 +11,14 @@ export default function ServicesPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ CAPABILITIES ]</span>
+          <span className="eyebrow subpage-eyebrow">[ OWN YOUR STACK ]</span>
           <h1 className="display-section">
             Services<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            We partner with ambitious teams on strategy, visual identity, Framer
-            websites, and motion systems—built to work as one living system.
+            Every Unrented tool is free to clone and run yourself. Want a clean
+            exit from HubSpot, Typeform, or Zapier? We handle setup, migration,
+            and custom builds for a single flat scope.
           </p>
         </div>
       </section>
@@ -40,8 +41,8 @@ export default function ServicesPage() {
                     {service.price}
                   </span>
                 </div>
-                <ActionButton to="/contact" variant="dark">
-                  BOOK SPRINT
+                <ActionButton to="/unrented/contact" variant="dark">
+                  GET STARTED
                 </ActionButton>
               </div>
             ))}

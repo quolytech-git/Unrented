@@ -10,13 +10,14 @@ export default function StudioPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ ABOUT KONTRA ]</span>
+          <span className="eyebrow subpage-eyebrow">[ ABOUT UNRENTED ]</span>
           <h1 className="display-section">
-            Studio<span className="accent-dot">.</span>
+            Unrented<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Founded in Lisbon in 2014. A senior team of strategists, designers,
-            and motion directors building brands that refuse to blend in.
+            Tools you own, not rent. Unrented is the open-source part of
+            quolytech.com—built for teams done paying monthly rent for basic
+            software.
           </p>
         </div>
       </section>

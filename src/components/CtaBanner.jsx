@@ -29,13 +29,13 @@ export default function CtaBanner() {
           <span className="eyebrow cta-banner__eyebrow">[ TOOLS YOU OWN, NOT RENT. ]</span>
 
           <h2 className="display-cta cta-banner__title">
-            STOP RENTING
+            CANCEL THE
             <br />
-            <span className="accent-dot">SOFTWARE.</span>
+            <span className="accent-dot">SUBSCRIPTIONS.</span>
           </h2>
 
           <ActionButton to="/unrented/contact" variant="dark">
-            DEPLOY WITH US
+            DROP A PAID APP
           </ActionButton>
         </motion.div>
       </div>
