@@ -4,27 +4,28 @@
 
 > *"Tools you own, not rent."*
 
-## About Unrented
+## Key Features
 
-- **100% Open-Source Code**: MIT-licensed software you can inspect, clone, self-host, and extend.
-- **Zero Lock-In**: Your database, backups, custom domains, and API keys live on your own infrastructure.
-- **Included Catalog**:
-  - **QuolyCRM** — Self-hosted open-source CRM (`/unrented/work/quoly-crm-open-source`)
-  - **QuolyForms** — Privacy-first form builder & webhook router (`/unrented/work/quoly-forms-builder`)
-  - **Pulse Analytics** — Cookie-free, sub-2KB web analytics (`/unrented/work/quoly-pulse-analytics`)
-  - **Flow Runner** — Event-driven workflow automation engine (`/unrented/work/quoly-flow-automations`)
-  - **QuolyDocs** — Markdown-native team wiki with `sitemap.xml` & `llms.txt` export (`/unrented/work/quoly-docs-knowledge`)
+- **Open-Source Tools Catalog** (`/unrented/work`): Searchable, filterable by category and AI mode (`No AI needed`, `Local / BYO Key`, `API / llms.txt`), with approval ratings, 7-day install counts, and monthly SaaS savings.
+- **Full Tool Setup Guides** (`/unrented/work/:slug`): Step-by-step terminal commands (`git clone`, `docker compose up -d`), one-click `COPY` buttons, required environment variables, and `Compared with` cost breakdowns.
+- **Admin CMS Dashboard** (`/unrented/admin`): Editorial command center with persistent obsidian sidebar, live KPIs, 7-day install distribution chart, activity log, full Create/Edit/Duplicate/Delete tool editor with live card preview, community repo approval queue, builder verification, and live `sitemap.xml` & `llms.txt` generator.
+- **Unrented Guide & FIFA-Style Intro Tutor**: Context-aware assistant (`ASSIST / GUIDE`) with a spotlight walkthrough across the site and step-by-step setup coaching inside every tool page.
+- **Unrented Film Reel & Live Savings Ticker**: Interactive 4-chapter motion reel (`PLAY / PAUSE`, `MUTE / UNMUTE`), live-ticking savings counter, and Paid → Free replacement pills.
+- **Editorial Motion System**: Initial curtain loading screen, smooth route-switch crossfades (`RouteTransition`), scroll-scrubbed word reveals, 3D click-to-flip cards, and `prefers-reduced-motion` support.
 
 ## Routes
 
-- `/unrented/` — Unrented overview & featured catalog
-- `/unrented/work` — Open-source tools catalog
-- `/unrented/work/:slug` — Tool details & deliverables
-- `/unrented/services` — Open-source tools, managed setup, SaaS migration & custom extensions
-- `/unrented/studio` — About Unrented & QuolyTech open-source ethos
-- `/unrented/blogs` — Engineering notes & essays
-- `/unrented/contact` — Project & deployment inquiry form
-- `/unrented/legal` — Privacy policy, terms & cookie notice
+- `/unrented/` — Home overview, Film Reel, Featured Tools, Savings Ticker, Dual-Audience Switcher, FAQ
+- `/unrented/work` — Open-source tools catalog with search & AI-mode filters
+- `/unrented/work/:slug` — Tool detail, `Compared with` savings, and step-by-step self-host setup guide
+- `/unrented/pricing` — `$0` self-hosted vs. shared AI balance & interactive team savings calculator
+- `/unrented/builders` & `/unrented/u/:handle` — 5-tier Builder Ladder (`100` → `100K` weekly users), leaderboard & builder profiles
+- `/unrented/developers` — OpenAI/Anthropic-compatible API endpoints, model aliases & quickstart `curl`
+- `/unrented/services` — Open-source tools, done-for-you setup, SaaS migration & custom builds
+- `/unrented/support` — Tool-specific bug reports & self-serve plan cancellation
+- `/unrented/contact` — Dual-mode `Drop a Paid App` & `Submit a Repo` form
+- `/unrented/login` & `/unrented/signup` — Editorial authentication page
+- `/unrented/admin` — Full Admin CMS Dashboard
 
 ## Tech Stack
 
