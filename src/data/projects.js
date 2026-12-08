@@ -15,8 +15,7 @@ export const PROJECTS = [
     category: 'CRM, SELF-HOSTED',
     year: '2026',
     layout: 'wide-left',
-    image:
-      'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
+    image: '/images/unrented-crm.jpg',
     summary:
       'Free, open-source CRM you host on your own server. Full pipeline, contacts, and webhooks without paying per-seat rent.',
     deliverables: ['MIT License', 'Docker Compose', 'REST & Webhooks', 'CSV Importer'],
