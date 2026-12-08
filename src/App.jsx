@@ -14,6 +14,7 @@ import PricingPage from './pages/PricingPage'
 import BuildersPage from './pages/BuildersPage'
 import BuilderProfilePage from './pages/BuilderProfilePage'
 import DevelopersPage from './pages/DevelopersPage'
+import SupportPage from './pages/SupportPage'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -74,6 +75,9 @@ export default function App() {
 
         <Route path="/developers" element={<DevelopersPage />} />
         <Route path="/unrented/developers" element={<DevelopersPage />} />
+
+        <Route path="/support" element={<SupportPage />} />
+        <Route path="/unrented/support" element={<SupportPage />} />
 
         <Route path="*" element={<HomePage />} />
       </Routes>
