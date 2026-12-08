@@ -47,6 +47,26 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/unrented/pricing" className="footer-link">
+                      Pricing
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/unrented/builders" className="footer-link">
+                      Builders
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/unrented/developers" className="footer-link">
+                      Developers
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/unrented/support" className="footer-link">
+                      Support
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/unrented/contact" className="footer-link">
                       Contact
                     </Link>
@@ -68,8 +88,8 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/legal#cookies" className="footer-link">
-                      Cookies
+                    <Link to="/unrented/support#billing" className="footer-link">
+                      Cancel a plan
                     </Link>
                   </li>
                 </ul>
