@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="290" viewBox="0 0 840 290">
+<defs>
+<linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="100%" stop-color="#60a5fa"/>
+</linearGradient>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#3b82f6" stop-opacity="0"/>
+<stop offset="50%" stop-color="#3b82f6" stop-opacity="0.18"/>
+<stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+</linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<path d="M24 0H0V24" fill="none" stroke="#1f2937" stroke-width="1"/>
+</pattern>
+<clipPath id="card"><rect x="1" y="1" width="838" height="288" rx="16"/></clipPath>
+</defs>
+<style>
+.mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+.sans { font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+.ln { opacity: 0; }
+.l1 { animation: k1 10s infinite; }
+.l2 { animation: k2 10s infinite; }
+.l3 { animation: k3 10s infinite; }
+.l4 { animation: k4 10s infinite; }
+.l5 { animation: k5 10s infinite; }
+.l6 { animation: k6 10s infinite; }
+@keyframes k1 { 0%,2%{opacity:0} 4%,94%{opacity:1} 97%,100%{opacity:0} }
+@keyframes k2 { 0%,14%{opacity:0} 16%,94%{opacity:1} 97%,100%{opacity:0} }
+@keyframes k3 { 0%,24%{opacity:0} 26%,94%{opacity:1} 97%,100%{opacity:0} }
+@keyframes k4 { 0%,34%{opacity:0} 36%,94%{opacity:1} 97%,100%{opacity:0} }
+@keyframes k5 { 0%,46%{opacity:0} 48%,94%{opacity:1} 97%,100%{opacity:0} }
+@keyframes k6 { 0%,56%{opacity:0} 58%,94%{opacity:1} 97%,100%{opacity:0} }
+.cursor { animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.sweep { animation: sweep 6s ease-in-out infinite; }
+@keyframes sweep { 0% { transform: translateX(-420px); } 100% { transform: translateX(900px); } }
+.rise { animation: rise 1.2s ease-out both; }
+.rise2 { animation: rise 1.2s .25s ease-out both; }
+.rise3 { animation: rise 1.2s .5s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+<g clip-path="url(#card)">
+<rect width="840" height="290" fill="#0d1117"/>
+<rect width="840" height="290" fill="url(#grid)" opacity=".55"/>
+<rect class="sweep" x="0" y="0" width="420" height="290" fill="url(#sweep)"/>
+</g>
+<rect x="1" y="1" width="838" height="288" rx="16" fill="none" stroke="#1f2937" stroke-width="2"/>
+<rect x="28" y="30" width="420" height="230" rx="10" fill="#010409" stroke="#30363d"/>
+<circle cx="48" cy="50" r="5" fill="#ff5f56"/>
+<circle cx="66" cy="50" r="5" fill="#ffbd2e"/>
+<circle cx="84" cy="50" r="5" fill="#27c93f"/>
+<text x="238" y="54" text-anchor="middle" class="mono" font-size="12" fill="#6e7681">unrented — bash</text>
+<line x1="28" y1="68" x2="448" y2="68" stroke="#21262d"/>
+<g class="mono" font-size="15">
+<text x="48" y="100" class="ln l1"><tspan fill="#3b82f6">$</tspan><tspan fill="#e6edf3"> unrented --about</tspan></text>
+<text x="48" y="128" class="ln l2" fill="#8b949e">→ <tspan fill="#c9d1d9">free and open source</tspan></text>
+<text x="48" y="154" class="ln l3" fill="#8b949e">→ <tspan fill="#c9d1d9">no subscriptions</tspan></text>
+<text x="48" y="180" class="ln l4" fill="#8b949e">→ <tspan fill="#c9d1d9">you own the code</tspan></text>
+<text x="48" y="210" class="ln l5"><tspan fill="#3fb950">✓</tspan><tspan fill="#e6edf3"> tools you own, not rent.</tspan></text>
+<g class="ln l6">
+<text x="48" y="240" fill="#3b82f6">$</text>
+<rect class="cursor" x="64" y="228" width="9" height="16" fill="#e6edf3"/>
+</g>
+</g>
+<text x="486" y="92" class="sans rise" font-size="12" letter-spacing="3" fill="#3b82f6" font-weight="600">QUOLYTECH OPEN SOFTWARE</text>
+<text x="482" y="152" class="sans rise2" font-size="58" font-weight="800" fill="url(#word)" letter-spacing="-1">Unrented</text>
+<text x="486" y="188" class="sans rise3" font-size="19" fill="#c9d1d9">Tools you own, not rent.</text>
+<rect x="486" y="214" width="138" height="36" rx="18" fill="#0f1b33" stroke="#1e3a8a"/>
+<circle cx="506" cy="232" r="5" fill="#3b82f6">
+<animate attributeName="opacity" values="1;.3;1" dur="1.8s" repeatCount="indefinite"/>
+</circle>
+<circle cx="506" cy="232" r="5" fill="none" stroke="#3b82f6" stroke-width="2">
+<animate attributeName="r" values="5;12" dur="1.8s" repeatCount="indefinite"/>
+<animate attributeName="opacity" values=".8;0" dur="1.8s" repeatCount="indefinite"/>
+</circle>
+<text x="520" y="237" class="sans" font-size="14" font-weight="600" fill="#e6edf3">Coming soon</text>
+</svg>

@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="docs/unrented.svg" alt="Unrented: tools you own, not rent. Coming soon." width="100%" />
+</p>
+
+> **Coming soon.** Unrented is still being built.
+
 # Unrented — Tools you own, not rent.
 
 **Unrented** is the open-source division of **QuolyTech** (`quolytech.com/unrented/`). It holds QuolyTech's free, open-source tools built for teams done with recurring per-seat SaaS subscriptions.
@@ -47,3 +53,7 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Licence
+
+[MIT](LICENSE) © 2026 QuolyTech
