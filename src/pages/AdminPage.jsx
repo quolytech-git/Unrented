@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
+import { StarburstIcon } from '../components/Navbar'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
 import './AdminPage.css'
@@ -22,6 +23,29 @@ const EMPTY_FORM = {
   setupRaw:
     'Clone repository :: git clone https://github.com/quolytech-git/tool.git\nBoot container :: docker compose up -d',
 }
+
+const INITIAL_SUBMISSIONS = [
+  {
+    id: 'sub-1',
+    title: 'QuolyMail replaces Mailchimp',
+    replacesApp: 'Mailchimp',
+    replacesPriceMo: 75,
+    githubUrl: 'https://github.com/quolytech-git/quoly-mail',
+    submittedBy: '@oresti',
+    status: 'PENDING REVIEW',
+    summary: 'Self-hosted transactional & campaign mailer with DKIM and webhooks.',
+  },
+  {
+    id: 'sub-2',
+    title: 'QuolyCal replaces Calendly',
+    replacesApp: 'Calendly',
+    replacesPriceMo: 16,
+    githubUrl: 'https://github.com/quolytech-git/quoly-cal',
+    submittedBy: '@marchetti',
+    status: 'PENDING REVIEW',
+    summary: 'Open-source booking links synced with your own CalDAV or Google Calendar.',
+  },
+]
 
 function slugify(text) {
   return text
@@ -49,9 +73,11 @@ function parseSetupSteps(raw) {
 
 export default function AdminPage() {
   const { tools, addTool, updateTool, deleteTool, resetTools } = useTools()
-  const [tab, setTab] = useState('catalog')
+  const [section, setSection] = useState('overview')
   const [editingSlug, setEditingSlug] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
+  const [search, setSearch] = useState('')
+  const [submissions, setSubmissions] = useState(INITIAL_SUBMISSIONS)
   const [notice, setNotice] = useState('')
 
   const totalInstalls = tools.reduce((sum, t) => sum + (t.installs7d || 0), 0)
@@ -59,11 +85,22 @@ export default function AdminPage() {
   const avgApproval = tools.length
     ? Math.round(tools.reduce((sum, t) => sum + (t.approvalPct || 90), 0) / tools.length)
     : 0
+  const maxInstalls = Math.max(1, ...tools.map((t) => t.installs7d || 1))
+
+  const filteredTools = tools.filter((t) => {
+    const q = search.trim().toLowerCase()
+    if (!q) return true
+    return (
+      t.title.toLowerCase().includes(q) ||
+      (t.replacesApp || '').toLowerCase().includes(q) ||
+      (t.category || '').toLowerCase().includes(q)
+    )
+  })
 
   const startCreate = () => {
     setEditingSlug(null)
     setForm(EMPTY_FORM)
-    setTab('editor')
+    setSection('editor')
   }
 
   const startEdit = (tool) => {
@@ -85,7 +122,7 @@ export default function AdminPage() {
         .map((s) => `${s.title} :: ${s.command}`)
         .join('\n'),
     })
-    setTab('editor')
+    setSection('editor')
   }
 
   const handleSave = (e) => {
@@ -138,96 +175,167 @@ export default function AdminPage() {
       setNotice(`Published "${payload.title}" to the live catalog.`)
     }
 
-    setTab('catalog')
+    setSection('catalog')
     setEditingSlug(null)
   }
 
+  const approveSubmission = (sub) => {
+    addTool({
+      slug: slugify(sub.title),
+      title: sub.title,
+      client: `REPLACES $${sub.replacesPriceMo}/MO ${sub.replacesApp.toUpperCase()}`,
+      replacesApp: sub.replacesApp,
+      replacesPriceMo: sub.replacesPriceMo,
+      approvalPct: 92,
+      installs7d: 85,
+      upvotes: 14,
+      aiMode: 'No AI needed',
+      aiFilter: 'none',
+      platform: 'Docker / Web',
+      githubUrl: sub.githubUrl,
+      category: 'OPEN SOURCE, COMMUNITY',
+      year: '2026',
+      layout: 'wide-left',
+      image: '/images/unrented-reel-poster.jpg',
+      summary: sub.summary,
+      deliverables: ['MIT License', 'Docker Compose'],
+      challenge: `Replacing ${sub.replacesApp} removes per-seat SaaS rent.`,
+      outcome: 'Self-hosted open-source tool verified by Unrented.',
+      setupSteps: [
+        { title: 'Clone repository', command: `git clone ${sub.githubUrl}.git` },
+        { title: 'Start with Docker', command: 'docker compose up -d' },
+      ],
+    })
+    setSubmissions((prev) => prev.filter((item) => item.id !== sub.id))
+    setNotice(`Approved & published "${sub.title}" to live catalog.`)
+  }
+
+  const exportCatalogJson = () => {
+    const blob = new Blob([JSON.stringify(tools, null, 2)], {
+      type: 'application/json',
+    })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'unrented-catalog.json'
+    a.click()
+    URL.revokeObjectURL(url)
+    setNotice('Exported unrented-catalog.json.')
+  }
+
+  const navItems = [
+    { id: 'overview', label: 'Overview', count: null },
+    { id: 'catalog', label: 'Tools Catalog', count: tools.length },
+    { id: 'editor', label: editingSlug ? 'Edit Tool' : 'Post New Tool', count: null },
+    { id: 'submissions', label: 'Submissions', count: submissions.length },
+    { id: 'settings', label: 'CMS Settings', count: null },
+  ]
+
   return (
-    <main className="subpage">
-      <section className="admin-hero-wrap">
-        <div className="admin-hero-card section-card-shell">
-          <div className="admin-hero-top">
-            <div>
-              <span className="eyebrow admin-eyebrow">
-                [ UNRENTED CMS — ADMIN COMMAND ]
+    <main className="admin-shell">
+      <div className="container admin-layout">
+        {/* Persistent Dark Obsidian Sidebar */}
+        <aside className="admin-sidebar" aria-label="Admin navigation">
+          <div>
+            <div className="admin-sidebar__brand">
+              <span className="admin-sidebar__star">
+                <StarburstIcon size={20} />
               </span>
-              <h1 className="display-subsection">
-                Dashboard<span className="accent-dot">.</span>
-              </h1>
-            </div>
-            <ActionButton onClick={startCreate} variant="orange">
-              POST NEW TOOL
-            </ActionButton>
-          </div>
-
-          <div className="admin-kpis">
-            <div className="admin-kpi-box">
-              <div className="admin-kpi-num">{tools.length}</div>
-              <span className="mono-label admin-kpi-label">LIVE OPEN TOOLS</span>
-            </div>
-            <div className="admin-kpi-box">
-              <div className="admin-kpi-num">
-                {totalInstalls.toLocaleString()}
-              </div>
-              <span className="mono-label admin-kpi-label">7D INSTALLS</span>
-            </div>
-            <div className="admin-kpi-box">
-              <div className="admin-kpi-num">
-                {avgApproval}
-                <span className="accent-dot">%</span>
-              </div>
-              <span className="mono-label admin-kpi-label">AVG APPROVAL</span>
-            </div>
-            <div className="admin-kpi-box">
-              <div className="admin-kpi-num">
-                ${totalSavedMo}
-                <span className="accent-dot">/mo</span>
-              </div>
-              <span className="mono-label admin-kpi-label">SAAS REPLACED</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="subpage-section">
-        <div className="container">
-          <div className="admin-toolbar">
-            <div className="work-filters" style={{ marginTop: 0 }}>
-              <button
-                type="button"
-                onClick={() => setTab('catalog')}
-                className={`filter-pill mono-label ${
-                  tab === 'catalog' ? 'filter-pill--active' : ''
-                }`}
-              >
-                CATALOG ({tools.length})
-              </button>
-              <button
-                type="button"
-                onClick={startCreate}
-                className={`filter-pill mono-label ${
-                  tab === 'editor' && !editingSlug ? 'filter-pill--active' : ''
-                }`}
-              >
-                + POST NEW TOOL
-              </button>
-              {editingSlug && (
-                <span className="filter-pill filter-pill--active mono-label">
-                  EDITING: {editingSlug}
+              <div>
+                <div className="admin-sidebar__name">Unrented CMS</div>
+                <span className="mono-label admin-sidebar__ver">
+                  ADMIN COMMAND
                 </span>
-              )}
+              </div>
             </div>
 
+            <nav className="admin-sidebar__nav">
+              {navItems.map((item) => {
+                const active = section === item.id
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() =>
+                      item.id === 'editor' && !editingSlug
+                        ? startCreate()
+                        : setSection(item.id)
+                    }
+                    className={`admin-nav-btn ${
+                      active ? 'admin-nav-btn--active' : ''
+                    }`}
+                  >
+                    <span className="admin-nav-btn__left">
+                      <span className="admin-nav-dot" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </span>
+                    {item.count !== null && (
+                      <span className="mono-label admin-nav-count">
+                        {item.count}
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </nav>
+          </div>
+
+          <div className="admin-sidebar__footer">
+            <div className="admin-sync-badge">
+              <span className="about-availability__dot" aria-hidden="true" />
+              <span className="mono-label">LIVE SYNC ACTIVE</span>
+            </div>
+
+            <Link to="/unrented/" className="admin-sidebar__link mono-label">
+              VIEW LIVE SITE ↗
+            </Link>
             <button
               type="button"
               onClick={() => {
                 resetTools()
                 setNotice('Restored default Unrented catalog.')
               }}
-              className="mono-label admin-reset-btn"
+              className="admin-sidebar__link admin-sidebar__link--muted mono-label"
             >
-              RESET TO DEFAULTS
+              RESET DEFAULTS
             </button>
+          </div>
+        </aside>
+
+        {/* Main Command Workspace */}
+        <div className="admin-workspace">
+          <div className="admin-topbar">
+            <div>
+              <span className="eyebrow admin-topbar__eyebrow">
+                [ QUOLYTECH.COM / UNRENTED CMS ]
+              </span>
+              <h1 className="admin-topbar__title">
+                {section === 'overview' && 'Overview'}
+                {section === 'catalog' && 'Tools Catalog'}
+                {section === 'editor' &&
+                  (editingSlug ? 'Edit Tool' : 'Post New Tool')}
+                {section === 'submissions' && 'Community Queue'}
+                {section === 'settings' && 'CMS Settings'}
+                <span className="accent-dot">.</span>
+              </h1>
+            </div>
+
+            <div className="admin-topbar__actions">
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value)
+                  if (section === 'overview') setSection('catalog')
+                }}
+                placeholder="Search tools..."
+                className="admin-search-input"
+                aria-label="Search tools in CMS"
+              />
+              <ActionButton onClick={startCreate} variant="orange">
+                POST NEW TOOL
+              </ActionButton>
+            </div>
           </div>
 
           {notice && (
@@ -243,216 +351,458 @@ export default function AdminPage() {
             </motion.div>
           )}
 
-          {tab === 'catalog' ? (
-            <div className="recognition-table-wrap">
-              <div className="recognition-head mono-label">
-                <span>TOOL</span>
-                <span>REPLACES</span>
-                <span>INSTALLS / SAVES</span>
-                <span className="recognition-year-col">ACTIONS</span>
-              </div>
-              <div className="recognition-rows">
-                {tools.map((tool) => (
-                  <div key={tool.slug} className="recognition-row admin-row">
-                    <div>
-                      <div className="admin-row-title">{tool.title}</div>
-                      <div className="mono-label admin-row-sub">
-                        {tool.category} · {tool.platform}
-                      </div>
-                    </div>
-                    <span className="recognition-cell">{tool.replacesApp}</span>
-                    <span className="recognition-cell mono-label">
-                      {(tool.installs7d || 0).toLocaleString()} · $
-                      {tool.replacesPriceMo}/MO
-                    </span>
-                    <div className="admin-row-actions">
-                      <button
-                        type="button"
-                        onClick={() => startEdit(tool)}
-                        className="filter-pill mono-label"
-                      >
-                        EDIT
-                      </button>
-                      <Link
-                        to={`/unrented/work/${tool.slug}`}
-                        className="filter-pill mono-label"
-                      >
-                        VIEW ↗
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          deleteTool(tool.slug)
-                          setNotice(`Removed "${tool.title}" from catalog.`)
-                        }}
-                        className="filter-pill mono-label admin-delete-btn"
-                      >
-                        DELETE
-                      </button>
-                    </div>
+          {/* OVERVIEW */}
+          {section === 'overview' && (
+            <div className="admin-stack">
+              <div className="admin-kpis">
+                <div className="admin-kpi-card">
+                  <span className="mono-label admin-kpi-card__label">
+                    LIVE OPEN TOOLS
+                  </span>
+                  <div className="admin-kpi-card__num">{tools.length}</div>
+                </div>
+                <div className="admin-kpi-card">
+                  <span className="mono-label admin-kpi-card__label">
+                    7D INSTALLS
+                  </span>
+                  <div className="admin-kpi-card__num">
+                    {totalInstalls.toLocaleString()}
                   </div>
-                ))}
+                </div>
+                <div className="admin-kpi-card">
+                  <span className="mono-label admin-kpi-card__label">
+                    AVG APPROVAL
+                  </span>
+                  <div className="admin-kpi-card__num">
+                    {avgApproval}
+                    <span className="accent-dot">%</span>
+                  </div>
+                </div>
+                <div className="admin-kpi-card">
+                  <span className="mono-label admin-kpi-card__label">
+                    SAAS REPLACED
+                  </span>
+                  <div className="admin-kpi-card__num">
+                    ${totalSavedMo}
+                    <span className="accent-dot">/mo</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="admin-overview-grid">
+                <div className="admin-panel-card">
+                  <div className="admin-panel-card__head">
+                    <span className="mono-label case-label">
+                      [ 7-DAY INSTALL DISTRIBUTION ]
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setSection('catalog')}
+                      className="mono-label admin-inline-link"
+                    >
+                      MANAGE ALL ↗
+                    </button>
+                  </div>
+
+                  <div className="admin-bars">
+                    {tools.map((t) => {
+                      const pct = Math.round(((t.installs7d || 0) / maxInstalls) * 100)
+                      return (
+                        <div key={t.slug} className="admin-bar-row">
+                          <div className="admin-bar-row__meta">
+                            <span className="admin-bar-row__name">
+                              {t.title}
+                            </span>
+                            <span className="mono-label admin-bar-row__val">
+                              {(t.installs7d || 0).toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="admin-bar-track">
+                            <motion.div
+                              className="admin-bar-fill"
+                              initial={{ width: 0 }}
+                              animate={{ width: `${pct}%` }}
+                              transition={{
+                                duration: 0.65,
+                                ease: [0.22, 1, 0.36, 1],
+                              }}
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div className="admin-panel-card">
+                  <span className="mono-label case-label">
+                    [ PENDING SUBMISSIONS ({submissions.length}) ]
+                  </span>
+                  {submissions.length === 0 ? (
+                    <p className="case-copy">All community repos reviewed.</p>
+                  ) : (
+                    <div className="admin-mini-list">
+                      {submissions.map((sub) => (
+                        <div key={sub.id} className="admin-mini-item">
+                          <div>
+                            <div className="admin-row-title">{sub.title}</div>
+                            <span className="mono-label admin-row-sub">
+                              {sub.submittedBy} · REPLACES {sub.replacesApp}
+                            </span>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => approveSubmission(sub)}
+                            className="filter-pill filter-pill--active mono-label"
+                          >
+                            PUBLISH
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          ) : (
-            <form className="contact-form" onSubmit={handleSave}>
-              <div className="form-row">
+          )}
+
+          {/* CATALOG MANAGER */}
+          {section === 'catalog' && (
+            <div className="admin-panel-card">
+              <div className="recognition-table-wrap">
+                <div className="recognition-head mono-label">
+                  <span>TOOL</span>
+                  <span>REPLACES</span>
+                  <span>INSTALLS / SAVES</span>
+                  <span className="recognition-year-col">ACTIONS</span>
+                </div>
+                <div className="recognition-rows">
+                  {filteredTools.map((tool) => (
+                    <div key={tool.slug} className="recognition-row admin-row">
+                      <div className="admin-tool-cell">
+                        <img
+                          src={tool.image}
+                          alt=""
+                          className="admin-tool-thumb"
+                        />
+                        <div>
+                          <div className="admin-row-title">{tool.title}</div>
+                          <div className="mono-label admin-row-sub">
+                            {tool.category} · {tool.platform}
+                          </div>
+                        </div>
+                      </div>
+                      <span className="recognition-cell">{tool.replacesApp}</span>
+                      <span className="recognition-cell mono-label">
+                        {(tool.installs7d || 0).toLocaleString()} · $
+                        {tool.replacesPriceMo}/MO
+                      </span>
+                      <div className="admin-row-actions">
+                        <button
+                          type="button"
+                          onClick={() => startEdit(tool)}
+                          className="filter-pill mono-label"
+                        >
+                          EDIT
+                        </button>
+                        <Link
+                          to={`/unrented/work/${tool.slug}`}
+                          className="filter-pill mono-label"
+                        >
+                          VIEW ↗
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            deleteTool(tool.slug)
+                            setNotice(`Removed "${tool.title}" from catalog.`)
+                          }}
+                          className="filter-pill mono-label admin-delete-btn"
+                        >
+                          DELETE
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* POST / EDIT TOOL WITH LIVE CARD PREVIEW */}
+          {section === 'editor' && (
+            <div className="admin-editor-grid">
+              <form className="contact-form" onSubmit={handleSave}>
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">TOOL TITLE *</span>
+                    <input
+                      type="text"
+                      required
+                      value={form.title}
+                      onChange={(e) =>
+                        setForm({ ...form, title: e.target.value })
+                      }
+                      placeholder="e.g. QuolyMail replaces Mailchimp"
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">
+                      REPLACES PAID APP *
+                    </span>
+                    <input
+                      type="text"
+                      required
+                      value={form.replacesApp}
+                      onChange={(e) =>
+                        setForm({ ...form, replacesApp: e.target.value })
+                      }
+                      placeholder="e.g. Mailchimp"
+                    />
+                  </label>
+                </div>
+
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">
+                      MONTHLY SAVINGS ($/MO)
+                    </span>
+                    <input
+                      type="number"
+                      min="0"
+                      value={form.replacesPriceMo}
+                      onChange={(e) =>
+                        setForm({ ...form, replacesPriceMo: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">CATEGORY</span>
+                    <input
+                      type="text"
+                      value={form.category}
+                      onChange={(e) =>
+                        setForm({ ...form, category: e.target.value })
+                      }
+                      placeholder="CRM, SELF-HOSTED"
+                    />
+                  </label>
+                </div>
+
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">PLATFORM</span>
+                    <input
+                      type="text"
+                      value={form.platform}
+                      onChange={(e) =>
+                        setForm({ ...form, platform: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">AI MODE</span>
+                    <input
+                      type="text"
+                      value={form.aiMode}
+                      onChange={(e) =>
+                        setForm({ ...form, aiMode: e.target.value })
+                      }
+                    />
+                  </label>
+                </div>
+
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">GITHUB URL</span>
+                    <input
+                      type="url"
+                      value={form.githubUrl}
+                      onChange={(e) =>
+                        setForm({ ...form, githubUrl: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">
+                      COVER IMAGE URL
+                    </span>
+                    <input
+                      type="text"
+                      value={form.image}
+                      onChange={(e) =>
+                        setForm({ ...form, image: e.target.value })
+                      }
+                    />
+                  </label>
+                </div>
+
                 <label className="form-field">
-                  <span className="mono-label case-label">TOOL TITLE *</span>
-                  <input
-                    type="text"
+                  <span className="mono-label case-label">SUMMARY *</span>
+                  <textarea
+                    rows={3}
                     required
-                    value={form.title}
-                    onChange={(e) => setForm({ ...form, title: e.target.value })}
-                    placeholder="e.g. QuolyMail replaces Mailchimp"
+                    value={form.summary}
+                    onChange={(e) =>
+                      setForm({ ...form, summary: e.target.value })
+                    }
+                    placeholder="Short plain-English pitch for the tool..."
                   />
                 </label>
 
                 <label className="form-field">
                   <span className="mono-label case-label">
-                    REPLACES PAID APP *
+                    DELIVERABLES (COMMA SEPARATED)
                   </span>
                   <input
                     type="text"
-                    required
-                    value={form.replacesApp}
+                    value={form.deliverables}
                     onChange={(e) =>
-                      setForm({ ...form, replacesApp: e.target.value })
+                      setForm({ ...form, deliverables: e.target.value })
                     }
-                    placeholder="e.g. Mailchimp"
                   />
                 </label>
-              </div>
 
-              <div className="form-row">
                 <label className="form-field">
                   <span className="mono-label case-label">
-                    MONTHLY SAVINGS ($/MO)
+                    SETUP GUIDE STEPS (TITLE :: COMMAND PER LINE)
                   </span>
-                  <input
-                    type="number"
-                    min="0"
-                    value={form.replacesPriceMo}
+                  <textarea
+                    rows={4}
+                    value={form.setupRaw}
                     onChange={(e) =>
-                      setForm({ ...form, replacesPriceMo: e.target.value })
+                      setForm({ ...form, setupRaw: e.target.value })
                     }
                   />
                 </label>
 
-                <label className="form-field">
-                  <span className="mono-label case-label">CATEGORY</span>
-                  <input
-                    type="text"
-                    value={form.category}
-                    onChange={(e) =>
-                      setForm({ ...form, category: e.target.value })
-                    }
-                    placeholder="CRM, SELF-HOSTED"
-                  />
-                </label>
-              </div>
+                <div className="work-filters" style={{ marginTop: 0 }}>
+                  <ActionButton type="submit" variant="orange">
+                    {editingSlug ? 'SAVE CHANGES' : 'PUBLISH TOOL'}
+                  </ActionButton>
+                  <ActionButton
+                    onClick={() => {
+                      setSection('catalog')
+                      setEditingSlug(null)
+                    }}
+                    variant="dark"
+                  >
+                    CANCEL
+                  </ActionButton>
+                </div>
+              </form>
 
-              <div className="form-row">
-                <label className="form-field">
-                  <span className="mono-label case-label">PLATFORM</span>
-                  <input
-                    type="text"
-                    value={form.platform}
-                    onChange={(e) =>
-                      setForm({ ...form, platform: e.target.value })
-                    }
-                    placeholder="Docker / Web"
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span className="mono-label case-label">AI MODE</span>
-                  <input
-                    type="text"
-                    value={form.aiMode}
-                    onChange={(e) => setForm({ ...form, aiMode: e.target.value })}
-                    placeholder="No AI needed"
-                  />
-                </label>
-              </div>
-
-              <div className="form-row">
-                <label className="form-field">
-                  <span className="mono-label case-label">GITHUB URL</span>
-                  <input
-                    type="url"
-                    value={form.githubUrl}
-                    onChange={(e) =>
-                      setForm({ ...form, githubUrl: e.target.value })
-                    }
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span className="mono-label case-label">COVER IMAGE URL</span>
-                  <input
-                    type="text"
-                    value={form.image}
-                    onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  />
-                </label>
-              </div>
-
-              <label className="form-field">
-                <span className="mono-label case-label">SUMMARY *</span>
-                <textarea
-                  rows={3}
-                  required
-                  value={form.summary}
-                  onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                  placeholder="Short plain-English pitch for the tool..."
-                />
-              </label>
-
-              <label className="form-field">
+              <div className="admin-preview-col">
                 <span className="mono-label case-label">
-                  DELIVERABLES (COMMA SEPARATED)
+                  [ LIVE CARD PREVIEW ]
                 </span>
-                <input
-                  type="text"
-                  value={form.deliverables}
-                  onChange={(e) =>
-                    setForm({ ...form, deliverables: e.target.value })
-                  }
-                />
-              </label>
+                <div className="work-card admin-live-card">
+                  <div className="work-card__link">
+                    <img
+                      src={form.image || '/images/unrented-crm.jpg'}
+                      alt=""
+                      className="work-card__img"
+                    />
+                    <div className="work-card__gradient" aria-hidden="true" />
+                    <div className="work-card__top">
+                      <span className="work-pill work-pill--dark">
+                        {form.category || 'OPEN SOURCE'}
+                      </span>
+                      <span className="work-pill work-pill--cream">
+                        SAVE ${Number(form.replacesPriceMo) || 0}/MO
+                      </span>
+                    </div>
+                    <div className="work-card__bottom">
+                      <span className="mono-label work-card__client">
+                        REPLACES {form.replacesApp || 'PAID SAAS'}
+                      </span>
+                      <h3 className="work-card__title">
+                        {form.title || 'Your Tool Title'}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
-              <label className="form-field">
-                <span className="mono-label case-label">
-                  SETUP GUIDE STEPS (ONE PER LINE: TITLE :: COMMAND)
-                </span>
-                <textarea
-                  rows={4}
-                  value={form.setupRaw}
-                  onChange={(e) =>
-                    setForm({ ...form, setupRaw: e.target.value })
-                  }
-                />
-              </label>
+          {/* SUBMISSIONS QUEUE */}
+          {section === 'submissions' && (
+            <div className="admin-panel-card">
+              <span className="mono-label case-label">
+                [ COMMUNITY REPO SUBMISSIONS ]
+              </span>
+              {submissions.length === 0 ? (
+                <p className="case-copy">No pending submissions right now.</p>
+              ) : (
+                <div className="services-matrix">
+                  {submissions.map((sub) => (
+                    <div key={sub.id} className="service-matrix-row">
+                      <div>
+                        <span className="mono-label case-label">
+                          {sub.submittedBy} · {sub.status}
+                        </span>
+                        <h2 className="service-matrix-title">{sub.title}</h2>
+                      </div>
+                      <p className="case-copy">{sub.summary}</p>
+                      <div className="service-matrix-meta">
+                        <span className="mono-label">
+                          REPLACES {sub.replacesApp}
+                        </span>
+                        <span className="mono-label service-matrix-price">
+                          ${sub.replacesPriceMo}/MO SAVED
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => approveSubmission(sub)}
+                        className="filter-pill filter-pill--active mono-label"
+                      >
+                        APPROVE &amp; PUBLISH
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
+          {/* CMS SETTINGS */}
+          {section === 'settings' && (
+            <div className="admin-panel-card">
+              <span className="mono-label case-label">
+                [ PIPELINE &amp; EXPORT ]
+              </span>
+              <h2 className="case-next-title" style={{ marginBottom: 12 }}>
+                Unrented CMS Storage
+              </h2>
+              <p className="case-copy" style={{ marginBottom: 24 }}>
+                Changes made here persist immediately in your browser&apos;s
+                local CMS store (`unrented_cms_tools_v1`) and update every page
+                across `/unrented/`.
+              </p>
               <div className="work-filters" style={{ marginTop: 0 }}>
-                <ActionButton type="submit" variant="orange">
-                  {editingSlug ? 'SAVE CHANGES' : 'PUBLISH TOOL'}
+                <ActionButton onClick={exportCatalogJson} variant="dark">
+                  EXPORT CATALOG JSON
                 </ActionButton>
                 <ActionButton
                   onClick={() => {
-                    setTab('catalog')
-                    setEditingSlug(null)
+                    resetTools()
+                    setNotice('Restored default Unrented catalog.')
                   }}
-                  variant="dark"
+                  variant="orange"
                 >
-                  CANCEL
+                  RESET TO DEFAULTS
                 </ActionButton>
               </div>
-            </form>
+            </div>
           )}
         </div>
-      </section>
+      </div>
     </main>
   )
 }
