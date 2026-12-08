@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
+import RouteTransition from './components/RouteTransition'
 import HomePage from './pages/HomePage'
 import WorkPage from './pages/WorkPage'
 import CaseStudyPage from './pages/CaseStudyPage'
@@ -38,6 +39,7 @@ export default function App() {
   return (
     <>
       <LoadingScreen />
+      <RouteTransition />
       <ScrollToTop />
       <Navbar />
       <Routes>
