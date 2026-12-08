@@ -3,12 +3,19 @@ import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
 
+const MODES = [
+  { id: 'drop', label: 'DROP A PAID APP' },
+  { id: 'submit', label: 'SUBMIT A REPO' },
+]
 const SCOPES = ['Done-For-You Setup', 'Drop a Paid App', 'Custom Builds', 'Open-Source Help']
 const BUDGETS = ['Free (Self-Host)', '$1k — $3k', '$3k — $7k', '$7k+']
 
 export default function ContactPage() {
+  const [mode, setMode] = useState('drop')
   const [selectedScopes, setSelectedScopes] = useState(['Done-For-You Setup'])
   const [budget, setBudget] = useState('$1k — $3k')
+  const [repoUrl, setRepoUrl] = useState('')
+  const [replacesApp, setReplacesApp] = useState('')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [brief, setBrief] = useState('')
@@ -30,14 +37,32 @@ export default function ContactPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ DROP A PAID APP ]</span>
+          <span className="eyebrow subpage-eyebrow">[ TOOLS YOU OWN, NOT RENT. ]</span>
           <h1 className="display-section">
             Contact<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Tell us which monthly SaaS bill you want to cancel. We’ll help you
-            self-host Unrented or migrate your team cleanly in days.
+            Tell us which monthly SaaS bill you want to cancel—or paste a
+            GitHub repo link to list an open-source replacement on Unrented.
           </p>
+
+          <div className="work-filters" role="group" aria-label="Inquiry mode">
+            {MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  setMode(m.id)
+                  setSubmitted(false)
+                }}
+                className={`filter-pill mono-label ${
+                  mode === m.id ? 'filter-pill--active' : ''
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -73,14 +98,19 @@ export default function ContactPage() {
                 transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
                 <span className="mono-label contact-success__tag">
-                  [ BRIEF RECEIVED ]
+                  [ {mode === 'submit' ? 'REPO QUEUED' : 'BRIEF RECEIVED'} ]
                 </span>
                 <h2 className="contact-success__title">
                   Thank you, {name}. We’ll be in touch within 24 hours.
                 </h2>
                 <p className="case-copy">
-                  Selected scope: {selectedScopes.join(', ') || 'General'} ·
-                  Budget: {budget}
+                  {mode === 'submit'
+                    ? `Repo: ${repoUrl || 'Pending URL'} · Replaces: ${
+                        replacesApp || 'Paid SaaS'
+                      }`
+                    : `Selected scope: ${
+                        selectedScopes.join(', ') || 'General'
+                      } · Budget: ${budget}`}
                 </p>
                 <ActionButton
                   onClick={() => {
@@ -88,51 +118,89 @@ export default function ContactPage() {
                     setName('')
                     setEmail('')
                     setBrief('')
+                    setRepoUrl('')
+                    setReplacesApp('')
                   }}
                   variant="dark"
                 >
-                  SEND ANOTHER BRIEF
+                  SEND ANOTHER
                 </ActionButton>
               </motion.div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <span className="mono-label case-label">WHAT DO YOU NEED?</span>
-                  <div className="form-pills">
-                    {SCOPES.map((scope) => (
-                      <button
-                        key={scope}
-                        type="button"
-                        onClick={() => toggleScope(scope)}
-                        className={`filter-pill mono-label ${
-                          selectedScopes.includes(scope)
-                            ? 'filter-pill--active'
-                            : ''
-                        }`}
-                      >
-                        {scope}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                {mode === 'submit' ? (
+                  <>
+                    <label className="form-field">
+                      <span className="mono-label case-label">
+                        GITHUB REPO URL *
+                      </span>
+                      <input
+                        type="url"
+                        required
+                        value={repoUrl}
+                        onChange={(e) => setRepoUrl(e.target.value)}
+                        placeholder="https://github.com/your-org/your-tool"
+                      />
+                    </label>
 
-                <div className="form-group">
-                  <span className="mono-label case-label">ESTIMATED BUDGET</span>
-                  <div className="form-pills">
-                    {BUDGETS.map((b) => (
-                      <button
-                        key={b}
-                        type="button"
-                        onClick={() => setBudget(b)}
-                        className={`filter-pill mono-label ${
-                          budget === b ? 'filter-pill--active' : ''
-                        }`}
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                    <label className="form-field">
+                      <span className="mono-label case-label">
+                        WHICH PAID APP DOES IT REPLACE? *
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        value={replacesApp}
+                        onChange={(e) => setReplacesApp(e.target.value)}
+                        placeholder="e.g. HubSpot, Typeform, Notion"
+                      />
+                    </label>
+                  </>
+                ) : (
+                  <>
+                    <div className="form-group">
+                      <span className="mono-label case-label">
+                        WHAT DO YOU NEED?
+                      </span>
+                      <div className="form-pills">
+                        {SCOPES.map((scope) => (
+                          <button
+                            key={scope}
+                            type="button"
+                            onClick={() => toggleScope(scope)}
+                            className={`filter-pill mono-label ${
+                              selectedScopes.includes(scope)
+                                ? 'filter-pill--active'
+                                : ''
+                            }`}
+                          >
+                            {scope}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="form-group">
+                      <span className="mono-label case-label">
+                        ESTIMATED BUDGET
+                      </span>
+                      <div className="form-pills">
+                        {BUDGETS.map((b) => (
+                          <button
+                            key={b}
+                            type="button"
+                            onClick={() => setBudget(b)}
+                            className={`filter-pill mono-label ${
+                              budget === b ? 'filter-pill--active' : ''
+                            }`}
+                          >
+                            {b}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 <div className="form-row">
                   <label className="form-field">
@@ -142,7 +210,7 @@ export default function ContactPage() {
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="Léa Marchetti"
+                      placeholder="Your name"
                     />
                   </label>
 
@@ -159,17 +227,23 @@ export default function ContactPage() {
                 </div>
 
                 <label className="form-field">
-                  <span className="mono-label case-label">PROJECT BRIEF</span>
+                  <span className="mono-label case-label">
+                    {mode === 'submit' ? 'HOW IT WORKS' : 'WHICH SUBSCRIPTION ARE YOU DROPPING?'}
+                  </span>
                   <textarea
                     rows={4}
                     value={brief}
                     onChange={(e) => setBrief(e.target.value)}
-                    placeholder="Share your timeline, goals, and links..."
+                    placeholder={
+                      mode === 'submit'
+                        ? 'Short summary, license (MIT/Apache), and Docker/setup notes...'
+                        : 'Share your current monthly SaaS stack, team size, and timeline...'
+                    }
                   />
                 </label>
 
                 <ActionButton type="submit" variant="orange">
-                  SEND ESTIMATE REQUEST
+                  {mode === 'submit' ? 'SUBMIT REPO' : 'SEND REQUEST'}
                 </ActionButton>
               </form>
             )}
