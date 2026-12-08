@@ -132,14 +132,29 @@ export default function CaseStudyPage() {
                   Deploy in minutes<span className="accent-dot">.</span>
                 </h2>
               </div>
-              <span className="mono-label setup-guide-badge">
-                {project.platform} · MIT LICENSE
-              </span>
+              <div className="setup-guide-header-right">
+                <span className="mono-label setup-guide-badge">
+                  {project.platform} · MIT LICENSE
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.dispatchEvent(new CustomEvent('unrented:start-tool-tour'))
+                  }
+                  className="setup-guide-tour-btn mono-label"
+                >
+                  ▶ GUIDE ME STEP-BY-STEP
+                </button>
+              </div>
             </div>
 
             <div className="setup-steps-list">
               {steps.map((step, i) => (
-                <div key={`${step.title}-${i}`} className="setup-step-row">
+                <div
+                  key={`${step.title}-${i}`}
+                  id={`setup-step-${i}`}
+                  className="setup-step-row"
+                >
                   <div className="setup-step-meta">
                     <span className="mono-label setup-step-num">
                       0{i + 1}

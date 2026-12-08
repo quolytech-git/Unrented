@@ -1,11 +1,11 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
 import { StarburstIcon } from './Navbar'
 import './UnrentedAssistant.css'
 
-const TOUR_STEPS = [
+const SITE_TOUR_STEPS = [
   {
     id: 'welcome',
     badge: 'STEP 01 / 04 — WELCOME',
@@ -54,9 +54,12 @@ const QUICK_PROMPTS = [
 export default function UnrentedAssistant() {
   const { tools } = useTools()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const [panelOpen, setPanelOpen] = useState(false)
+  const [tourSteps, setTourSteps] = useState(SITE_TOUR_STEPS)
   const [tourIndex, setTourIndex] = useState(null)
+  const [copiedCmd, setCopiedCmd] = useState(false)
   const [input, setInput] = useState('')
   const [messages, setMessages] = useState([
     {
@@ -65,10 +68,65 @@ export default function UnrentedAssistant() {
     },
   ])
 
+  // Detect if user is currently on a tool detail/setup page
+  const toolSlugMatch = pathname.match(/^\/(?:unrented\/)?work\/([^/]+)$/)
+  const currentTool = toolSlugMatch
+    ? tools.find((t) => t.slug === toolSlugMatch[1])
+    : null
+
+  const buildToolTour = (tool) => {
+    const rawSteps = tool.setupSteps || [
+      {
+        title: 'Clone the repository',
+        command: `git clone ${tool.githubUrl || 'https://github.com/quolytech-git/unrented'}.git`,
+      },
+      { title: 'Boot with Docker', command: 'docker compose up -d' },
+    ]
+    const total = rawSteps.length + (tool.envVars?.length ? 1 : 0)
+
+    const mapped = rawSteps.map((s, idx) => ({
+      id: `tool-step-${idx}`,
+      badge: `SETUP ${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} — ${tool.title.split(' ')[0].toUpperCase()}`,
+      title: s.title,
+      text: `Run this command in your terminal to complete step ${idx + 1}.`,
+      command: s.command,
+      selector: `#setup-step-${idx}`,
+      cta: idx === total - 1 ? 'FINISH SETUP' : 'DONE, NEXT STEP',
+    }))
+
+    if (tool.envVars?.length) {
+      mapped.push({
+        id: 'tool-env',
+        badge: `SETUP ${String(total).padStart(2, '0')} / ${String(total).padStart(2, '0')} — ENV VARS`,
+        title: 'Set your environment keys.',
+        text: `Add ${tool.envVars.map((e) => e.key).join(', ')} to your .env file so your database and secrets stay 100% yours.`,
+        selector: '.setup-env-section',
+        cta: 'FINISH SETUP',
+      })
+    }
+
+    return mapped
+  }
+
   const startTour = () => {
     setPanelOpen(false)
+    setCopiedCmd(false)
+
+    if (currentTool) {
+      const steps = buildToolTour(currentTool)
+      setTourSteps(steps)
+      setTourIndex(0)
+      setTimeout(() => {
+        document
+          .querySelector(steps[0].selector)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      }, 200)
+      return
+    }
+
+    setTourSteps(SITE_TOUR_STEPS)
     setTourIndex(0)
-    const first = TOUR_STEPS[0]
+    const first = SITE_TOUR_STEPS[0]
     navigate(first.route)
     setTimeout(() => {
       document
@@ -77,20 +135,43 @@ export default function UnrentedAssistant() {
     }, 350)
   }
 
+  useEffect(() => {
+    const onCustomTrigger = () => {
+      if (currentTool) {
+        const steps = buildToolTour(currentTool)
+        setPanelOpen(false)
+        setCopiedCmd(false)
+        setTourSteps(steps)
+        setTourIndex(0)
+        setTimeout(() => {
+          document
+            .querySelector(steps[0].selector)
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }, 150)
+      }
+    }
+    window.addEventListener('unrented:start-tool-tour', onCustomTrigger)
+    return () =>
+      window.removeEventListener('unrented:start-tool-tour', onCustomTrigger)
+  }, [currentTool])
+
   const nextTourStep = () => {
+    setCopiedCmd(false)
     const next = tourIndex + 1
-    if (next >= TOUR_STEPS.length) {
+    if (next >= tourSteps.length) {
       setTourIndex(null)
       return
     }
     setTourIndex(next)
-    const step = TOUR_STEPS[next]
-    navigate(step.route)
+    const step = tourSteps[next]
+    if (step.route) {
+      navigate(step.route)
+    }
     setTimeout(() => {
       document
         .querySelector(step.selector)
         ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    }, 450)
+    }, step.route ? 450 : 180)
   }
 
   const answerQuestion = (rawQuery) => {
@@ -148,7 +229,7 @@ export default function UnrentedAssistant() {
     setInput('')
   }
 
-  const activeStep = tourIndex !== null ? TOUR_STEPS[tourIndex] : null
+  const activeStep = tourIndex !== null ? tourSteps[tourIndex] : null
 
   return (
     <>
@@ -162,7 +243,9 @@ export default function UnrentedAssistant() {
         <span className="assist-fab__star">
           <StarburstIcon size={16} />
         </span>
-        <span className="mono-label">ASSIST / GUIDE</span>
+        <span className="mono-label">
+          {currentTool ? 'GUIDE THIS SETUP' : 'ASSIST / GUIDE'}
+        </span>
       </button>
 
       {/* Assistant Chat Drawer */}
@@ -190,7 +273,7 @@ export default function UnrentedAssistant() {
                   onClick={startTour}
                   className="assist-tour-btn mono-label"
                 >
-                  ▶ INTRO TOUR
+                  {currentTool ? '▶ SETUP TOUR' : '▶ INTRO TOUR'}
                 </button>
                 <button
                   type="button"
@@ -295,9 +378,25 @@ export default function UnrentedAssistant() {
               <h3 className="tour-coach-title">{activeStep.title}</h3>
               <p className="tour-coach-text">{activeStep.text}</p>
 
+              {activeStep.command && (
+                <div className="tour-cmd-box">
+                  <code className="tour-cmd-code">{activeStep.command}</code>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(activeStep.command)
+                      setCopiedCmd(true)
+                    }}
+                    className="setup-copy-btn mono-label"
+                  >
+                    {copiedCmd ? 'COPIED ✓' : 'COPY'}
+                  </button>
+                </div>
+              )}
+
               <div className="tour-coach-footer">
                 <div className="tour-dots">
-                  {TOUR_STEPS.map((s, idx) => (
+                  {tourSteps.map((s, idx) => (
                     <span
                       key={s.id}
                       className={`tour-dot ${

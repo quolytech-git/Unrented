@@ -171,9 +171,29 @@
   letter-spacing: -0.04em;
 }
 
+.setup-guide-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .setup-guide-badge {
   color: var(--accent-orange);
   font-size: 12px;
+}
+
+.setup-guide-tour-btn {
+  font-size: 11px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--accent-orange);
+  color: var(--bg-cream);
+  transition: transform 0.2s var(--ease-expo);
+}
+
+.setup-guide-tour-btn:hover {
+  transform: translateY(-1px);
 }
 
 .setup-steps-list {
