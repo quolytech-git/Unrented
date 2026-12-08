@@ -3,12 +3,12 @@ import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
 
-const SCOPES = ['Brand Strategy', 'Visual Identity', 'Web Design & Dev', 'Motion Systems']
-const BUDGETS = ['$4k — $8k', '$8k — $15k', '$15k — $30k', '$30k+']
+const SCOPES = ['Done-For-You Setup', 'Drop a Paid App', 'Custom Builds', 'Open-Source Help']
+const BUDGETS = ['Free (Self-Host)', '$1k — $3k', '$3k — $7k', '$7k+']
 
 export default function ContactPage() {
-  const [selectedScopes, setSelectedScopes] = useState(['Visual Identity'])
-  const [budget, setBudget] = useState('$8k — $15k')
+  const [selectedScopes, setSelectedScopes] = useState(['Done-For-You Setup'])
+  const [budget, setBudget] = useState('$1k — $3k')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [brief, setBrief] = useState('')
@@ -30,13 +30,13 @@ export default function ContactPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ GET AN ESTIMATE ]</span>
+          <span className="eyebrow subpage-eyebrow">[ DROP A PAID APP ]</span>
           <h1 className="display-section">
             Contact<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Tell us what you’re building. A senior partner replies within one
-            working day with next steps and a clear fixed quote.
+            Tell us which monthly SaaS bill you want to cancel. We’ll help you
+            self-host Unrented or migrate your team cleanly in days.
           </p>
         </div>
       </section>
@@ -47,21 +47,21 @@ export default function ContactPage() {
             <div className="contact-info">
               <div className="contact-info-block">
                 <span className="mono-label case-label">DIRECT</span>
-                <a href="mailto:hello@kontra.studio" className="contact-email">
-                  hello@kontra.studio
+                <a href="mailto:hello@quolytech.com" className="contact-email">
+                  hello@quolytech.com
                 </a>
               </div>
               <div className="contact-info-block">
-                <span className="mono-label case-label">STUDIO</span>
+                <span className="mono-label case-label">HOME</span>
                 <p className="case-copy">
-                  Rua da Boavista 84, Lisbon — Portugal
+                  quolytech.com/unrented/
                   <br />
-                  Working globally across EU &amp; US timezones.
+                  Tools you own, not rent.
                 </p>
               </div>
               <div className="contact-info-block">
-                <span className="mono-label case-label">AVAILABILITY</span>
-                <p className="case-copy">Booking 2 new brand partners for Q1 2027.</p>
+                <span className="mono-label case-label">LICENSE</span>
+                <p className="case-copy">MIT open-source tools, free forever.</p>
               </div>
             </div>
 
