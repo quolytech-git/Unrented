@@ -1,0 +1,130 @@
+.admin-hero-wrap {
+  padding-bottom: 36px;
+}
+
+.admin-hero-card {
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 44px);
+  border: 1px solid var(--border-light-14);
+}
+
+.admin-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border-light-14);
+}
+
+.admin-eyebrow {
+  color: var(--text-cream-72);
+  margin-bottom: 14px;
+}
+
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-top: 28px;
+}
+
+.admin-kpi-box {
+  background-color: var(--surface-dark);
+  border: 1px solid var(--border-light-14);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+
+.admin-kpi-num {
+  font-family: var(--font-sans);
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin-bottom: 8px;
+}
+
+.admin-kpi-label {
+  color: var(--text-cream-50);
+  font-size: 11px;
+}
+
+.admin-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.admin-reset-btn {
+  font-size: 12px;
+  color: var(--text-muted-warm);
+  transition: color 0.2s ease;
+}
+
+.admin-reset-btn:hover {
+  color: var(--accent-orange);
+}
+
+.admin-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  font-size: 12px;
+  margin-bottom: 24px;
+}
+
+.admin-notice button {
+  color: var(--accent-orange);
+  font-size: 18px;
+}
+
+.admin-row-title {
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--bg-black);
+  margin-bottom: 4px;
+}
+
+.admin-row-sub {
+  font-size: 11px;
+  color: var(--text-muted-warm);
+}
+
+.admin-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.admin-delete-btn:hover {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: var(--bg-cream);
+}
+
+@media (max-width: 960px) {
+  .admin-hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-row-actions {
+    justify-content: flex-start;
+    grid-column: 1 / -1;
+  }
+}
