@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion'
 import ActionButton from './ActionButton'
 import './Hero.css'
 
-const HERO_LINES = ['TOOLS YOU', 'OWN, NOT', 'RENT']
+const HERO_LINES = ['DROP THE', 'MONTHLY', 'RENT']
 
 export default function Hero() {
   const pointerX = useMotionValue(0)
@@ -84,7 +84,7 @@ export default function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
-                [ QUOLYTECH OPEN-SOURCE DIVISION ]
+                [ TOOLS YOU OWN, NOT RENT. ]
               </motion.span>
 
               <h1 className="hero-title">
@@ -117,11 +117,12 @@ export default function Hero() {
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="hero-desc">
-                Tools you own, not rent. Unrented is the open-source part of
-                quolytech.com — holding QuolyTech&apos;s free, open-source tools.
+                Other companies charge a monthly fee for every app. Unrented
+                gives you free, open-source tools you self-host once and own
+                outright—zero seat taxes, zero lock-in.
               </p>
               <ActionButton to="/unrented/work" variant="dark">
-                VIEW TOOLS
+                BROWSE FREE TOOLS
               </ActionButton>
             </motion.div>
           </div>
@@ -132,9 +133,9 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="mono-label">OPEN SOURCE</span>
+            <span className="mono-label">FREE &amp; OPEN SOURCE</span>
+            <span className="mono-label">NO SEAT FEES</span>
             <span className="mono-label">SELF-HOSTED</span>
-            <span className="mono-label">ZERO LOCK-IN</span>
             <span className="mono-label">QUOLYTECH.COM</span>
             <button
               type="button"

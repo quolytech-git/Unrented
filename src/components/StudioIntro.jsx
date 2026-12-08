@@ -4,7 +4,7 @@ import ActionButton from './ActionButton'
 import './StudioIntro.css'
 
 const INTRO_TEXT =
-  'Tools you own, not rent. Unrented is the open-source part of quolytech.com — holding free, open-source software built to outlast SaaS subscriptions.'
+  'Tools you own, not rent. Every month SaaS vendors bill you again for software you already paid for ten times over. Unrented is where QuolyTech ships free, open-source replacements you actually own.'
 
 function RevealWord({ word, range, progress }) {
   const color = useTransform(progress, range, ['#b5aea4', '#0b0b0b'])
@@ -36,7 +36,7 @@ export default function StudioIntro() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow studio-intro__eyebrow">
-              [ WHY UNRENTED ]
+              [ STOP PAYING RENT ]
             </span>
             <h2 className="display-section">
               Unrented<span className="accent-dot">.</span>
@@ -66,7 +66,7 @@ export default function StudioIntro() {
               transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
               <ActionButton to="/unrented/contact" variant="orange">
-                GET IN TOUCH
+                DROP A PAID APP
               </ActionButton>
             </motion.div>
           </div>
