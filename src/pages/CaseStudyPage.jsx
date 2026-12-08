@@ -1,19 +1,43 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import ActionButton from '../components/ActionButton'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
-  const idx = PROJECTS.findIndex((p) => p.slug === slug)
-  const project = idx >= 0 ? PROJECTS[idx] : PROJECTS[0]
-  const nextProject = PROJECTS[(idx + 1) % PROJECTS.length]
+  const { tools, toggleUpvote } = useTools()
+  const idx = tools.findIndex((p) => p.slug === slug)
+  const project = idx >= 0 ? tools[idx] : tools[0]
+  const nextProject = tools[(Math.max(0, idx) + 1) % tools.length]
 
   const [upvoted, setUpvoted] = useState(false)
-  const voteCount = project.upvotes + (upvoted ? 1 : 0)
+  const [copiedIdx, setCopiedIdx] = useState(null)
+
+  const handleUpvote = () => {
+    const next = !upvoted
+    setUpvoted(next)
+    toggleUpvote(project.slug, next ? 1 : -1)
+  }
+
+  const copyCommand = (cmd, index) => {
+    navigator.clipboard?.writeText(cmd)
+    setCopiedIdx(index)
+    setTimeout(() => setCopiedIdx(null), 1800)
+  }
+
+  const steps = project.setupSteps || [
+    {
+      title: 'Clone the repository',
+      command: `git clone ${project.githubUrl || 'https://github.com/quolytech-git/unrented'}.git`,
+    },
+    {
+      title: 'Boot with Docker Compose',
+      command: 'docker compose up -d',
+    },
+  ]
 
   return (
     <main className="subpage">
@@ -22,7 +46,7 @@ export default function CaseStudyPage() {
           <div className="case-meta-top">
             <span className="eyebrow subpage-eyebrow">
               [ {project.client} — {project.approvalPct}% APPROVAL ·{' '}
-              {project.installs7d.toLocaleString()} INSTALLS ]
+              {(project.installs7d || 0).toLocaleString()} INSTALLS ]
             </span>
             <Link to="/unrented/work" className="mono-label case-back-link">
               ← ALL TOOLS
@@ -37,16 +61,14 @@ export default function CaseStudyPage() {
           <div className="work-filters">
             <button
               type="button"
-              onClick={() => setUpvoted((prev) => !prev)}
+              onClick={handleUpvote}
               className={`filter-pill mono-label ${
                 upvoted ? 'filter-pill--active' : ''
               }`}
             >
-              ▲ UPVOTE ({voteCount})
+              ▲ UPVOTE ({project.upvotes || 0})
             </button>
-            <span className="filter-pill mono-label">
-              {project.platform}
-            </span>
+            <span className="filter-pill mono-label">{project.platform}</span>
             <span className="filter-pill mono-label">{project.aiMode}</span>
             <a
               href={project.githubUrl}
@@ -77,10 +99,10 @@ export default function CaseStudyPage() {
               <p className="case-copy" style={{ marginBottom: 16 }}>
                 <strong>{project.replacesApp}</strong> (${project.replacesPriceMo}
                 /mo) vs <strong>Unrented</strong> ($0/mo self-hosted). Save $
-                {project.replacesPriceMo * 12}/year per seat or workspace.
+                {(project.replacesPriceMo || 0) * 12}/year per seat or workspace.
               </p>
               <div className="case-deliverables">
-                {project.deliverables.map((item) => (
+                {(project.deliverables || []).map((item) => (
                   <span key={item} className="filter-pill mono-label">
                     {item}
                   </span>
@@ -97,6 +119,66 @@ export default function CaseStudyPage() {
               <span className="mono-label case-label">WHAT YOU OWN</span>
               <p className="case-copy">{project.outcome}</p>
             </div>
+          </div>
+
+          {/* Step-by-Step Self-Host Setup Guide */}
+          <div className="setup-guide-card">
+            <div className="setup-guide-header">
+              <div>
+                <span className="eyebrow setup-guide-eyebrow">
+                  [ HOW TO SET UP &amp; SELF-HOST ]
+                </span>
+                <h2 className="setup-guide-title">
+                  Deploy in minutes<span className="accent-dot">.</span>
+                </h2>
+              </div>
+              <span className="mono-label setup-guide-badge">
+                {project.platform} · MIT LICENSE
+              </span>
+            </div>
+
+            <div className="setup-steps-list">
+              {steps.map((step, i) => (
+                <div key={`${step.title}-${i}`} className="setup-step-row">
+                  <div className="setup-step-meta">
+                    <span className="mono-label setup-step-num">
+                      0{i + 1}
+                    </span>
+                    <h3 className="setup-step-title">{step.title}</h3>
+                  </div>
+
+                  <div className="setup-terminal">
+                    <code className="setup-terminal-code">{step.command}</code>
+                    <button
+                      type="button"
+                      onClick={() => copyCommand(step.command, i)}
+                      className="setup-copy-btn mono-label"
+                    >
+                      {copiedIdx === i ? 'COPIED ✓' : 'COPY'}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {project.envVars && project.envVars.length > 0 && (
+              <div className="setup-env-section">
+                <span className="mono-label setup-guide-eyebrow">
+                  [ REQUIRED ENVIRONMENT VARIABLES ]
+                </span>
+                <div className="setup-env-table">
+                  {project.envVars.map((env) => (
+                    <div key={env.key} className="setup-env-row">
+                      <span className="mono-label setup-env-key">{env.key}</span>
+                      <span className="mono-label setup-env-ex">
+                        {env.example}
+                      </span>
+                      <span className="setup-env-note">{env.note}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="case-next-bar">
