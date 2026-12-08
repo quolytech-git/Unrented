@@ -1,0 +1,57 @@
+.route-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+  background: rgba(11, 11, 11, 0.14);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.route-loader__bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-orange);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.route-loader__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background-color: rgba(11, 11, 11, 0.92);
+  border: 1px solid var(--border-light-14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  color: var(--bg-cream);
+  will-change: transform, opacity;
+}
+
+.route-loader__icon {
+  color: var(--accent-orange);
+  display: inline-flex;
+  animation: routeSpin 1s linear infinite;
+}
+
+.route-loader__text {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+@keyframes routeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
