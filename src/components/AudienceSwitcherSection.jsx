@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import ActionButton from './ActionButton'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import './AudienceSwitcherSection.css'
 
 const BUILDERS = [
@@ -31,6 +31,7 @@ const BUILDERS = [
 
 export default function AudienceSwitcherSection() {
   const [mode, setMode] = useState('users')
+  const { tools } = useTools()
 
   return (
     <section className="audience-section">
@@ -82,7 +83,7 @@ export default function AudienceSwitcherSection() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              {PROJECTS.slice(0, 3).map((tool) => (
+              {tools.slice(0, 3).map((tool) => (
                 <Link
                   key={tool.slug}
                   to={`/unrented/work/${tool.slug}`}

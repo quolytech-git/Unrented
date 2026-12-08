@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
 
@@ -7,6 +7,7 @@ const MILESTONES = ['First app', '10', '100', '1K', '2.5K', '10K', '100K']
 
 export default function BuilderProfilePage() {
   const { handle } = useParams()
+  const { tools } = useTools()
   const displayHandle = handle || 'quolytech'
 
   return (
@@ -26,7 +27,7 @@ export default function BuilderProfilePage() {
             <span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            4,820 weekly users across {PROJECTS.length} open-source tools. Every
+            4,820 weekly users across {tools.length} open-source tools. Every
             repo is MIT-licensed and free to self-host.
           </p>
 
@@ -49,7 +50,7 @@ export default function BuilderProfilePage() {
         <div className="container">
           <span className="mono-label case-label">[ PUBLISHED OPEN TOOLS ]</span>
           <div className="services-matrix">
-            {PROJECTS.map((p) => (
+            {tools.map((p) => (
               <div key={p.slug} className="service-matrix-row">
                 <div>
                   <span className="mono-label case-label">{p.category}</span>

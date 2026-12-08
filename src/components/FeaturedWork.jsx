@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ActionButton from './ActionButton'
-import { PROJECTS } from '../data/projects'
+import { useTools } from '../context/ToolsContext'
 import './FeaturedWork.css'
 
 export default function FeaturedWork() {
+  const { tools } = useTools()
   return (
     <section className="featured-work">
       <div className="container">
@@ -41,7 +42,7 @@ export default function FeaturedWork() {
         </div>
 
         <div className="bento-work-grid">
-          {PROJECTS.map((project, index) => (
+          {tools.slice(0, 5).map((project, index) => (
             <motion.article
               key={project.slug}
               className={`work-card work-card--${project.layout}`}
