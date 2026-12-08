@@ -12,6 +12,8 @@ const EMPTY_FORM = {
   slug: '',
   replacesApp: '',
   replacesPriceMo: 49,
+  approvalPct: 94,
+  installs7d: 120,
   category: 'OPEN SOURCE, WEB',
   aiMode: 'No AI needed',
   aiFilter: 'none',
@@ -19,9 +21,12 @@ const EMPTY_FORM = {
   githubUrl: 'https://github.com/quolytech-git/',
   image: '/images/unrented-crm.jpg',
   summary: '',
+  challenge: '',
+  outcome: '',
   deliverables: 'MIT License, Docker Compose, REST API',
   setupRaw:
     'Clone repository :: git clone https://github.com/quolytech-git/tool.git\nBoot container :: docker compose up -d',
+  envRaw: 'DATABASE_URL :: postgresql://localhost:5432/app :: Primary database',
 }
 
 const INITIAL_SUBMISSIONS = [
@@ -45,6 +50,12 @@ const INITIAL_SUBMISSIONS = [
     status: 'PENDING REVIEW',
     summary: 'Open-source booking links synced with your own CalDAV or Google Calendar.',
   },
+]
+
+const INITIAL_BUILDERS = [
+  { handle: 'quolytech', name: 'QuolyTech Core', tier: 'Hit (2.5K+)', weeklyUsers: 4820, verified: true, payout: '$412.80' },
+  { handle: 'oresti', name: 'Oresti K.', tier: 'Breakout (1K+)', weeklyUsers: 1940, verified: true, payout: '$164.20' },
+  { handle: 'marchetti', name: 'Léa Marchetti', tier: 'Rising (100+)', weeklyUsers: 680, verified: false, payout: '$48.50' },
 ]
 
 function slugify(text) {
@@ -71,14 +82,42 @@ function parseSetupSteps(raw) {
     })
 }
 
+function parseEnvVars(raw) {
+  return raw
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const parts = line.split('::')
+      return {
+        key: (parts[0] || 'ENV_KEY').trim(),
+        example: (parts[1] || 'value').trim(),
+        note: (parts[2] || 'Configuration variable').trim(),
+      }
+    })
+}
+
 export default function AdminPage() {
   const { tools, addTool, updateTool, deleteTool, resetTools } = useTools()
   const [section, setSection] = useState('overview')
   const [editingSlug, setEditingSlug] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
   const [search, setSearch] = useState('')
+  const [catFilter, setCatFilter] = useState('ALL')
   const [submissions, setSubmissions] = useState(INITIAL_SUBMISSIONS)
+  const [builders, setBuilders] = useState(INITIAL_BUILDERS)
+  const [activityLog, setActivityLog] = useState([
+    { id: 1, time: 'JUST NOW', action: 'CMS initialized with live catalog store' },
+  ])
   const [notice, setNotice] = useState('')
+
+  const logAction = (action) => {
+    const now = new Date().toLocaleTimeString([], {
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+    setActivityLog((prev) => [{ id: Date.now(), time: now, action }, ...prev.slice(0, 9)])
+  }
 
   const totalInstalls = tools.reduce((sum, t) => sum + (t.installs7d || 0), 0)
   const totalSavedMo = tools.reduce((sum, t) => sum + (t.replacesPriceMo || 0), 0)
@@ -88,12 +127,14 @@ export default function AdminPage() {
   const maxInstalls = Math.max(1, ...tools.map((t) => t.installs7d || 1))
 
   const filteredTools = tools.filter((t) => {
+    const matchesCat = catFilter === 'ALL' || (t.category || '').includes(catFilter)
     const q = search.trim().toLowerCase()
-    if (!q) return true
+    if (!q) return matchesCat
     return (
-      t.title.toLowerCase().includes(q) ||
-      (t.replacesApp || '').toLowerCase().includes(q) ||
-      (t.category || '').toLowerCase().includes(q)
+      matchesCat &&
+      (t.title.toLowerCase().includes(q) ||
+        (t.replacesApp || '').toLowerCase().includes(q) ||
+        (t.category || '').toLowerCase().includes(q))
     )
   })
 
@@ -110,6 +151,8 @@ export default function AdminPage() {
       slug: tool.slug || '',
       replacesApp: tool.replacesApp || '',
       replacesPriceMo: tool.replacesPriceMo || 49,
+      approvalPct: tool.approvalPct || 94,
+      installs7d: tool.installs7d || 120,
       category: tool.category || 'OPEN SOURCE',
       aiMode: tool.aiMode || 'No AI needed',
       aiFilter: tool.aiFilter || 'none',
@@ -117,12 +160,30 @@ export default function AdminPage() {
       githubUrl: tool.githubUrl || '',
       image: tool.image || '/images/unrented-crm.jpg',
       summary: tool.summary || '',
+      challenge: tool.challenge || '',
+      outcome: tool.outcome || '',
       deliverables: (tool.deliverables || []).join(', '),
       setupRaw: (tool.setupSteps || [])
         .map((s) => `${s.title} :: ${s.command}`)
         .join('\n'),
+      envRaw: (tool.envVars || [])
+        .map((e) => `${e.key} :: ${e.example} :: ${e.note}`)
+        .join('\n'),
     })
     setSection('editor')
+  }
+
+  const duplicateTool = (tool) => {
+    const copySlug = `${tool.slug}-copy-${Date.now().toString().slice(-4)}`
+    addTool({
+      ...tool,
+      slug: copySlug,
+      title: `${tool.title} (Copy)`,
+      installs7d: 0,
+      upvotes: 1,
+    })
+    logAction(`Duplicated "${tool.title}"`)
+    setNotice(`Duplicated "${tool.title}".`)
   }
 
   const handleSave = (e) => {
@@ -140,12 +201,8 @@ export default function AdminPage() {
       }`,
       replacesApp: form.replacesApp.trim() || 'Paid SaaS',
       replacesPriceMo: Number(form.replacesPriceMo) || 0,
-      approvalPct: editingSlug
-        ? tools.find((t) => t.slug === editingSlug)?.approvalPct || 92
-        : 95,
-      installs7d: editingSlug
-        ? tools.find((t) => t.slug === editingSlug)?.installs7d || 120
-        : 120,
+      approvalPct: Math.min(100, Math.max(0, Number(form.approvalPct) || 90)),
+      installs7d: Math.max(0, Number(form.installs7d) || 0),
       upvotes: editingSlug
         ? tools.find((t) => t.slug === editingSlug)?.upvotes || 12
         : 12,
@@ -162,16 +219,23 @@ export default function AdminPage() {
         .split(',')
         .map((d) => d.trim())
         .filter(Boolean),
-      challenge: `Replacing ${form.replacesApp || 'rented SaaS'} eliminates recurring monthly seat fees and vendor lock-in.`,
-      outcome: `Self-hosted ${form.title} deployed on your own infrastructure with full source ownership.`,
+      challenge:
+        form.challenge.trim() ||
+        `Replacing ${form.replacesApp || 'rented SaaS'} eliminates recurring monthly seat fees and vendor lock-in.`,
+      outcome:
+        form.outcome.trim() ||
+        `Self-hosted ${form.title} deployed on your own infrastructure with full source ownership.`,
       setupSteps: parseSetupSteps(form.setupRaw),
+      envVars: parseEnvVars(form.envRaw),
     }
 
     if (editingSlug) {
       updateTool(editingSlug, payload)
+      logAction(`Updated "${payload.title}"`)
       setNotice(`Updated "${payload.title}" across the live site.`)
     } else {
       addTool(payload)
+      logAction(`Published "${payload.title}"`)
       setNotice(`Published "${payload.title}" to the live catalog.`)
     }
 
@@ -205,10 +269,33 @@ export default function AdminPage() {
         { title: 'Clone repository', command: `git clone ${sub.githubUrl}.git` },
         { title: 'Start with Docker', command: 'docker compose up -d' },
       ],
+      envVars: [{ key: 'PORT', example: '3000', note: 'Default service port' }],
     })
     setSubmissions((prev) => prev.filter((item) => item.id !== sub.id))
+    logAction(`Approved submission "${sub.title}"`)
     setNotice(`Approved & published "${sub.title}" to live catalog.`)
   }
+
+  const rejectSubmission = (sub) => {
+    setSubmissions((prev) => prev.filter((item) => item.id !== sub.id))
+    logAction(`Dismissed submission "${sub.title}"`)
+    setNotice(`Dismissed "${sub.title}".`)
+  }
+
+  const toggleBuilderVerified = (handle) => {
+    setBuilders((prev) =>
+      prev.map((b) => (b.handle === handle ? { ...b, verified: !b.verified } : b))
+    )
+    logAction(`Toggled verification for @${handle}`)
+  }
+
+  const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://quolytech.com/unrented/</loc></url>\n${tools
+    .map((t) => `  <url><loc>https://quolytech.com/unrented/work/${t.slug}</loc></url>`)
+    .join('\n')}\n</urlset>`
+
+  const generatedLlms = `# Unrented by QuolyTech\n\n> Tools you own, not rent.\n\n## Live Open-Source Tools (${tools.length})\n${tools
+    .map((t) => `- **${t.title}** (Replaces ${t.replacesApp}, $${t.replacesPriceMo}/mo): https://quolytech.com/unrented/work/${t.slug}`)
+    .join('\n')}`
 
   const exportCatalogJson = () => {
     const blob = new Blob([JSON.stringify(tools, null, 2)], {
@@ -220,6 +307,7 @@ export default function AdminPage() {
     a.download = 'unrented-catalog.json'
     a.click()
     URL.revokeObjectURL(url)
+    logAction('Exported unrented-catalog.json')
     setNotice('Exported unrented-catalog.json.')
   }
 
@@ -228,6 +316,8 @@ export default function AdminPage() {
     { id: 'catalog', label: 'Tools Catalog', count: tools.length },
     { id: 'editor', label: editingSlug ? 'Edit Tool' : 'Post New Tool', count: null },
     { id: 'submissions', label: 'Submissions', count: submissions.length },
+    { id: 'builders', label: 'Builders & Tiers', count: builders.length },
+    { id: 'pipeline', label: 'Sitemap & llms.txt', count: null },
     { id: 'settings', label: 'CMS Settings', count: null },
   ]
 
@@ -293,6 +383,7 @@ export default function AdminPage() {
               type="button"
               onClick={() => {
                 resetTools()
+                logAction('Reset catalog to default tools')
                 setNotice('Restored default Unrented catalog.')
               }}
               className="admin-sidebar__link admin-sidebar__link--muted mono-label"
@@ -315,6 +406,8 @@ export default function AdminPage() {
                 {section === 'editor' &&
                   (editingSlug ? 'Edit Tool' : 'Post New Tool')}
                 {section === 'submissions' && 'Community Queue'}
+                {section === 'builders' && 'Builders & Payouts'}
+                {section === 'pipeline' && 'Sitemap & llms.txt'}
                 {section === 'settings' && 'CMS Settings'}
                 <span className="accent-dot">.</span>
               </h1>
@@ -436,31 +529,18 @@ export default function AdminPage() {
 
                 <div className="admin-panel-card">
                   <span className="mono-label case-label">
-                    [ PENDING SUBMISSIONS ({submissions.length}) ]
+                    [ RECENT CMS ACTIVITY ]
                   </span>
-                  {submissions.length === 0 ? (
-                    <p className="case-copy">All community repos reviewed.</p>
-                  ) : (
-                    <div className="admin-mini-list">
-                      {submissions.map((sub) => (
-                        <div key={sub.id} className="admin-mini-item">
-                          <div>
-                            <div className="admin-row-title">{sub.title}</div>
-                            <span className="mono-label admin-row-sub">
-                              {sub.submittedBy} · REPLACES {sub.replacesApp}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => approveSubmission(sub)}
-                            className="filter-pill filter-pill--active mono-label"
-                          >
-                            PUBLISH
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  <div className="admin-mini-list">
+                    {activityLog.map((entry) => (
+                      <div key={entry.id} className="admin-mini-item">
+                        <span className="admin-activity-text">{entry.action}</span>
+                        <span className="mono-label admin-row-sub">
+                          {entry.time}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -469,6 +549,21 @@ export default function AdminPage() {
           {/* CATALOG MANAGER */}
           {section === 'catalog' && (
             <div className="admin-panel-card">
+              <div className="work-filters" style={{ marginTop: 0, marginBottom: 20 }}>
+                {['ALL', 'CRM', 'FORMS', 'ANALYTICS', 'AUTOMATION', 'DOCS'].map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => setCatFilter(c)}
+                    className={`filter-pill mono-label ${
+                      catFilter === c ? 'filter-pill--active' : ''
+                    }`}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+
               <div className="recognition-table-wrap">
                 <div className="recognition-head mono-label">
                   <span>TOOL</span>
@@ -505,6 +600,13 @@ export default function AdminPage() {
                         >
                           EDIT
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => duplicateTool(tool)}
+                          className="filter-pill mono-label"
+                        >
+                          COPY
+                        </button>
                         <Link
                           to={`/unrented/work/${tool.slug}`}
                           className="filter-pill mono-label"
@@ -515,6 +617,7 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => {
                             deleteTool(tool.slug)
+                            logAction(`Deleted "${tool.title}"`)
                             setNotice(`Removed "${tool.title}" from catalog.`)
                           }}
                           className="filter-pill mono-label admin-delete-btn"
@@ -593,6 +696,33 @@ export default function AdminPage() {
 
                 <div className="form-row">
                   <label className="form-field">
+                    <span className="mono-label case-label">7D INSTALLS</span>
+                    <input
+                      type="number"
+                      min="0"
+                      value={form.installs7d}
+                      onChange={(e) =>
+                        setForm({ ...form, installs7d: e.target.value })
+                      }
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">APPROVAL (%)</span>
+                    <input
+                      type="number"
+                      min="0"
+                      max="100"
+                      value={form.approvalPct}
+                      onChange={(e) =>
+                        setForm({ ...form, approvalPct: e.target.value })
+                      }
+                    />
+                  </label>
+                </div>
+
+                <div className="form-row">
+                  <label className="form-field">
                     <span className="mono-label case-label">PLATFORM</span>
                     <input
                       type="text"
@@ -654,6 +784,34 @@ export default function AdminPage() {
                   />
                 </label>
 
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">
+                      WHY DROP THE PAID APP
+                    </span>
+                    <textarea
+                      rows={2}
+                      value={form.challenge}
+                      onChange={(e) =>
+                        setForm({ ...form, challenge: e.target.value })
+                      }
+                      placeholder="Pain point with the rented SaaS..."
+                    />
+                  </label>
+
+                  <label className="form-field">
+                    <span className="mono-label case-label">WHAT YOU OWN</span>
+                    <textarea
+                      rows={2}
+                      value={form.outcome}
+                      onChange={(e) =>
+                        setForm({ ...form, outcome: e.target.value })
+                      }
+                      placeholder="Ownership outcome..."
+                    />
+                  </label>
+                </div>
+
                 <label className="form-field">
                   <span className="mono-label case-label">
                     DELIVERABLES (COMMA SEPARATED)
@@ -676,6 +834,19 @@ export default function AdminPage() {
                     value={form.setupRaw}
                     onChange={(e) =>
                       setForm({ ...form, setupRaw: e.target.value })
+                    }
+                  />
+                </label>
+
+                <label className="form-field">
+                  <span className="mono-label case-label">
+                    ENV VARS (KEY :: EXAMPLE :: NOTE PER LINE)
+                  </span>
+                  <textarea
+                    rows={3}
+                    value={form.envRaw}
+                    onChange={(e) =>
+                      setForm({ ...form, envRaw: e.target.value })
                     }
                   />
                 </label>
@@ -718,7 +889,7 @@ export default function AdminPage() {
                     </div>
                     <div className="work-card__bottom">
                       <span className="mono-label work-card__client">
-                        REPLACES {form.replacesApp || 'PAID SAAS'}
+                        {form.approvalPct}% APPROVAL · {form.installs7d} INSTALLS
                       </span>
                       <h3 className="work-card__title">
                         {form.title || 'Your Tool Title'}
@@ -757,17 +928,121 @@ export default function AdminPage() {
                           ${sub.replacesPriceMo}/MO SAVED
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => approveSubmission(sub)}
-                        className="filter-pill filter-pill--active mono-label"
-                      >
-                        APPROVE &amp; PUBLISH
-                      </button>
+                      <div className="admin-row-actions">
+                        <button
+                          type="button"
+                          onClick={() => approveSubmission(sub)}
+                          className="filter-pill filter-pill--active mono-label"
+                        >
+                          PUBLISH
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => rejectSubmission(sub)}
+                          className="filter-pill mono-label admin-delete-btn"
+                        >
+                          DISMISS
+                        </button>
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* BUILDERS & TIERS */}
+          {section === 'builders' && (
+            <div className="admin-panel-card">
+              <span className="mono-label case-label">
+                [ BUILDER VERIFICATION &amp; 50/50 AI PAYOUTS ]
+              </span>
+              <div className="recognition-table-wrap">
+                <div className="recognition-head mono-label">
+                  <span>BUILDER</span>
+                  <span>TIER</span>
+                  <span>WEEKLY USERS / PAYOUT</span>
+                  <span className="recognition-year-col">STATUS</span>
+                </div>
+                <div className="recognition-rows">
+                  {builders.map((b) => (
+                    <div key={b.handle} className="recognition-row admin-row">
+                      <div>
+                        <div className="admin-row-title">{b.name}</div>
+                        <div className="mono-label admin-row-sub">
+                          @{b.handle}
+                        </div>
+                      </div>
+                      <span className="recognition-cell">{b.tier}</span>
+                      <span className="recognition-cell mono-label">
+                        {b.weeklyUsers.toLocaleString()} · {b.payout}
+                      </span>
+                      <div className="admin-row-actions">
+                        <button
+                          type="button"
+                          onClick={() => toggleBuilderVerified(b.handle)}
+                          className={`filter-pill mono-label ${
+                            b.verified ? 'filter-pill--active' : ''
+                          }`}
+                        >
+                          {b.verified ? 'VERIFIED ✓' : 'VERIFY'}
+                        </button>
+                        <Link
+                          to={`/unrented/u/${b.handle}`}
+                          className="filter-pill mono-label"
+                        >
+                          PROFILE ↗
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* SITEMAP & LLMS.TXT PIPELINE */}
+          {section === 'pipeline' && (
+            <div className="admin-overview-grid">
+              <div className="admin-panel-card">
+                <div className="admin-panel-card__head">
+                  <span className="mono-label case-label">
+                    [ LIVE SITEMAP.XML PREVIEW ]
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(generatedSitemap)
+                      logAction('Copied generated sitemap.xml')
+                      setNotice('Copied live sitemap.xml to clipboard.')
+                    }}
+                    className="filter-pill mono-label"
+                  >
+                    COPY XML
+                  </button>
+                </div>
+                <pre className="admin-code-preview">{generatedSitemap}</pre>
+              </div>
+
+              <div className="admin-panel-card">
+                <div className="admin-panel-card__head">
+                  <span className="mono-label case-label">
+                    [ LIVE LLMS.TXT PREVIEW ]
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(generatedLlms)
+                      logAction('Copied generated llms.txt')
+                      setNotice('Copied live llms.txt to clipboard.')
+                    }}
+                    className="filter-pill mono-label"
+                  >
+                    COPY TXT
+                  </button>
+                </div>
+                <pre className="admin-code-preview">{generatedLlms}</pre>
+              </div>
             </div>
           )}
 
@@ -792,6 +1067,7 @@ export default function AdminPage() {
                 <ActionButton
                   onClick={() => {
                     resetTools()
+                    logAction('Reset catalog to default tools')
                     setNotice('Restored default Unrented catalog.')
                   }}
                   variant="orange"

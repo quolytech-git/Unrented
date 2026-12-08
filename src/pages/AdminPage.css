@@ -382,6 +382,24 @@
   min-height: 420px;
 }
 
+.admin-activity-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bg-black);
+}
+
+.admin-code-preview {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 16px;
+  border-radius: 10px;
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 1120px) {
   .admin-layout {
     grid-template-columns: 1fr;
