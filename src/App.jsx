@@ -10,6 +10,7 @@ import StudioPage from './pages/StudioPage'
 import BlogsPage from './pages/BlogsPage'
 import ContactPage from './pages/ContactPage'
 import LegalPage from './pages/LegalPage'
+import PricingPage from './pages/PricingPage'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -58,6 +59,9 @@ export default function App() {
 
         <Route path="/legal" element={<LegalPage />} />
         <Route path="/unrented/legal" element={<LegalPage />} />
+
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/unrented/pricing" element={<PricingPage />} />
 
         <Route path="*" element={<HomePage />} />
       </Routes>
