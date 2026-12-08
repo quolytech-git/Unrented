@@ -8,6 +8,7 @@ import StudioMethod from '../components/StudioMethod'
 import TestimonialsSection from '../components/TestimonialsSection'
 import RecognitionSection from '../components/RecognitionSection'
 import SavingsTickerSection from '../components/SavingsTickerSection'
+import AudienceSwitcherSection from '../components/AudienceSwitcherSection'
 import FaqSection from '../components/FaqSection'
 import CtaBanner from '../components/CtaBanner'
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <TestimonialsSection />
       <RecognitionSection />
       <SavingsTickerSection />
+      <AudienceSwitcherSection />
       <FaqSection />
       <CtaBanner />
     </main>
