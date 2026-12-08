@@ -27,7 +27,7 @@ export default function RouteTransition() {
 
     setLabel(getRouteLabel(pathname))
     setTransitioning(true)
-    const timer = setTimeout(() => setTransitioning(false), 420)
+    const timer = setTimeout(() => setTransitioning(false), 520)
     return () => clearTimeout(timer)
   }, [pathname])
 
@@ -39,22 +39,22 @@ export default function RouteTransition() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           aria-hidden="true"
         >
           <motion.div
             className="route-loader__bar"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
           />
 
           <motion.div
             className="route-loader__pill"
-            initial={{ opacity: 0, y: 12, scale: 0.96 }}
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.96 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28, mass: 0.7 }}
           >
             <span className="route-loader__icon">
               <StarburstIcon size={16} />

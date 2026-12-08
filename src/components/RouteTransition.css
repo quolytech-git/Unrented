@@ -7,9 +7,8 @@
   align-items: flex-end;
   justify-content: center;
   padding-bottom: 28px;
-  background: rgba(11, 11, 11, 0.14);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(11, 11, 11, 0.08);
+  will-change: opacity;
 }
 
 .route-loader__bar {
@@ -29,9 +28,9 @@
   gap: 10px;
   padding: 10px 16px;
   border-radius: 999px;
-  background-color: rgba(11, 11, 11, 0.92);
+  background-color: rgba(11, 11, 11, 0.94);
   border: 1px solid var(--border-light-14);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
   color: var(--bg-cream);
   will-change: transform, opacity;
 }
