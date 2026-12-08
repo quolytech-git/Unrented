@@ -67,6 +67,11 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/unrented/login" className="footer-link">
+                      Sign in
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/unrented/contact" className="footer-link">
                       Contact
                     </Link>
