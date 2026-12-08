@@ -5,41 +5,41 @@ import './StudioMethod.css'
 const METHOD_STEPS = [
   {
     num: '01',
-    title: '1. Audit Subscriptions',
+    title: '1. Spot the rent',
     description:
-      'Map every rented SaaS tool, per-seat fee, and locked-in export across your team.',
+      'List every SaaS app charging you per seat every month just to hold your own data.',
     duration: 'DAY 1',
     theme: 'wave-orange',
   },
   {
     num: '02',
-    title: '2. Pick Your Tools',
+    title: '2. Pick the replacement',
     description:
-      'Choose the free, open-source Unrented modules you need—CRM, Forms, Pulse, Flow, or Docs.',
+      'Choose the free Unrented alternative—QuolyCRM, QuolyForms, Pulse, Flow, or QuolyDocs.',
     duration: 'DAY 2',
     theme: 'wave-obsidian',
   },
   {
     num: '03',
-    title: '3. Self-Host or Deploy',
+    title: '3. Run it yourself',
     description:
-      'Clone the MIT-licensed repo and spin it up on your own VPS, Docker host, or cloud.',
-    duration: '15 MINS',
+      'Clone the MIT repo and boot it with Docker on any VPS or cloud box you already pay for.',
+    duration: '10 MINS',
     theme: 'wave-silver',
   },
   {
     num: '04',
-    title: '4. Migrate Data',
+    title: '4. Move your data',
     description:
-      'Import CSVs and connect webhooks cleanly so your team keeps every historical record.',
+      'Export your CSVs, point your webhooks, and cancel the old monthly subscription.',
     duration: '1 — 2 DAYS',
     theme: 'wave-ember',
   },
   {
     num: '05',
-    title: '5. Own Forever',
+    title: '5. Own it forever',
     description:
-      'Zero renewals, zero seat taxes, and full source access whenever you want to extend it.',
+      'No surprise price hikes, no feature paywalls, and full source code your devs can change.',
     duration: 'FOREVER',
     theme: 'wave-chrome',
   },
@@ -80,14 +80,14 @@ export default function StudioMethod() {
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="eyebrow method-eyebrow">[ HOW TO OWN IT ]</span>
+            <span className="eyebrow method-eyebrow">[ DROP A PAID APP ]</span>
             <h2 className="display-section">
-              Unrented Path<span className="accent-dot">.</span>
+              How you switch<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
           <p className="method-subtitle">
-            Five simple steps from rented software to tools you own, not rent.
+            Five steps from rented SaaS bills to tools you own, not rent.
           </p>
         </div>
       </div>

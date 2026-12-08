@@ -4,8 +4,8 @@ import './AboutSection.css'
 
 const STATS = [
   { value: '100', suffix: '%', label: 'OPEN-SOURCE CODE' },
-  { value: '0', suffix: '$', label: 'PER-SEAT LICENSE FEES' },
-  { value: '5', suffix: '+', label: 'SELF-HOSTED TOOLS' },
+  { value: '0', suffix: '$', label: 'MONTHLY SEAT TAX' },
+  { value: '5', suffix: '+', label: 'PAID APPS REPLACED' },
 ]
 
 export default function AboutSection() {
@@ -95,10 +95,10 @@ export default function AboutSection() {
                     [ UNRENTED MANIFESTO ]
                   </span>
                   <p className="polaroid-back__note">
-                    Tools you own, not rent. Unrented is the open-source part of
-                    quolytech.com. Every tool here is free, inspectable, and
-                    self-hostable—so your business never loses control of its
-                    own software or data.
+                    Tools you own, not rent. Other companies charge a monthly
+                    fee for every single app your team uses. Unrented is where
+                    QuolyTech puts free, open-source replacements you can run on
+                    your own server and keep forever.
                   </p>
                   <span className="polaroid-back__sig">— QuolyTech Team</span>
                 </div>
@@ -128,8 +128,8 @@ export default function AboutSection() {
               </div>
               <p className="about-bio__copy">
                 Unrented holds QuolyTech&apos;s free, open-source tools. Clone
-                the repository, run it on your own server, and keep 100%
-                ownership of your workflows, data, and source code.
+                the repo, spin it up on your own server, and stop paying monthly
+                rent for software your team should already own.
               </p>
             </div>
 

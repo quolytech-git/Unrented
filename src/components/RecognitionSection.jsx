@@ -6,45 +6,45 @@ import './RecognitionSection.css'
 const RECOGNITION_ROWS = [
   {
     project: 'QuolyCRM',
-    recognition: 'MIT License — Self-Hosted CRM',
+    recognition: 'Replaces HubSpot & Salesforce',
     category: 'CRM',
-    year: '2026',
+    year: 'FREE',
     slug: 'quoly-crm-open-source',
     image:
       'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
   },
   {
     project: 'QuolyForms',
-    recognition: 'MIT License — Intake & Webhooks',
+    recognition: 'Replaces Typeform & Tally Pro',
     category: 'Forms',
-    year: '2026',
+    year: 'FREE',
     slug: 'quoly-forms-builder',
     image:
       'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
   },
   {
     project: 'Pulse Analytics',
-    recognition: 'MIT License — Cookie-Free Telemetry',
+    recognition: 'Replaces Mixpanel & GA',
     category: 'Analytics',
-    year: '2025',
+    year: 'FREE',
     slug: 'quoly-pulse-analytics',
     image:
       'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
   },
   {
     project: 'Flow Runner',
-    recognition: 'MIT License — Event Workflows',
+    recognition: 'Replaces Zapier & Make',
     category: 'Automation',
-    year: '2025',
+    year: 'FREE',
     slug: 'quoly-flow-automations',
     image:
       'https://framerusercontent.com/images/D72AieMUE2d0OQ15rl4YleGb9E.jpg?width=1600&height=1205',
   },
   {
     project: 'QuolyDocs',
-    recognition: 'MIT License — Wiki & llms.txt',
+    recognition: 'Replaces Notion & GitBook',
     category: 'Docs',
-    year: '2025',
+    year: 'FREE',
     slug: 'quoly-docs-knowledge',
     image:
       'https://framerusercontent.com/images/yUhrSDrqgiqK9WbgJ4EVuBq3Mk.png?width=1200&height=800',
@@ -74,10 +74,10 @@ export default function RecognitionSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow recognition-eyebrow">
-              [ OPEN-SOURCE REPOSITORY ]
+              [ WHAT IT REPLACES ]
             </span>
             <h2 className="display-subsection">
-              Every tool, inspectable<span className="accent-dot">.</span>
+              Swap paid apps<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
@@ -92,10 +92,10 @@ export default function RecognitionSection() {
           onMouseLeave={() => setHoveredIndex(null)}
         >
           <div className="recognition-head mono-label">
-            <span>PROJECT</span>
-            <span>RECOGNITION</span>
+            <span>TOOL</span>
+            <span>REPLACES</span>
             <span>CATEGORY</span>
-            <span className="recognition-year-col">YEAR</span>
+            <span className="recognition-year-col">PRICE</span>
           </div>
 
           <div className="recognition-rows">

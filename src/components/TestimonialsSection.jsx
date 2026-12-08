@@ -5,9 +5,9 @@ import './TestimonialsSection.css'
 const TESTIMONIALS = [
   {
     id: '01',
-    headline: 'QUIET CONFIDENCE IN EVERY DECISION.',
+    headline: 'CANCELLED $1,400/MO IN CRM RENT.',
     quote:
-      '“We arrived unsure of what we needed and left with a direction that felt obvious in hindsight. Nothing was rushed, and nothing was wasted.”',
+      '“We moved 14 seats off HubSpot onto QuolyCRM in a weekend. Same pipeline speed, zero per-user bill, and our data sits in our own Postgres.”',
     author: 'Ines Albarran',
     role: 'FOUNDER, HALDEN',
     avatar:
@@ -15,19 +15,19 @@ const TESTIMONIALS = [
   },
   {
     id: '02',
-    headline: 'CLARITY WHERE WE HAD ONLY NOISE.',
+    headline: 'NO MORE PAYING PER WEBHOOK TASK.',
     quote:
-      '“They took a tangle of half-formed ideas and shaped it into something our whole team could rally behind within a single week.”',
+      '“Zapier was charging us more every time our product grew. Flow runs on one cheap VPS and hasn’t dropped a single job in six months.”',
     author: 'Tobias Wrenfield',
-    role: 'HEAD OF BRAND, NORRA LABS',
+    role: 'HEAD OF OPS, NORRA LABS',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: '03',
-    headline: 'PATIENT, SHARP AND GENUINELY KIND.',
+    headline: 'FORMS WITHOUT SUBMISSION CAPS.',
     quote:
-      '“Feedback was welcomed rather than tolerated. Each round came back better than we asked for, and always right on time.”',
+      '“QuolyForms replaced a $79/month form builder on day one. Conditional logic, custom domain, and straight into our webhooks with zero limits.”',
     author: 'Nadia Okonkwo-Reyes',
     role: 'CEO, PULSE FINANCE',
     avatar:
@@ -35,21 +35,21 @@ const TESTIMONIALS = [
   },
   {
     id: '04',
-    headline: 'THE CRAFT SHOWS IN THE SMALL THINGS.',
+    headline: 'DOCS OUR DEVS ACTUALLY OWN.',
     quote:
-      '“Spacing, timing, the way a page settles as it loads — the details nobody asks for are the ones our visitors keep mentioning.”',
+      '“QuolyDocs keeps our entire handbook in Git and builds llms.txt automatically. No more paying a monthly fee every time we hire someone.”',
     author: 'Rafael Montclair',
-    role: 'CREATIVE DIRECTOR, ORBIT RECORDS',
+    role: 'CTO, ORBIT RECORDS',
     avatar:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80',
   },
   {
     id: '05',
-    headline: 'A LAUNCH WE ARE STILL PROUD OF.',
+    headline: 'LIGHTWEIGHT, FAST, AND ACTUALLY FREE.',
     quote:
-      '“Months later the result still feels fresh. It was a rare project where the plan, the people and the outcome all lined up.”',
+      '“Pulse gave us clean funnel numbers in a 2KB script without cookie banners or vendor lock-in. Tools you own, not rent—literally.”',
     author: 'Yuki Halvorsen',
-    role: 'MARKETING LEAD, EMBER ENERGY',
+    role: 'GROWTH LEAD, EMBER ENERGY',
     avatar:
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80',
   },
@@ -69,9 +69,9 @@ export default function TestimonialsSection() {
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span className="eyebrow testimonials-eyebrow">[ TESTIMONIALS ]</span>
+          <span className="eyebrow testimonials-eyebrow">[ TEAMS WHO SWITCHED ]</span>
           <h2 className="display-subsection">
-            Don’t take our word for it<span className="accent-dot">*</span>
+            Subscriptions dropped<span className="accent-dot">*</span>
           </h2>
         </motion.div>
 
