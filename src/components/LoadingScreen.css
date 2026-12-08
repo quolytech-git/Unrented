@@ -1,0 +1,112 @@
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.loader-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58vw;
+  height: 58vw;
+  max-width: 680px;
+  max-height: 680px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 77, 29, 0.24) 0%,
+    rgba(255, 77, 29, 0.06) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.loader-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  color: var(--text-cream-72);
+  font-size: 12px;
+}
+
+.loader-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.loader-starburst {
+  color: var(--accent-orange);
+  display: inline-flex;
+  will-change: transform;
+}
+
+.loader-wordmark {
+  font-family: var(--font-sans);
+  font-size: clamp(48px, 8vw, 96px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: var(--bg-cream);
+}
+
+.loader-reg {
+  font-size: 0.2em;
+  vertical-align: top;
+  margin-left: 4px;
+  color: var(--accent-orange);
+}
+
+.loader-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loader-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-cream-72);
+  font-size: 12px;
+}
+
+.loader-track {
+  width: 100%;
+  height: 2px;
+  background-color: var(--border-light-14);
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.loader-fill {
+  height: 100%;
+  background-color: var(--accent-orange);
+  transition: width 0.08s linear;
+}
+
+@media (max-width: 640px) {
+  .loader-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
