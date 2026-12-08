@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
 import RouteTransition from './components/RouteTransition'
+import SubscribePopup from './components/SubscribePopup'
 import HomePage from './pages/HomePage'
 import WorkPage from './pages/WorkPage'
 import CaseStudyPage from './pages/CaseStudyPage'
@@ -43,6 +44,7 @@ export default function App() {
     <>
       <LoadingScreen />
       <RouteTransition />
+      <SubscribePopup />
       <ScrollToTop />
       <Navbar />
       <AnimatePresence mode="wait">
