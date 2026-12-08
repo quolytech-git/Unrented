@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import LoadingScreen from './components/LoadingScreen'
 import HomePage from './pages/HomePage'
 import WorkPage from './pages/WorkPage'
 import CaseStudyPage from './pages/CaseStudyPage'
@@ -36,6 +37,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <>
+      <LoadingScreen />
       <ScrollToTop />
       <Navbar />
       <Routes>
