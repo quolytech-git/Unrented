@@ -126,3 +126,13 @@
   align-items: flex-start;
   gap: 8px;
 }
+
+@media (max-width: 640px) {
+  .sub-popup {
+    left: 16px;
+    right: 16px;
+    bottom: 78px;
+    width: auto;
+    padding: 18px;
+  }
+}
