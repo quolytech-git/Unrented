@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
 import { StarburstIcon } from '../components/Navbar'
 import ActionButton from '../components/ActionButton'
+import unrentedCrmImg from '../assets/unrented-crm.jpg'
+import unrentedReelPosterImg from '../assets/unrented-reel-poster.jpg'
 import './Pages.css'
 import './AdminPage.css'
 
@@ -19,7 +21,7 @@ const EMPTY_FORM = {
   aiFilter: 'none',
   platform: 'Docker / Web',
   githubUrl: 'https://github.com/quolytech-git/',
-  image: '/images/unrented-crm.jpg',
+  image: unrentedCrmImg,
   summary: '',
   challenge: '',
   outcome: '',
@@ -158,7 +160,7 @@ export default function AdminPage() {
       aiFilter: tool.aiFilter || 'none',
       platform: tool.platform || 'Docker / Web',
       githubUrl: tool.githubUrl || '',
-      image: tool.image || '/images/unrented-crm.jpg',
+      image: tool.image || unrentedCrmImg,
       summary: tool.summary || '',
       challenge: tool.challenge || '',
       outcome: tool.outcome || '',
@@ -213,7 +215,7 @@ export default function AdminPage() {
       category: form.category.toUpperCase(),
       year: '2026',
       layout: 'wide-left',
-      image: form.image.trim() || '/images/unrented-crm.jpg',
+      image: form.image.trim() || unrentedCrmImg,
       summary: form.summary.trim(),
       deliverables: form.deliverables
         .split(',')
@@ -260,7 +262,7 @@ export default function AdminPage() {
       category: 'OPEN SOURCE, COMMUNITY',
       year: '2026',
       layout: 'wide-left',
-      image: '/images/unrented-reel-poster.jpg',
+      image: unrentedReelPosterImg,
       summary: sub.summary,
       deliverables: ['MIT License', 'Docker Compose'],
       challenge: `Replacing ${sub.replacesApp} removes per-seat SaaS rent.`,
@@ -882,7 +884,7 @@ export default function AdminPage() {
                 <div className="work-card admin-live-card">
                   <div className="work-card__link">
                     <img
-                      src={form.image || '/images/unrented-crm.jpg'}
+                      src={form.image || unrentedCrmImg}
                       alt=""
                       className="work-card__img"
                     />

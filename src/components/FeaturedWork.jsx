@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ActionButton from './ActionButton'
 import { useTools } from '../context/ToolsContext'
+import unrentedCrmImg from '../assets/unrented-crm.jpg'
 import './FeaturedWork.css'
 
 export default function FeaturedWork() {
@@ -61,6 +62,10 @@ export default function FeaturedWork() {
                   alt={project.title}
                   className="work-card__img"
                   loading="lazy"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null
+                    e.currentTarget.src = unrentedCrmImg
+                  }}
                 />
                 <div className="work-card__gradient" aria-hidden="true" />
 

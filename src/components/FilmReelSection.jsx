@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { StarburstIcon } from './Navbar'
+import unrentedCrmImg from '../assets/unrented-crm.jpg'
+import unrentedReelPosterImg from '../assets/unrented-reel-poster.jpg'
 import './FilmReelSection.css'
 
 const REEL_SCENES = [
@@ -9,28 +11,28 @@ const REEL_SCENES = [
     eyebrow: '01 / 04 — THE PROBLEM',
     headline: 'STOP PAYING MONTHLY RENT.',
     sub: '$150/seat CRMs and $59/mo form tools replaced with MIT code you host once.',
-    image: '/images/unrented-reel-poster.jpg',
+    image: unrentedReelPosterImg,
   },
   {
     id: '02',
     eyebrow: '02 / 04 — OWNERSHIP',
     headline: 'OWN EVERY KEY & DATABASE.',
     sub: 'Your Postgres, your domain, your backups—zero vendor lock-in.',
-    image: '/images/unrented-crm.jpg',
+    image: unrentedCrmImg,
   },
   {
     id: '03',
     eyebrow: '03 / 04 — SHARED BALANCE',
     headline: 'ONE SHARED AI BALANCE.',
     sub: 'Or run local models at $0. Never paste API keys into ten separate apps.',
-    image: '/images/unrented-reel-poster.jpg',
+    image: unrentedReelPosterImg,
   },
   {
     id: '04',
     eyebrow: '04 / 04 — QUOLYTECH',
     headline: 'TOOLS YOU OWN, NOT RENT.',
     sub: 'Free, open-source software living at quolytech.com/unrented/.',
-    image: '/images/unrented-crm.jpg',
+    image: unrentedCrmImg,
   },
 ]
 

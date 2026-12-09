@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
 import CtaBanner from '../components/CtaBanner'
+import unrentedCrmImg from '../assets/unrented-crm.jpg'
 import './Pages.css'
 
 const FILTERS = ['ALL', 'CRM', 'FORMS', 'ANALYTICS', 'AUTOMATION', 'DOCS']
@@ -121,6 +122,10 @@ export default function WorkPage() {
                       src={project.image}
                       alt={project.title}
                       className="work-card__img"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = unrentedCrmImg
+                      }}
                     />
                     <div className="work-card__gradient" aria-hidden="true" />
                     <div className="work-card__top">

@@ -1,3 +1,5 @@
+import unrentedCrmImg from '../assets/unrented-crm.jpg'
+
 export const PROJECTS = [
   {
     slug: 'quoly-crm-open-source',
@@ -15,7 +17,7 @@ export const PROJECTS = [
     category: 'CRM, SELF-HOSTED',
     year: '2026',
     layout: 'wide-left',
-    image: '/images/unrented-crm.jpg',
+    image: unrentedCrmImg,
     summary:
       'Free, open-source CRM you host on your own server. Full pipeline, contacts, and webhooks without paying per-seat rent.',
     deliverables: ['MIT License', 'Docker Compose', 'REST & Webhooks', 'CSV Importer'],
