@@ -67,6 +67,11 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link to="/unrented/submit" className="footer-link">
+                      Submit a Repo
+                    </Link>
+                  </li>
+                  <li>
                     <Link to="/unrented/admin" className="footer-link">
                       Admin CMS
                     </Link>

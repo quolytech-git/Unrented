@@ -32,8 +32,8 @@ export default function BuildersPage() {
             shared AI usage inside your app.
           </p>
           <div style={{ marginTop: 28 }}>
-            <ActionButton to="/unrented/contact" variant="orange">
-              PUBLISH A REPO
+            <ActionButton to="/unrented/submit" variant="orange">
+              APPLY TO PUBLISH A REPO
             </ActionButton>
           </div>
         </div>

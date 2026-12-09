@@ -51,7 +51,7 @@ export default function DevelopersPage() {
             >
               {copied ? 'COPIED CURL ✓' : 'COPY QUICKSTART CURL'}
             </button>
-            <ActionButton to="/unrented/contact" variant="dark">
+            <ActionButton to="/unrented/submit" variant="dark">
               PUBLISH A REPO
             </ActionButton>
           </div>

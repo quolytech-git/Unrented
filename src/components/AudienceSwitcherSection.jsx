@@ -137,10 +137,10 @@ export default function AudienceSwitcherSection() {
 
         <div className="audience-cta-row">
           <ActionButton
-            to={mode === 'users' ? '/unrented/work' : '/unrented/builders'}
+            to={mode === 'users' ? '/unrented/work' : '/unrented/submit'}
             variant="dark"
           >
-            {mode === 'users' ? 'BROWSE ALL FREE TOOLS' : 'VIEW BUILDER LADDER'}
+            {mode === 'users' ? 'BROWSE ALL FREE TOOLS' : 'APPLY TO PUBLISH A REPO'}
           </ActionButton>
         </div>
       </div>

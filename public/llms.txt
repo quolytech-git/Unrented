@@ -13,6 +13,7 @@ Unrented is the open-source part of quolytech.com. It holds QuolyTech's free, op
 - [Notes](https://quolytech.com/unrented/blogs)
 - [Pricing & Savings](https://quolytech.com/unrented/pricing)
 - [Builder Ladder & Leaderboard](https://quolytech.com/unrented/builders)
+- [Submit Open-Source Repo](https://quolytech.com/unrented/submit)
 - [Developers & API](https://quolytech.com/unrented/developers)
 - [Support & Bug Reports](https://quolytech.com/unrented/support)
 - [Contact](https://quolytech.com/unrented/contact)
