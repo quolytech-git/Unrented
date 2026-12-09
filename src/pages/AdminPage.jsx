@@ -31,29 +31,6 @@ const EMPTY_FORM = {
   envRaw: 'DATABASE_URL :: postgresql://localhost:5432/app :: Primary database',
 }
 
-const INITIAL_SUBMISSIONS = [
-  {
-    id: 'sub-1',
-    title: 'QuolyMail replaces Mailchimp',
-    replacesApp: 'Mailchimp',
-    replacesPriceMo: 75,
-    githubUrl: 'https://github.com/quolytech-git/quoly-mail',
-    submittedBy: '@oresti',
-    status: 'PENDING REVIEW',
-    summary: 'Self-hosted transactional & campaign mailer with DKIM and webhooks.',
-  },
-  {
-    id: 'sub-2',
-    title: 'QuolyCal replaces Calendly',
-    replacesApp: 'Calendly',
-    replacesPriceMo: 16,
-    githubUrl: 'https://github.com/quolytech-git/quoly-cal',
-    submittedBy: '@marchetti',
-    status: 'PENDING REVIEW',
-    summary: 'Open-source booking links synced with your own CalDAV or Google Calendar.',
-  },
-]
-
 const INITIAL_BUILDERS = [
   { handle: 'quolytech', name: 'QuolyTech Core', tier: 'Hit (2.5K+)', weeklyUsers: 4820, verified: true, payout: '$412.80' },
   { handle: 'oresti', name: 'Oresti K.', tier: 'Breakout (1K+)', weeklyUsers: 1940, verified: true, payout: '$164.20' },
@@ -100,13 +77,20 @@ function parseEnvVars(raw) {
 }
 
 export default function AdminPage() {
-  const { tools, addTool, updateTool, deleteTool, resetTools } = useTools()
+  const {
+    tools,
+    addTool,
+    updateTool,
+    deleteTool,
+    submissions,
+    removeSubmission,
+    resetTools,
+  } = useTools()
   const [section, setSection] = useState('overview')
   const [editingSlug, setEditingSlug] = useState(null)
   const [form, setForm] = useState(EMPTY_FORM)
   const [search, setSearch] = useState('')
   const [catFilter, setCatFilter] = useState('ALL')
-  const [submissions, setSubmissions] = useState(INITIAL_SUBMISSIONS)
   const [builders, setBuilders] = useState(INITIAL_BUILDERS)
   const [activityLog, setActivityLog] = useState([
     { id: 1, time: 'JUST NOW', action: 'CMS initialized with live catalog store' },
@@ -255,31 +239,31 @@ export default function AdminPage() {
       approvalPct: 92,
       installs7d: 85,
       upvotes: 14,
-      aiMode: 'No AI needed',
-      aiFilter: 'none',
-      platform: 'Docker / Web',
+      aiMode: sub.aiMode || 'No AI needed',
+      aiFilter: sub.aiFilter || 'none',
+      platform: sub.platform || 'Docker / Web',
       githubUrl: sub.githubUrl,
-      category: 'OPEN SOURCE, COMMUNITY',
+      category: sub.category || 'OPEN SOURCE, COMMUNITY',
       year: '2026',
       layout: 'wide-left',
       image: unrentedReelPosterImg,
       summary: sub.summary,
-      deliverables: ['MIT License', 'Docker Compose'],
+      deliverables: [sub.license || 'MIT License', 'Docker Compose'],
       challenge: `Replacing ${sub.replacesApp} removes per-seat SaaS rent.`,
       outcome: 'Self-hosted open-source tool verified by Unrented.',
-      setupSteps: [
+      setupSteps: sub.setupSteps || [
         { title: 'Clone repository', command: `git clone ${sub.githubUrl}.git` },
         { title: 'Start with Docker', command: 'docker compose up -d' },
       ],
       envVars: [{ key: 'PORT', example: '3000', note: 'Default service port' }],
     })
-    setSubmissions((prev) => prev.filter((item) => item.id !== sub.id))
+    removeSubmission(sub.id)
     logAction(`Approved submission "${sub.title}"`)
     setNotice(`Approved & published "${sub.title}" to live catalog.`)
   }
 
   const rejectSubmission = (sub) => {
-    setSubmissions((prev) => prev.filter((item) => item.id !== sub.id))
+    removeSubmission(sub.id)
     logAction(`Dismissed submission "${sub.title}"`)
     setNotice(`Dismissed "${sub.title}".`)
   }
