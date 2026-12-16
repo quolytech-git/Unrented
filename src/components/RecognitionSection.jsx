@@ -1,57 +1,19 @@
+import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import './RecognitionSection.css'
 
-const RECOGNITION_ROWS = [
-  {
-    project: 'QuolyCRM',
-    recognition: 'Replaces HubSpot & Salesforce',
-    category: 'CRM',
-    year: 'FREE',
-    slug: 'quoly-crm-open-source',
-    image:
-      'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
-  },
-  {
-    project: 'QuolyForms',
-    recognition: 'Replaces Typeform & Tally Pro',
-    category: 'Forms',
-    year: 'FREE',
-    slug: 'quoly-forms-builder',
-    image:
-      'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
-  },
-  {
-    project: 'Pulse Analytics',
-    recognition: 'Replaces Mixpanel & GA',
-    category: 'Analytics',
-    year: 'FREE',
-    slug: 'quoly-pulse-analytics',
-    image:
-      'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
-  },
-  {
-    project: 'Flow Runner',
-    recognition: 'Replaces Zapier & Make',
-    category: 'Automation',
-    year: 'FREE',
-    slug: 'quoly-flow-automations',
-    image:
-      'https://framerusercontent.com/images/D72AieMUE2d0OQ15rl4YleGb9E.jpg?width=1600&height=1205',
-  },
-  {
-    project: 'QuolyDocs',
-    recognition: 'Replaces Notion & GitBook',
-    category: 'Docs',
-    year: 'FREE',
-    slug: 'quoly-docs-knowledge',
-    image:
-      'https://framerusercontent.com/images/yUhrSDrqgiqK9WbgJ4EVuBq3Mk.png?width=1200&height=800',
-  },
-]
 
 export default function RecognitionSection() {
+  const { tools } = useTools()
+  const rows = tools.map(tool => ({
+    ...tool,
+    project: tool.title.split(' replaces ')[0],
+    recognition: 'Replaces ' + tool.replacesApp,
+    category: tool.category.split(',')[0],
+    year: 'FREE',
+  }))
   const [hoveredIndex, setHoveredIndex] = useState(null)
   const [pointer, setPointer] = useState({ x: 0, y: 0 })
 
@@ -99,9 +61,9 @@ export default function RecognitionSection() {
           </div>
 
           <div className="recognition-rows">
-            {RECOGNITION_ROWS.map((row, index) => (
+            {rows.map((row, index) => (
               <Link
-                key={row.project}
+                key={row.slug}
                 to={`/unrented/work/${row.slug}`}
                 className="recognition-row"
                 onMouseEnter={() => setHoveredIndex(index)}
@@ -130,7 +92,7 @@ export default function RecognitionSection() {
 
           {/* Floating Tilted Hover Preview */}
           <AnimatePresence>
-            {hoveredIndex !== null && (
+            {rows[hoveredIndex] && (
               <motion.div
                 className="recognition-float"
                 style={{
@@ -144,7 +106,7 @@ export default function RecognitionSection() {
                 aria-hidden="true"
               >
                 <img
-                  src={RECOGNITION_ROWS[hoveredIndex].image}
+                  src={rows[hoveredIndex].image}
                   alt=""
                   className="recognition-float__img"
                 />
