@@ -5,33 +5,10 @@ import ActionButton from './ActionButton'
 import { useTools } from '../context/ToolsContext'
 import './AudienceSwitcherSection.css'
 
-const BUILDERS = [
-  {
-    handle: 'quolytech',
-    name: 'QuolyTech Core',
-    tier: 'HIT · 2.5K+',
-    weeklyUsers: '4,820 weekly users',
-    delta: 'Up 370 from last 7 days',
-  },
-  {
-    handle: 'oresti',
-    name: 'Oresti K.',
-    tier: 'BREAKOUT · 1K+',
-    weeklyUsers: '1,940 weekly users',
-    delta: 'Up 215 from last 7 days',
-  },
-  {
-    handle: 'marchetti',
-    name: 'Léa Marchetti',
-    tier: 'RISING · 100+',
-    weeklyUsers: '680 weekly users',
-    delta: 'Up 94 from last 7 days',
-  },
-]
 
 export default function AudienceSwitcherSection() {
   const [mode, setMode] = useState('users')
-  const { tools } = useTools()
+  const { tools, builders } = useTools()
 
   return (
     <section className="audience-section">
@@ -111,7 +88,7 @@ export default function AudienceSwitcherSection() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             >
-              {BUILDERS.map((b) => (
+              {builders.slice(0, 3).map((b) => (
                 <Link
                   key={b.handle}
                   to={`/unrented/u/${b.handle}`}
@@ -123,7 +100,7 @@ export default function AudienceSwitcherSection() {
                   </div>
                   <h3 className="audience-card__title">{b.name}</h3>
                   <p className="audience-card__desc">
-                    {b.weeklyUsers} · {b.delta}
+                    {b.weeklyUsers} weekly users · {b.verified ? 'Verified' : 'Unverified'}
                   </p>
                   <div className="audience-card__footer mono-label">
                     <span>50/50 AI SPLIT</span>

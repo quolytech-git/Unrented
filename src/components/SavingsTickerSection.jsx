@@ -1,29 +1,18 @@
-import { useEffect, useState } from 'react'
+import { useTools } from '../context/ToolsContext'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ActionButton from './ActionButton'
 import './SavingsTickerSection.css'
 
-const REPLACEMENT_PAIRS = [
-  { paid: 'HubSpot', free: 'QuolyCRM', slug: 'quoly-crm-open-source', save: '$150/mo' },
-  { paid: 'Typeform', free: 'QuolyForms', slug: 'quoly-forms-builder', save: '$59/mo' },
-  { paid: 'Mixpanel', free: 'Pulse', slug: 'quoly-pulse-analytics', save: '$89/mo' },
-  { paid: 'Zapier', free: 'Flow', slug: 'quoly-flow-automations', save: '$69/mo' },
-  { paid: 'Notion', free: 'QuolyDocs', slug: 'quoly-docs-knowledge', save: '$18/mo' },
-  { paid: 'Salesforce', free: 'QuolyCRM', slug: 'quoly-crm-open-source', save: '$165/mo' },
-  { paid: 'Make', free: 'Flow', slug: 'quoly-flow-automations', save: '$49/mo' },
-  { paid: 'GitBook', free: 'QuolyDocs', slug: 'quoly-docs-knowledge', save: '$24/mo' },
-]
 
 export default function SavingsTickerSection() {
-  const [savedTotal, setSavedTotal] = useState(2599784.12)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSavedTotal((prev) => +(prev + 0.43).toFixed(2))
-    }, 2400)
-    return () => clearInterval(interval)
-  }, [])
+  const { tools } = useTools()
+  const installs = tools.reduce((sum, tool) => sum + tool.installs7d, 0)
+  const savedTotal = tools.reduce((sum, tool) => sum + tool.installs7d * tool.replacesPriceMo, 0)
+  const pairs = tools.slice(0, 8).map(tool => ({
+    slug: tool.slug, paid: tool.replacesApp, free: tool.title.split(' replaces ')[0],
+    save: '$' + tool.replacesPriceMo + '/mo',
+  }))
 
   return (
     <section className="savings-wrapper">
@@ -44,7 +33,7 @@ export default function SavingsTickerSection() {
               <span className="accent-dot"> saved</span>
             </motion.div>
             <p className="savings-methodology mono-label">
-              17,959 SELF-HOSTED INSTALLS × TOP MONTHLY PLAN OF THE PAID APP REPLACED. UPDATED CONTINUOUSLY.
+              {installs.toLocaleString('en-US')} REPORTED INSTALLS (7D) × MONTHLY COST OF EACH REPLACED APP.
             </p>
           </div>
 
@@ -54,9 +43,9 @@ export default function SavingsTickerSection() {
         </div>
 
         <div className="savings-pairs">
-          {REPLACEMENT_PAIRS.map((pair) => (
+          {pairs.map((pair) => (
             <Link
-              key={`${pair.paid}-${pair.free}`}
+              key={pair.slug}
               to={`/unrented/work/${pair.slug}`}
               className="savings-pair-pill"
             >
