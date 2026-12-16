@@ -24,9 +24,7 @@ function applyProject(array $data): never {
         $item['setupSteps'][]=['title'=>field($step,'title'),'command'=>field($step,'command',4096)];
     }
     db()->beginTransaction();
-    query('INSERT INTO submissions(payload) VALUES (?)',[json_encode($item)]);
-    $id=db()->lastInsertId();
-    activity('Submitted '.$item['title']);
+    $id=queueProject($item);
     db()->commit();
     respond(['id'=>'sub-'.$id]+catalog());
 }
@@ -47,4 +45,11 @@ function moderate(string $action,array $data): never {
     activity(ucfirst($status).' '.$item['title']);
     db()->commit();
     respond(catalog());
+}
+
+function queueProject(array $item): string {
+    query('INSERT INTO submissions(payload) VALUES (?)',[json_encode($item,JSON_THROW_ON_ERROR)]);
+    $id=db()->lastInsertId();
+    activity('Submitted '.$item['title']);
+    return $id;
 }

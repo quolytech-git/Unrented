@@ -218,7 +218,7 @@ function Dashboard() {
     const commands = (sub.setupSteps || []).map(step => step.command).join('\n')
     if (!window.confirm([sub.githubUrl, commands, 'Publish this repository and its setup commands?'].join('\n'))) return
     if (!await removeSubmission(sub.id, {
-      slug: slugify(sub.title),
+      slug: slugify(sub.title) || 'project-' + sub.id,
       title: sub.title,
       client: `REPLACES $${sub.replacesPriceMo}/MO ${sub.replacesApp.toUpperCase()}`,
       replacesApp: sub.replacesApp,
@@ -234,7 +234,7 @@ function Dashboard() {
       layout: 'wide-left',
       image: unrentedReelPosterImg,
       summary: sub.summary,
-      deliverables: [sub.license || 'MIT License', 'Docker Compose'],
+      deliverables: [sub.license || 'See repository license'],
       challenge: `Replacing ${sub.replacesApp} removes per-seat SaaS rent.`,
       outcome: 'Self-hosted open-source tool verified by Unrented.',
       setupSteps: sub.setupSteps || [
