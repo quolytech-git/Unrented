@@ -29,7 +29,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     if (hash) {
-      const target = document.querySelector(hash)
+      const target = document.getElementById(hash.slice(1))
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' })
         return
@@ -50,7 +50,6 @@ export default function App() {
       <RouteTransition />
       <SubscribePopup />
       <UnrentedAssistant />
-      <ScrollToTop />
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.div
@@ -61,6 +60,7 @@ export default function App() {
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
           style={{ willChange: 'transform, opacity' }}
         >
+          <ScrollToTop />
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
             <Route path="/unrented" element={<HomePage />} />
