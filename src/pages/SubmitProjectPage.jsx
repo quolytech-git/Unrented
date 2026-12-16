@@ -50,9 +50,9 @@ export default function SubmitProjectPage() {
   const [license, setLicense] = useState('MIT License')
   const [platform, setPlatform] = useState('Docker / Web')
   const [summary, setSummary] = useState('')
-  const [setupRaw, setSetupRaw] = useState(
-    'Clone repository :: git clone https://github.com/your-org/your-tool.git\nStart with Docker :: docker compose up -d'
-  )
+  const [customSetup, setSetupRaw] = useState(null)
+  const repo = githubUrl.trim().replace(/\/$/, '')
+  const setupRaw = customSetup ?? (repo ? 'Clone repository :: git clone ' + repo : '')
   const [submittedId, setSubmittedId] = useState(null)
 
   const handleSubmit = async (e) => {
@@ -133,6 +133,7 @@ export default function SubmitProjectPage() {
                       setTitle('')
                       setReplacesApp('')
                       setGithubUrl('')
+                      setSetupRaw(null)
                       setSummary('')
                     }}
                     variant="dark"

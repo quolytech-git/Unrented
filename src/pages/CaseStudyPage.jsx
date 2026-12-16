@@ -124,7 +124,7 @@ export default function CaseStudyPage() {
               </div>
               <div className="setup-guide-header-right">
                 <span className="mono-label setup-guide-badge">
-                  {project.platform} · MIT LICENSE
+                  {project.platform} · {project.license || project.deliverables?.find(item => /license|apache|gpl/i.test(item)) || 'See repository license'}
                 </span>
                 {(steps.length > 0 || project.envVars?.length > 0) && <button
                   type="button"

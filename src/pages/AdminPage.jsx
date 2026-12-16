@@ -22,15 +22,14 @@ const EMPTY_FORM = {
   aiMode: 'No AI needed',
   aiFilter: 'none',
   platform: 'Docker / Web',
-  githubUrl: 'https://github.com/quolytech-git/',
+  githubUrl: '',
   image: unrentedCrmImg,
   summary: '',
   challenge: '',
   outcome: '',
   deliverables: 'MIT License, Docker Compose, REST API',
-  setupRaw:
-    'Clone repository :: git clone https://github.com/quolytech-git/tool.git\nBoot container :: docker compose up -d',
-  envRaw: 'DATABASE_URL :: postgresql://localhost:5432/app :: Primary database',
+  setupRaw: '',
+  envRaw: '',
 }
 
 
@@ -230,6 +229,7 @@ function Dashboard() {
       aiFilter: sub.aiFilter || 'none',
       platform: sub.platform || 'Docker / Web',
       githubUrl: sub.githubUrl,
+      license: sub.license,
       category: sub.category || 'OPEN SOURCE, COMMUNITY',
       year: '2026',
       layout: 'wide-left',
@@ -239,10 +239,9 @@ function Dashboard() {
       challenge: `Replacing ${sub.replacesApp} removes per-seat SaaS rent.`,
       outcome: 'Self-hosted open-source tool verified by Unrented.',
       setupSteps: sub.setupSteps || [
-        { title: 'Clone repository', command: `git clone ${sub.githubUrl}.git` },
-        { title: 'Start with Docker', command: 'docker compose up -d' },
+        { title: 'Clone repository', command: `git clone ${sub.githubUrl}` },
       ],
-      envVars: [{ key: 'PORT', example: '3000', note: 'Default service port' }],
+      envVars: [],
     })) return
     setNotice(`Approved & published "${sub.title}" to live catalog.`)
   }
