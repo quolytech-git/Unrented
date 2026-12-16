@@ -7,6 +7,14 @@ import ActionButton from '../components/ActionButton'
 import './Pages.css'
 import './AuthPage.css'
 
+const githubErrors = new Map([
+  ['disabled', 'GitHub sign-in is not configured yet. Please use email.'],
+  ['existing', 'This account already exists. Use the original sign-in method.'],
+  ['limited', 'Too many requests. Try again in ten minutes.'],
+  ['expired', 'GitHub sign-in expired. Please try again.'],
+  ['failed', 'GitHub sign-in was cancelled or failed. Please try again.'],
+])
+
 const googleErrors = new Map([
   ['disabled', 'Google sign-in is not configured yet. Please use email.'],
   ['expired', 'Google sign-in expired. Please try again.'],
@@ -23,7 +31,8 @@ const PERKS = [
 ]
 
 export default function AuthPage() {
-  const googleError = googleErrors.get(new URLSearchParams(location.search).get('google_error'))
+  const params = new URLSearchParams(location.search)
+  const authError = googleErrors.get(params.get('google_error')) || githubErrors.get(params.get('github_error'))
   const [mode, setMode] = useState(location.pathname.endsWith('/signup') ? 'signup' : 'login')
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
@@ -153,7 +162,7 @@ export default function AuthPage() {
                 >
                   Sign in with Google ↗
                 </button>
-                {googleError && <p className="case-copy" role="alert">{googleError}</p>}
+                {authError && <p className="case-copy" role="alert">{authError}</p>}
 
                 <div className="auth-divider mono-label">OR USE EMAIL</div>
 

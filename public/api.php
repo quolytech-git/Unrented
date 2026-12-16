@@ -11,6 +11,14 @@ function respond(array $result, int $status=200): never {
     exit;
 }
 function fail(string $message, int $status=422): never {
+    if (($_GET['action'] ?? '')==='github') {
+        $reason = match ($status) {
+            409 => 'existing', 403 => 'expired', 429 => 'limited',
+            default => str_contains($message,'not configured') ? 'disabled' : 'failed'
+        };
+        header('Location: /unrented/login?github_error='.$reason, true, 303);
+        exit;
+    }
     respond(['error'=>$message], $status);
 }
 set_exception_handler(function(Throwable $e) {
