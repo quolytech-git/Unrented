@@ -73,8 +73,8 @@ function parseEnvVars(raw) {
 }
 
 export default function AdminPage() {
-  const { user } = useTools()
-  if (user === undefined) return null
+  const { user, ready } = useTools()
+  if (user === undefined || (user?.admin && !ready)) return null
   return user?.admin ? <Dashboard /> : <AuthPage />
 }
 

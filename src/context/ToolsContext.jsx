@@ -2,11 +2,18 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { api, submit } from '../api'
 import { PROJECTS } from '../data/projects'
 
+const initialState = { tools: [], submissions: [], builders: [], activityLog: [] }
+
 const ToolsContext = createContext(null)
 
 export function ToolsProvider({ children }) {
-  const [user, setUser] = useState(undefined)
-  const [state, setState] = useState({ tools: PROJECTS, submissions: [], builders: [], activityLog: [] })
+  const [user, setAccount] = useState(undefined)
+  const [state, setState] = useState(initialState)
+  function setUser(account) {
+    setState(initialState)
+    setAccount(account)
+  }
+
   useEffect(() => {
     let current = true
     api('session').then(result => { if (current) setUser(result.user) })
@@ -17,8 +24,15 @@ export function ToolsProvider({ children }) {
   useEffect(() => {
     let current = true
     const refresh = () => api('catalog').then(result => {
-      if (current) setState(result)
-    }).catch(error => console.error(error.message))
+      if (!current) return
+      if (result.viewer?.id !== user?.id || result.viewer?.admin !== user?.admin) {
+        setAccount(result.viewer)
+      }
+      setState(result)
+    }).catch(error => {
+      if (current && user?.admin) setUser(null)
+      console.error(error.message)
+    })
     if (user !== undefined) refresh()
     const timer = setInterval(() => {
       if (!document.hidden && user !== undefined) refresh()
@@ -34,7 +48,7 @@ export function ToolsProvider({ children }) {
 
   return (
     <ToolsContext.Provider value={{
-      ...state, user, setUser,
+      ...state, user, setUser, ready: Boolean(state.viewer !== undefined),
       toggleBuilderVerified: handle => mutate('verify', { handle }),
       logAction: event => mutate('record', { event }),
       addTool: tool => mutate('create', tool),

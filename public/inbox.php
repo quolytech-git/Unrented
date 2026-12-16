@@ -29,7 +29,7 @@ function receiveMessage(string $action,array $data): never {
         queueProject([
             'title'=>$repo,'submittedBy'=>'@'.$owner,'builderName'=>$owner,
             'githubUrl'=>rtrim($message['repoUrl'],'/'),'replacesApp'=>$message['replacesApp'],
-            'replacesPriceMo'=>0,'summary'=>$message['brief'] ?? $message['repoUrl'],
+            'replacesPriceMo'=>0,'summary'=>$message['repoUrl'],
             'license'=>'See repository license',
             'setupSteps'=>[['title'=>'Clone repository','command'=>'git clone '.rtrim($message['repoUrl'],'/')]]
         ]);

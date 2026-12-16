@@ -10,9 +10,10 @@ function catalog(): array {
         $tool['voted']=(bool)$row['voted'];
         $tools[]=$tool;
     }
-    $admin=!empty(viewer()['admin']);
+    $viewer=viewer();
+    $admin=!empty($viewer['admin']);
     $log=$admin ? query("SELECT id,action,DATE_FORMAT(created_at,'%m-%d %H:%i') AS time FROM activity ORDER BY id DESC LIMIT 10")->fetchAll() : [];
-    return ['tools'=>$tools,'activityLog'=>$log,'builders'=>builders($tools,$admin),'submissions'=>$admin ? pending() : [],
+    return ['viewer'=>$viewer,'tools'=>$tools,'activityLog'=>$log,'builders'=>builders($tools,$admin),'submissions'=>$admin ? pending() : [],
         'pendingCount'=>(int)query("SELECT COUNT(*) FROM submissions WHERE status='pending'")->fetchColumn()];
 }
 function activity(string $message): void {

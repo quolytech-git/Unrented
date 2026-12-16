@@ -8,7 +8,7 @@ import './Pages.css'
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
-  const { tools, toggleUpvote } = useTools()
+  const { tools, toggleUpvote, ready } = useTools()
   const idx = tools.findIndex((p) => p.slug === slug)
   const project = idx >= 0 ? tools[idx] : tools[0]
   const nextProject = tools[(Math.max(0, idx) + 1) % tools.length]
@@ -16,6 +16,7 @@ export default function CaseStudyPage() {
   const upvoted = project?.voted
   const [copiedIdx, setCopiedIdx] = useState(null)
 
+  if (!ready) return null
   if (!project || idx < 0) return <Link to="/unrented/work">Browse tools</Link>
   const handleUpvote = () => toggleUpvote(project.slug, !upvoted)
 
