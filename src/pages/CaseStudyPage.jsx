@@ -27,16 +27,7 @@ export default function CaseStudyPage() {
     setTimeout(() => setCopiedIdx(null), 1800)
   }
 
-  const steps = project.setupSteps || [
-    {
-      title: 'Clone the repository',
-      command: `git clone ${project.githubUrl || 'https://github.com/quolytech-git/unrented'}.git`,
-    },
-    {
-      title: 'Boot with Docker Compose',
-      command: 'docker compose up -d',
-    },
-  ]
+  const steps = project.setupSteps || []
 
   return (
     <main className="subpage">
@@ -69,14 +60,14 @@ export default function CaseStudyPage() {
             </button>
             <span className="filter-pill mono-label">{project.platform}</span>
             <span className="filter-pill mono-label">{project.aiMode}</span>
-            <a
+            {project.githubUrl && <a
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
               className="filter-pill mono-label"
             >
               OPEN IN GITHUB ↗
-            </a>
+            </a>}
           </div>
         </div>
       </section>
@@ -135,7 +126,7 @@ export default function CaseStudyPage() {
                 <span className="mono-label setup-guide-badge">
                   {project.platform} · MIT LICENSE
                 </span>
-                <button
+                {(steps.length > 0 || project.envVars?.length > 0) && <button
                   type="button"
                   onClick={() =>
                     window.dispatchEvent(new CustomEvent('unrented:start-tool-tour'))
@@ -143,7 +134,7 @@ export default function CaseStudyPage() {
                   className="setup-guide-tour-btn mono-label"
                 >
                   ▶ GUIDE ME STEP-BY-STEP
-                </button>
+                </button>}
               </div>
             </div>
 

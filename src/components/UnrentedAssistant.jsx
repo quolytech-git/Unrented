@@ -75,14 +75,14 @@ export default function UnrentedAssistant() {
     ? tools.find((t) => t.slug === toolSlugMatch[1])
     : null
 
+  useEffect(() => {
+    if (tourIndex === null) return
+    const expected = tourSteps[tourIndex]?.route || tourSteps[tourIndex]?.toolPath
+    if (expected && expected !== pathname) setTourIndex(null)
+  }, [pathname])
+
   const buildToolTour = (tool) => {
-    const rawSteps = tool.setupSteps || [
-      {
-        title: 'Clone the repository',
-        command: `git clone ${tool.githubUrl || 'https://github.com/quolytech-git/unrented'}.git`,
-      },
-      { title: 'Boot with Docker', command: 'docker compose up -d' },
-    ]
+    const rawSteps = tool.setupSteps || []
     const total = rawSteps.length + (tool.envVars?.length ? 1 : 0)
 
     const mapped = rawSteps.map((s, idx) => ({
@@ -106,14 +106,14 @@ export default function UnrentedAssistant() {
       })
     }
 
-    return mapped
+    return mapped.map(step => ({ ...step, toolPath: pathname }))
   }
 
   const startTour = () => {
     setPanelOpen(false)
     setCopiedCmd(false)
 
-    if (currentTool) {
+    if (currentTool?.setupSteps?.length || currentTool?.envVars?.length) {
       const steps = buildToolTour(currentTool)
       setTourSteps(steps)
       setTourIndex(0)
@@ -125,7 +125,11 @@ export default function UnrentedAssistant() {
       return
     }
 
-    setTourSteps(SITE_TOUR_STEPS)
+    const example = tools.find(t => t.setupSteps?.length)
+    setTourSteps(SITE_TOUR_STEPS.flatMap(step => {
+      if (step.id !== 'setup') return [step]
+      return example ? [{ ...step, route: '/unrented/work/' + example.slug }] : []
+    }))
     setTourIndex(0)
     const first = SITE_TOUR_STEPS[0]
     navigate(first.route)
@@ -137,20 +141,7 @@ export default function UnrentedAssistant() {
   }
 
   useEffect(() => {
-    const onCustomTrigger = () => {
-      if (currentTool) {
-        const steps = buildToolTour(currentTool)
-        setPanelOpen(false)
-        setCopiedCmd(false)
-        setTourSteps(steps)
-        setTourIndex(0)
-        setTimeout(() => {
-          document
-            .querySelector(steps[0].selector)
-            ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-        }, 150)
-      }
-    }
+    const onCustomTrigger = () => startTour()
     window.addEventListener('unrented:start-tool-tour', onCustomTrigger)
     return () =>
       window.removeEventListener('unrented:start-tool-tour', onCustomTrigger)
@@ -222,7 +213,7 @@ export default function UnrentedAssistant() {
         role: 'bot',
         text: 'Pick any tool, copy its git clone + docker compose command from the Setup Guide section, and run it on your own VPS or Docker host.',
         actionLabel: 'SEE EXAMPLE SETUP ↗',
-        actionRoute: `/unrented/work/${tools[0]?.slug || 'quoly-crm-open-source'}`,
+        actionRoute: tools.length ? '/unrented/work/' + tools[0].slug : '/unrented/work',
       }
     }
 
