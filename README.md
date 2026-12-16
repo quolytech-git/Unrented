@@ -16,7 +16,7 @@
 - **Full Tool Setup Guides** (`/unrented/work/:slug`): Step-by-step terminal commands (`git clone`, `docker compose up -d`), one-click `COPY` buttons, required environment variables, and `Compared with` cost breakdowns.
 - **Admin CMS Dashboard** (`/unrented/admin`): Editorial command center with persistent obsidian sidebar, live KPIs, 7-day install distribution chart, activity log, full Create/Edit/Duplicate/Delete tool editor with live card preview, community repo approval queue, builder verification, and live `sitemap.xml` & `llms.txt` generator.
 - **Unrented Guide & FIFA-Style Intro Tutor**: Context-aware assistant (`ASSIST / GUIDE`) with a spotlight walkthrough across the site and step-by-step setup coaching inside every tool page.
-- **Unrented Film Reel & Live Savings Ticker**: Interactive 4-chapter motion reel (`PLAY / PAUSE`, `MUTE / UNMUTE`), live-ticking savings counter, and Paid → Free replacement pills.
+- **Unrented Film Reel & Live Savings Ticker**: Interactive 4-chapter motion reel (`PLAY / PAUSE`, `MUTE / UNMUTE`), catalog-based savings estimate, and Paid → Free replacement pills.
 - **Editorial Motion System**: Initial curtain loading screen, smooth route-switch crossfades (`RouteTransition`), scroll-scrubbed word reveals, 3D click-to-flip cards, and `prefers-reduced-motion` support.
 
 ## Routes
@@ -26,9 +26,9 @@
 - `/unrented/work/:slug` — Tool detail, `Compared with` savings, and step-by-step self-host setup guide
 - `/unrented/pricing` — `$0` self-hosted vs. shared AI balance & interactive team savings calculator
 - `/unrented/builders` & `/unrented/u/:handle` — 5-tier Builder Ladder (`100` → `100K` weekly users), leaderboard & builder profiles
-- `/unrented/developers` — OpenAI/Anthropic-compatible API endpoints, model aliases & quickstart `curl`
+- `/unrented/developers` — OpenAI/Anthropic API examples, model aliases & quickstart `curl`
 - `/unrented/services` — Open-source tools, done-for-you setup, SaaS migration & custom builds
-- `/unrented/support` — Tool-specific bug reports & self-serve plan cancellation
+- `/unrented/support` — Tool-specific bug reports & billing guidance
 - `/unrented/contact` — Dual-mode `Drop a Paid App` & `Submit a Repo` form
 - `/unrented/login` & `/unrented/signup` — Editorial authentication page
 - `/unrented/admin` — Full Admin CMS Dashboard
@@ -42,8 +42,10 @@
 
 ## Getting Started
 
+Follow the [Hostinger and local setup guide](HOSTINGER.md) to import the MariaDB schema, configure PHP 8.2+, and run the local API before starting Vite.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -51,8 +53,9 @@ npm run dev
 
 ```bash
 npm run build
-npm run preview
 ```
+
+Upload the contents of `dist/`, including `.htaccess`, to `public_html/unrented/`. Keep database credentials outside the web root.
 
 ## Licence
 
