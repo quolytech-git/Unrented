@@ -7,6 +7,15 @@ import ActionButton from '../components/ActionButton'
 import './Pages.css'
 import './AuthPage.css'
 
+const googleErrors = new Map([
+  ['disabled', 'Google sign-in is not configured yet. Please use email.'],
+  ['expired', 'Google sign-in expired. Please try again.'],
+  ['cancelled', 'Google sign-in was cancelled.'],
+  ['unverified', 'Please verify your email with Google before signing in.'],
+  ['existing', 'This email already has an account. Use the original sign-in method.'],
+  ['provider', 'Google sign-in failed. Please try again.'],
+])
+
 const PERKS = [
   { num: '01', text: 'One shared AI balance across every tool (optional).' },
   { num: '02', text: 'Track weekly active users on your open-source repos.' },
@@ -14,6 +23,7 @@ const PERKS = [
 ]
 
 export default function AuthPage() {
+  const googleError = googleErrors.get(new URLSearchParams(location.search).get('google_error'))
   const [mode, setMode] = useState(location.pathname.endsWith('/signup') ? 'signup' : 'login')
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
@@ -135,6 +145,15 @@ export default function AuthPage() {
                 >
                   CONTINUE WITH GITHUB ↗
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => location.assign(endpoint + '?action=google')}
+                  className="auth-github-btn mono-label"
+                >
+                  Sign in with Google ↗
+                </button>
+                {googleError && <p className="case-copy" role="alert">{googleError}</p>}
 
                 <div className="auth-divider mono-label">OR USE EMAIL</div>
 
