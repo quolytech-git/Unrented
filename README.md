@@ -42,7 +42,7 @@
 
 ## Getting Started
 
-Follow the [Hostinger and local setup guide](HOSTINGER.md) to import the MariaDB schema, configure PHP 8.2+, and run the local API before starting Vite.
+Clone the private [PHP API](https://github.com/quolytech-git/Unrented-api) and [MariaDB schema](https://github.com/quolytech-git/Unrented-db) alongside this frontend. Follow the [Hostinger and local setup guide](HOSTINGER.md) to import the MariaDB schema, configure PHP 8.2+, and run the local API before starting Vite.
 
 ```bash
 npm ci
@@ -52,10 +52,10 @@ npm run dev
 ## Production Build
 
 ```bash
-npm run build
+npm run build:hostinger
 ```
 
-Upload the contents of `dist/`, including `.htaccess`, to `public_html/unrented/`. Keep database credentials outside the web root.
+For a frontend-only build use `npm run build`. For Hostinger use the combined build above. Upload the contents of `dist/`, including `.htaccess`, to `public_html/unrented/`. Keep database credentials outside the web root.
 
 ## Licence
 
