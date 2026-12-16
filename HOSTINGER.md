@@ -27,6 +27,28 @@ UPDATE users SET admin=1 WHERE id=YOUR_NUMERIC_ID;
 5. Reload `/unrented/admin`. Check the editor by creating a temporary tool, opening its URL in a private window, then deleting that tool. Check direct navigation to `/unrented/work`, `/unrented/sitemap.xml` and `/unrented/llms.txt`. Sign out via `/unrented/login`. Confirm a private window sees the sign-in form at the admin URL.
 6. For later frontend or PHP releases, back up the database, deploy the updated build and apply any new migrations. Reimporting the seed can resurrect deleted tools. Reset defaults deletes the shared catalog and its votes. Existing browser-only records require manual review and migration.
 
+## Google sign-in
+
+For an existing MariaDB installation import `google-migration.sql` once. Fresh installations include the column in `schema.sql`. Enable PHP cURL, mbstring and PDO MySQL.
+
+1. In [Google Auth Platform](https://console.cloud.google.com/auth/clients) configure branding, audience and test users as needed. Create a Web application OAuth client. The app requests openid, email and profile.
+2. Register the exact authorized redirect URI for each environment. Use the same hostname to open the site and to receive the callback so the session cookie is available.
+
+   - Local development — `http://127.0.0.1:15487/unrented/api.php?action=google`
+   - Production — `https://quolytech.com/unrented/api.php?action=google`
+
+3. Add this entry to the private PHP config array described above. For local tests use the local URI instead. Keep the secret outside the site, repository and Vite environment.
+
+```php
+'google' => [
+    'client_id' => 'YOUR_GOOGLE_CLIENT_ID',
+    'client_secret' => 'YOUR_GOOGLE_CLIENT_SECRET',
+    'redirect_uri' => 'https://quolytech.com/unrented/api.php?action=google',
+],
+```
+
+4. Start Vite locally with `npm run dev -- --host 127.0.0.1 --port 15487 --strictPort`. Run `php google-test.php` with UNRENTED_CONFIG pointing to the disposable database to exercise simulated responses. For a live check, sign in with a Google test account, sign out, then sign in again and check that the user ID is unchanged. Existing accounts with the same email must use their original login method. Google sign-in never assigns admin privileges.
+
 ## Optional GitHub login
 
 Register a GitHub OAuth app with the callback below. Add this entry to the private PHP array. The callback must match the registration exactly. The app requests a verified primary email. Existing accounts with a matching email or handle are never linked automatically.
