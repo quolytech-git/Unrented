@@ -51,6 +51,10 @@ function throttle(string $group,int $max): void {
 }
 
 $action=$_GET['action'] ?? '';
+if ($action==='google' && $_SERVER['REQUEST_METHOD']==='GET') {
+    require __DIR__.'/google.php';
+    googleLogin();
+}
 if ($action==='github') {
     require __DIR__.'/github.php';
     githubLogin();

@@ -1,7 +1,7 @@
 DirectoryIndex index.html
 RewriteEngine On
 RewriteRule ^(sitemap\.xml|llms\.txt)$ feeds.php?format=$1 [L]
-RewriteRule ^(database|catalog|github|submissions|inbox)\.php$ - [F,NC]
+RewriteRule ^(database|catalog|github|google|submissions|inbox)\.php$ - [F,NC]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
