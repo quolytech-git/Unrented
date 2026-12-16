@@ -63,6 +63,8 @@ $data=json_decode($raw,true,16);
 if (!is_array($data)) fail('Expected JSON.',400);
 $user=viewer();
 require __DIR__.'/catalog.php';
+require __DIR__.'/submissions.php';
+if ($action==='apply') applyProject($data);
 if ($action==='catalog') respond(catalog());
 
 switch ($action) {
@@ -101,5 +103,6 @@ switch ($action) {
         respond(['user'=>viewer()]);
 }
 if (empty($user['admin'])) fail('Administrator access required.',403);
+if (in_array($action,['approve','reject'],true)) moderate($action,$data);
 if (in_array($action,['create','update','delete','reset'],true)) editCatalog($action,$data);
 fail('Unknown action.',404);

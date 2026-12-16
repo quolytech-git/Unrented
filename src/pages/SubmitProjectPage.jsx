@@ -37,7 +37,7 @@ function parseSteps(raw) {
 }
 
 export default function SubmitProjectPage() {
-  const { addSubmission, submissions } = useTools()
+  const { addSubmission, pendingCount } = useTools()
 
   const [builderName, setBuilderName] = useState('')
   const [handle, setHandle] = useState('')
@@ -55,17 +55,15 @@ export default function SubmitProjectPage() {
   )
   const [submittedId, setSubmittedId] = useState(null)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!title.trim() || !githubUrl.trim() || !summary.trim()) return
 
-    const id = `sub-${Date.now().toString().slice(-5)}`
     const cleanHandle = handle.trim().startsWith('@')
       ? handle.trim()
       : `@${handle.trim() || 'builder'}`
 
-    addSubmission({
-      id,
+    const result = await addSubmission({
       title: title.trim(),
       replacesApp: replacesApp.trim() || 'Paid SaaS',
       replacesPriceMo: Number(replacesPriceMo) || 0,
@@ -82,7 +80,7 @@ export default function SubmitProjectPage() {
       setupSteps: parseSteps(setupRaw),
     })
 
-    setSubmittedId(id)
+    if (result) setSubmittedId(result.id)
   }
 
   return (
@@ -122,7 +120,7 @@ export default function SubmitProjectPage() {
                 </h2>
                 <p className="case-copy">
                   <strong>{title}</strong> has been added to the Admin CMS
-                  Submissions queue ({submissions.length} pending). Maintainers
+                  Submissions queue ({pendingCount} pending). Maintainers
                   verify the repo and setup steps before publishing it live.
                 </p>
                 <div className="work-filters">

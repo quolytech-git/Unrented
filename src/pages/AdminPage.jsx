@@ -236,16 +236,17 @@ function Dashboard() {
     setEditingSlug(null)
   }
 
-  const approveSubmission = (sub) => {
-    addTool({
+  const approveSubmission = async (sub) => {
+    const commands = (sub.setupSteps || []).map(step => step.command).join('\n')
+    if (!window.confirm([sub.githubUrl, commands, 'Publish this repository and its setup commands?'].join('\n'))) return
+    if (!await removeSubmission(sub.id, {
       slug: slugify(sub.title),
       title: sub.title,
       client: `REPLACES $${sub.replacesPriceMo}/MO ${sub.replacesApp.toUpperCase()}`,
       replacesApp: sub.replacesApp,
       replacesPriceMo: sub.replacesPriceMo,
-      approvalPct: 92,
-      installs7d: 85,
-      upvotes: 14,
+      approvalPct: 0,
+      installs7d: 0,
       aiMode: sub.aiMode || 'No AI needed',
       aiFilter: sub.aiFilter || 'none',
       platform: sub.platform || 'Docker / Web',
@@ -263,14 +264,13 @@ function Dashboard() {
         { title: 'Start with Docker', command: 'docker compose up -d' },
       ],
       envVars: [{ key: 'PORT', example: '3000', note: 'Default service port' }],
-    })
-    removeSubmission(sub.id)
+    })) return
     logAction(`Approved submission "${sub.title}"`)
     setNotice(`Approved & published "${sub.title}" to live catalog.`)
   }
 
-  const rejectSubmission = (sub) => {
-    removeSubmission(sub.id)
+  const rejectSubmission = async (sub) => {
+    if (!await removeSubmission(sub.id)) return
     logAction(`Dismissed submission "${sub.title}"`)
     setNotice(`Dismissed "${sub.title}".`)
   }

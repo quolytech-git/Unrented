@@ -10,7 +10,8 @@ function catalog(): array {
         $tool['voted']=(bool)$row['voted'];
         $tools[]=$tool;
     }
-    return ['tools'=>$tools];
+    return ['tools'=>$tools,'submissions'=>!empty(viewer()['admin']) ? pending() : [],
+        'pendingCount'=>(int)query("SELECT COUNT(*) FROM submissions WHERE status='pending'")->fetchColumn()];
 }
 function activity(string $message): void {
     query('INSERT INTO activity(actor,action) VALUES (?,?)',[$_SESSION['uid'] ?? null,$message]);
