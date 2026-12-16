@@ -41,3 +41,6 @@ pnpm-debug.log*
 *.local.php
 .unrented-test/
 *.dump
+
+# Local PHP bridge for existing development servers
+/public/api.php
