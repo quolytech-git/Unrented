@@ -1,4 +1,4 @@
-import { submit } from '../api'
+import { endpoint, submit } from '../api'
 import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -130,7 +130,7 @@ export default function AuthPage() {
 
                 <button
                   type="button"
-                  onClick={() => window.alert('GitHub sign-in is unavailable.')}
+                  onClick={() => location.assign(endpoint + '?action=github')}
                   className="auth-github-btn mono-label"
                 >
                   CONTINUE WITH GITHUB ↗

@@ -51,6 +51,10 @@ function throttle(string $group,int $max): void {
 }
 
 $action=$_GET['action'] ?? '';
+if ($action==='github') {
+    require __DIR__.'/github.php';
+    githubLogin();
+}
 if ($_SERVER['REQUEST_METHOD']!=='POST' || ($_SERVER['HTTP_X_UNRENTED'] ?? '')!=='1'
     || ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')==='cross-site') fail('Invalid request.',403);
 $raw=file_get_contents('php://input',false,null,0,65537);
