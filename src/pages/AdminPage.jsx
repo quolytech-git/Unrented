@@ -210,6 +210,10 @@ function Dashboard() {
       setNotice(`Published "${payload.title}" to the live catalog.`)
     }
 
+    // Do not hide a successful save behind an earlier search or category.
+    const q = search.trim().toLowerCase()
+    if (![payload.title, payload.category, payload.replacesApp].some(t => t.toLowerCase().includes(q))) setSearch('')
+    if (!payload.category.includes(catFilter)) setCatFilter('ALL')
     setSection('catalog')
     setEditingSlug(null)
   }
