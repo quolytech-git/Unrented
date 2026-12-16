@@ -1,3 +1,4 @@
+import { useTools } from '../context/ToolsContext'
 import { Link } from 'react-router-dom'
 import ActionButton from '../components/ActionButton'
 import CtaBanner from '../components/CtaBanner'
@@ -11,13 +12,9 @@ const LADDER_TIERS = [
   { tier: 'Legend', threshold: '100,000 weekly users', note: 'Core ecosystem partner', reward: '50/50 AI split' },
 ]
 
-const TOP_BUILDERS = [
-  { handle: 'quolytech', name: 'QuolyTech Core', weeklyUsers: '4,820', delta: 'Up 370 from last 7 days', tier: 'Hit', apps: 5 },
-  { handle: 'oresti', name: 'Oresti K.', weeklyUsers: '1,940', delta: 'Up 215 from last 7 days', tier: 'Breakout', apps: 3 },
-  { handle: 'marchetti', name: 'Léa Marchetti', weeklyUsers: '680', delta: 'Up 94 from last 7 days', tier: 'Rising', apps: 2 },
-]
 
 export default function BuildersPage() {
+  const { builders } = useTools()
   return (
     <main className="subpage">
       <section className="subpage-hero">
@@ -65,7 +62,7 @@ export default function BuildersPage() {
 
           <span className="mono-label case-label">[ TOP BUILDERS — LAST 7 DAYS ]</span>
           <div className="blogs-grid">
-            {TOP_BUILDERS.map((b) => (
+            {builders.map((b) => (
               <Link
                 key={b.handle}
                 to={`/unrented/u/${b.handle}`}
@@ -80,7 +77,7 @@ export default function BuildersPage() {
                     {b.name}
                   </h2>
                   <p className="blog-card__excerpt">
-                    {b.weeklyUsers} weekly users · {b.delta}
+                    {b.weeklyUsers} weekly users · {b.verified ? 'Verified' : 'Unverified'}
                   </p>
                 </div>
                 <div className="blog-card__footer">

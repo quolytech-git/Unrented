@@ -32,11 +32,6 @@ const EMPTY_FORM = {
   envRaw: 'DATABASE_URL :: postgresql://localhost:5432/app :: Primary database',
 }
 
-const INITIAL_BUILDERS = [
-  { handle: 'quolytech', name: 'QuolyTech Core', tier: 'Hit (2.5K+)', weeklyUsers: 4820, verified: true, payout: '$412.80' },
-  { handle: 'oresti', name: 'Oresti K.', tier: 'Breakout (1K+)', weeklyUsers: 1940, verified: true, payout: '$164.20' },
-  { handle: 'marchetti', name: 'Léa Marchetti', tier: 'Rising (100+)', weeklyUsers: 680, verified: false, payout: '$48.50' },
-]
 
 function slugify(text) {
   return text
@@ -98,7 +93,7 @@ function Dashboard() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [search, setSearch] = useState('')
   const [catFilter, setCatFilter] = useState('ALL')
-  const [builders, setBuilders] = useState(INITIAL_BUILDERS)
+  const { builders, toggleBuilderVerified } = useTools()
   const [activityLog, setActivityLog] = useState([
     { id: 1, time: 'JUST NOW', action: 'CMS initialized with live catalog store' },
   ])
@@ -275,12 +270,6 @@ function Dashboard() {
     setNotice(`Dismissed "${sub.title}".`)
   }
 
-  const toggleBuilderVerified = (handle) => {
-    setBuilders((prev) =>
-      prev.map((b) => (b.handle === handle ? { ...b, verified: !b.verified } : b))
-    )
-    logAction(`Toggled verification for @${handle}`)
-  }
 
   const generatedSitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://quolytech.com/unrented/</loc></url>\n${tools
     .map((t) => `  <url><loc>https://quolytech.com/unrented/work/${t.slug}</loc></url>`)

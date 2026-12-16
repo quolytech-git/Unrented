@@ -7,8 +7,12 @@ const MILESTONES = ['First app', '10', '100', '1K', '2.5K', '10K', '100K']
 
 export default function BuilderProfilePage() {
   const { handle } = useParams()
-  const { tools } = useTools()
+  const { tools: catalog, builders } = useTools()
   const displayHandle = handle || 'quolytech'
+
+  const builder = builders.find(b => b.handle.toLowerCase() === displayHandle.toLowerCase())
+  const tools = catalog.filter(t => (t.builder || 'quolytech').toLowerCase() === displayHandle.toLowerCase())
+  const weekly = builder?.weeklyUsers || 0
 
   return (
     <main className="subpage">
@@ -16,7 +20,7 @@ export default function BuilderProfilePage() {
         <div className="container">
           <div className="case-meta-top">
             <span className="eyebrow subpage-eyebrow">
-              [ VERIFIED BY UNRENTED · @{displayHandle.toUpperCase()} ]
+              [ {builder?.verified ? 'VERIFIED BY UNRENTED' : 'UNVERIFIED'} · @{displayHandle.toUpperCase()} ]
             </span>
             <Link to="/unrented/builders" className="mono-label case-back-link">
               ← ALL BUILDERS
@@ -27,8 +31,7 @@ export default function BuilderProfilePage() {
             <span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            4,820 weekly users across {tools.length} open-source tools. Every
-            repo is MIT-licensed and free to self-host.
+            {weekly.toLocaleString()} weekly users across {tools.length} open-source tools.
           </p>
 
           <div className="work-filters" aria-label="Builder milestones">
@@ -36,7 +39,7 @@ export default function BuilderProfilePage() {
               <span
                 key={m}
                 className={`filter-pill mono-label ${
-                  idx < 4 ? 'filter-pill--active' : ''
+                  (idx === 0 ? tools.length > 0 : weekly >= [0, 10, 100, 1000, 2500, 10000, 100000][idx]) ? 'filter-pill--active' : ''
                 }`}
               >
                 {m}

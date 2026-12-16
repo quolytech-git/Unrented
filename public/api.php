@@ -103,6 +103,14 @@ switch ($action) {
         respond(['user'=>viewer()]);
 }
 if (empty($user['admin'])) fail('Administrator access required.',403);
+if ($action==='verify') {
+    $handle=field($data,'handle',64);
+    db()->beginTransaction();
+    if (!query('UPDATE builders SET verified=NOT verified WHERE handle=?',[$handle])->rowCount()) fail('Unknown builder.',404);
+    activity("Changed verification for @$handle");
+    db()->commit();
+    respond(catalog());
+}
 if (in_array($action,['approve','reject'],true)) moderate($action,$data);
 if (in_array($action,['create','update','delete','reset'],true)) editCatalog($action,$data);
 fail('Unknown action.',404);

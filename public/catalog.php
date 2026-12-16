@@ -10,7 +10,8 @@ function catalog(): array {
         $tool['voted']=(bool)$row['voted'];
         $tools[]=$tool;
     }
-    return ['tools'=>$tools,'submissions'=>!empty(viewer()['admin']) ? pending() : [],
+    $admin=!empty(viewer()['admin']);
+    return ['tools'=>$tools,'builders'=>builders($tools,$admin),'submissions'=>$admin ? pending() : [],
         'pendingCount'=>(int)query("SELECT COUNT(*) FROM submissions WHERE status='pending'")->fetchColumn()];
 }
 function activity(string $message): void {
@@ -53,4 +54,19 @@ function editCatalog(string $action,array $data): never {
     }
     db()->commit();
     respond(catalog());
+}
+
+function builders(array $tools,bool $admin): array {
+    $rows=query('SELECT * FROM builders ORDER BY weeklyUsers DESC,handle')->fetchAll();
+    foreach ($rows as &$row) {
+        $count=$row['weeklyUsers'];
+        $row['tier']=match(true) {
+            $count>=100000=>'Legend', $count>=10000=>'Star', $count>=2500=>'Hit',
+            $count>=1000=>'Breakout', $count>=100=>'Rising', default=>'New'
+        };
+        $row['apps']=count(array_filter($tools,fn($t)=>strcasecmp($t['builder'] ?? 'quolytech',$row['handle'])===0));
+        if ($admin) $row['payout']='$'.$row['payout'];
+        else unset($row['payout']);
+    }
+    return $rows;
 }

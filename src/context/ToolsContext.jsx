@@ -31,6 +31,7 @@ export function ToolsProvider({ children }) {
   return (
     <ToolsContext.Provider value={{
       ...state, user, setUser,
+      toggleBuilderVerified: handle => mutate('verify', { handle }),
       addTool: tool => mutate('create', tool),
       updateTool: (slug, tool) => mutate('update', { ...tool, slug }),
       deleteTool: slug => mutate('delete', { slug }),
