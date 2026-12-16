@@ -66,6 +66,15 @@ require __DIR__.'/catalog.php';
 if ($action==='catalog') respond(catalog());
 
 switch ($action) {
+    case 'vote':
+        if (!$user) fail('Sign in to vote.',401);
+        throttle('votes',120);
+        $tool=query('SELECT id FROM tools WHERE slug=?',[field($data,'slug',180)])->fetchColumn();
+        if (!$tool) fail('Unknown tool.',404);
+        query(($data['voted'] ?? false) === true
+            ? 'INSERT IGNORE INTO votes(tool_id,user_id) VALUES (?,?)'
+            : 'DELETE FROM votes WHERE tool_id=? AND user_id=?',[$tool,$user['id']]);
+        respond(catalog());
     case 'session': respond(['user'=>$user]);
     case 'logout':
         $_SESSION=[];

@@ -104,15 +104,7 @@ export function ToolsProvider({ children }) {
     }
   }, [submissions])
 
-  const toggleUpvote = (slug, delta) => {
-    setTools((prev) =>
-      prev.map((item) =>
-        item.slug === slug
-          ? { ...item, upvotes: Math.max(0, (item.upvotes || 0) + delta) }
-          : item
-      )
-    )
-  }
+  const toggleUpvote = (slug, voted) => mutate('vote', { slug, voted })
 
   const addSubmission = (submission) => {
     setSubmissions((prev) => [submission, ...prev])

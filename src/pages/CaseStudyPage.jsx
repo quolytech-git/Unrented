@@ -13,14 +13,11 @@ export default function CaseStudyPage() {
   const project = idx >= 0 ? tools[idx] : tools[0]
   const nextProject = tools[(Math.max(0, idx) + 1) % tools.length]
 
-  const [upvoted, setUpvoted] = useState(false)
+  const upvoted = project?.voted
   const [copiedIdx, setCopiedIdx] = useState(null)
 
-  const handleUpvote = () => {
-    const next = !upvoted
-    setUpvoted(next)
-    toggleUpvote(project.slug, next ? 1 : -1)
-  }
+  if (!project || idx < 0) return <Link to="/unrented/work">Browse tools</Link>
+  const handleUpvote = () => toggleUpvote(project.slug, !upvoted)
 
   const copyCommand = (cmd, index) => {
     navigator.clipboard?.writeText(cmd)
