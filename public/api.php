@@ -62,6 +62,8 @@ if (strlen($raw)>65536) fail('Request too large.',413);
 $data=json_decode($raw,true,16);
 if (!is_array($data)) fail('Expected JSON.',400);
 $user=viewer();
+require __DIR__.'/catalog.php';
+if ($action==='catalog') respond(catalog());
 
 switch ($action) {
     case 'session': respond(['user'=>$user]);
@@ -90,4 +92,5 @@ switch ($action) {
         respond(['user'=>viewer()]);
 }
 if (empty($user['admin'])) fail('Administrator access required.',403);
+if (in_array($action,['create','update','delete','reset'],true)) editCatalog($action,$data);
 fail('Unknown action.',404);

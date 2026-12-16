@@ -1,10 +1,9 @@
-import { api } from '../api'
+import { api, submit } from '../api'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { PROJECTS } from '../data/projects'
 import unrentedCrmImg from '../assets/unrented-crm.jpg'
 import unrentedReelPosterImg from '../assets/unrented-reel-poster.jpg'
 
-const STORAGE_KEY = 'unrented_cms_tools_v1'
 const SUBMISSIONS_KEY = 'unrented_cms_submissions_v1'
 const ToolsContext = createContext(null)
 
@@ -64,20 +63,24 @@ function normalizeToolImage(tool) {
 export function ToolsProvider({ children }) {
   const [user, setUser] = useState(undefined)
   useEffect(() => { api('session').then(r => setUser(r.user)).catch(() => setUser(null)) }, [])
-  const [tools, setTools] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      if (saved) {
-        const parsed = JSON.parse(saved)
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map(normalizeToolImage)
-        }
-      }
-    } catch {
-      // Fallback to default seed
-    }
-    return PROJECTS
-  })
+  const [tools, setTools] = useState(PROJECTS)
+  useEffect(() => {
+    let current = true
+    if (user !== undefined) api('catalog').then(result => {
+      if (current) setTools(result.tools)
+    }).catch(error => console.error(error.message))
+    return () => { current = false }
+  }, [user])
+
+  async function mutate(action, data) {
+    const result = await submit(action, data)
+    if (result?.tools) setTools(result.tools)
+    return result
+  }
+  const addTool = tool => mutate('create', tool)
+  const updateTool = (slug, tool) => mutate('update', { ...tool, slug })
+  const deleteTool = slug => mutate('delete', { slug })
+  const resetTools = () => mutate('reset', { tools: PROJECTS })
 
   const [submissions, setSubmissions] = useState(() => {
     try {
@@ -92,13 +95,6 @@ export function ToolsProvider({ children }) {
     return DEFAULT_SUBMISSIONS
   })
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tools))
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [tools])
 
   useEffect(() => {
     try {
@@ -107,22 +103,6 @@ export function ToolsProvider({ children }) {
       // Ignore storage quota errors
     }
   }, [submissions])
-
-  const addTool = (newTool) => {
-    setTools((prev) => [normalizeToolImage(newTool), ...prev])
-  }
-
-  const updateTool = (slug, patch) => {
-    setTools((prev) =>
-      prev.map((item) =>
-        item.slug === slug ? normalizeToolImage({ ...item, ...patch }) : item
-      )
-    )
-  }
-
-  const deleteTool = (slug) => {
-    setTools((prev) => prev.filter((item) => item.slug !== slug))
-  }
 
   const toggleUpvote = (slug, delta) => {
     setTools((prev) =>
@@ -142,12 +122,6 @@ export function ToolsProvider({ children }) {
     setSubmissions((prev) => prev.filter((item) => item.id !== id))
   }
 
-  const resetTools = () => {
-    setTools(PROJECTS)
-    setSubmissions(DEFAULT_SUBMISSIONS)
-    localStorage.removeItem(STORAGE_KEY)
-    localStorage.removeItem(SUBMISSIONS_KEY)
-  }
 
   return (
     <ToolsContext.Provider

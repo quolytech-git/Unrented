@@ -166,20 +166,20 @@ function Dashboard() {
     setSection('editor')
   }
 
-  const duplicateTool = (tool) => {
+  const duplicateTool = async (tool) => {
     const copySlug = `${tool.slug}-copy-${Date.now().toString().slice(-4)}`
-    addTool({
+    if (!await addTool({
       ...tool,
       slug: copySlug,
       title: `${tool.title} (Copy)`,
       installs7d: 0,
       upvotes: 1,
-    })
+    })) return
     logAction(`Duplicated "${tool.title}"`)
     setNotice(`Duplicated "${tool.title}".`)
   }
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     e.preventDefault()
     if (!form.title.trim()) return
 
@@ -223,11 +223,11 @@ function Dashboard() {
     }
 
     if (editingSlug) {
-      updateTool(editingSlug, payload)
+      if (!await updateTool(editingSlug, payload)) return
       logAction(`Updated "${payload.title}"`)
       setNotice(`Updated "${payload.title}" across the live site.`)
     } else {
-      addTool(payload)
+      if (!await addTool(payload)) return
       logAction(`Published "${payload.title}"`)
       setNotice(`Published "${payload.title}" to the live catalog.`)
     }
@@ -374,8 +374,8 @@ function Dashboard() {
             </Link>
             <button
               type="button"
-              onClick={() => {
-                resetTools()
+              onClick={async () => {
+                if (!window.confirm("Replace the entire shared catalog and clear votes?") || !await resetTools()) return
                 logAction('Reset catalog to default tools')
                 setNotice('Restored default Unrented catalog.')
               }}
@@ -616,8 +616,8 @@ function Dashboard() {
                         </Link>
                         <button
                           type="button"
-                          onClick={() => {
-                            deleteTool(tool.slug)
+                          onClick={async () => {
+                            if (!window.confirm("Delete this tool and its votes?") || !await deleteTool(tool.slug)) return
                             logAction(`Deleted "${tool.title}"`)
                             setNotice(`Removed "${tool.title}" from catalog.`)
                           }}
@@ -1057,17 +1057,15 @@ function Dashboard() {
                 Unrented CMS Storage
               </h2>
               <p className="case-copy" style={{ marginBottom: 24 }}>
-                Changes made here persist immediately in your browser&apos;s
-                local CMS store (`unrented_cms_tools_v1`) and update every page
-                across `/unrented/`.
+                Changes are stored in the shared catalog database.
               </p>
               <div className="work-filters" style={{ marginTop: 0 }}>
                 <ActionButton onClick={exportCatalogJson} variant="dark">
                   EXPORT CATALOG JSON
                 </ActionButton>
                 <ActionButton
-                  onClick={() => {
-                    resetTools()
+                  onClick={async () => {
+                    if (!window.confirm("Replace the entire shared catalog and clear votes?") || !await resetTools()) return
                     logAction('Reset catalog to default tools')
                     setNotice('Restored default Unrented catalog.')
                   }}
