@@ -15,8 +15,8 @@ const EMPTY_FORM = {
   slug: '',
   replacesApp: '',
   replacesPriceMo: 49,
-  approvalPct: 94,
-  installs7d: 120,
+  approvalPct: 0,
+  installs7d: 0,
   category: 'OPEN SOURCE, WEB',
   aiMode: 'No AI needed',
   aiFilter: 'none',
@@ -94,23 +94,13 @@ function Dashboard() {
   const [search, setSearch] = useState('')
   const [catFilter, setCatFilter] = useState('ALL')
   const { builders, toggleBuilderVerified } = useTools()
-  const [activityLog, setActivityLog] = useState([
-    { id: 1, time: 'JUST NOW', action: 'CMS initialized with live catalog store' },
-  ])
+  const { activityLog, logAction } = useTools()
   const [notice, setNotice] = useState('')
-
-  const logAction = (action) => {
-    const now = new Date().toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    })
-    setActivityLog((prev) => [{ id: Date.now(), time: now, action }, ...prev.slice(0, 9)])
-  }
 
   const totalInstalls = tools.reduce((sum, t) => sum + (t.installs7d || 0), 0)
   const totalSavedMo = tools.reduce((sum, t) => sum + (t.replacesPriceMo || 0), 0)
   const avgApproval = tools.length
-    ? Math.round(tools.reduce((sum, t) => sum + (t.approvalPct || 90), 0) / tools.length)
+    ? Math.round(tools.reduce((sum, t) => sum + (t.approvalPct ?? 0), 0) / tools.length)
     : 0
   const maxInstalls = Math.max(1, ...tools.map((t) => t.installs7d || 1))
 
@@ -138,9 +128,9 @@ function Dashboard() {
       title: tool.title || '',
       slug: tool.slug || '',
       replacesApp: tool.replacesApp || '',
-      replacesPriceMo: tool.replacesPriceMo || 49,
-      approvalPct: tool.approvalPct || 94,
-      installs7d: tool.installs7d || 120,
+      replacesPriceMo: tool.replacesPriceMo ?? 0,
+      approvalPct: tool.approvalPct ?? 0,
+      installs7d: tool.installs7d ?? 0,
       category: tool.category || 'OPEN SOURCE',
       aiMode: tool.aiMode || 'No AI needed',
       aiFilter: tool.aiFilter || 'none',
@@ -168,9 +158,7 @@ function Dashboard() {
       slug: copySlug,
       title: `${tool.title} (Copy)`,
       installs7d: 0,
-      upvotes: 1,
     })) return
-    logAction(`Duplicated "${tool.title}"`)
     setNotice(`Duplicated "${tool.title}".`)
   }
 
@@ -189,13 +177,10 @@ function Dashboard() {
       }`,
       replacesApp: form.replacesApp.trim() || 'Paid SaaS',
       replacesPriceMo: Number(form.replacesPriceMo) || 0,
-      approvalPct: Math.min(100, Math.max(0, Number(form.approvalPct) || 90)),
+      approvalPct: Math.min(100, Math.max(0, Number(form.approvalPct) || 0)),
       installs7d: Math.max(0, Number(form.installs7d) || 0),
-      upvotes: editingSlug
-        ? tools.find((t) => t.slug === editingSlug)?.upvotes || 12
-        : 12,
       aiMode: form.aiMode,
-      aiFilter: form.aiFilter,
+      aiFilter: /local/i.test(form.aiMode) ? 'local' : /api|byo|llms/i.test(form.aiMode) ? 'api' : 'none',
       platform: form.platform,
       githubUrl: form.githubUrl,
       category: form.category.toUpperCase(),
@@ -219,11 +204,9 @@ function Dashboard() {
 
     if (editingSlug) {
       if (!await updateTool(editingSlug, payload)) return
-      logAction(`Updated "${payload.title}"`)
       setNotice(`Updated "${payload.title}" across the live site.`)
     } else {
       if (!await addTool(payload)) return
-      logAction(`Published "${payload.title}"`)
       setNotice(`Published "${payload.title}" to the live catalog.`)
     }
 
@@ -260,13 +243,11 @@ function Dashboard() {
       ],
       envVars: [{ key: 'PORT', example: '3000', note: 'Default service port' }],
     })) return
-    logAction(`Approved submission "${sub.title}"`)
     setNotice(`Approved & published "${sub.title}" to live catalog.`)
   }
 
   const rejectSubmission = async (sub) => {
     if (!await removeSubmission(sub.id)) return
-    logAction(`Dismissed submission "${sub.title}"`)
     setNotice(`Dismissed "${sub.title}".`)
   }
 
@@ -365,7 +346,6 @@ function Dashboard() {
               type="button"
               onClick={async () => {
                 if (!window.confirm("Replace the entire shared catalog and clear votes?") || !await resetTools()) return
-                logAction('Reset catalog to default tools')
                 setNotice('Restored default Unrented catalog.')
               }}
               className="admin-sidebar__link admin-sidebar__link--muted mono-label"
@@ -579,7 +559,7 @@ function Dashboard() {
                       </div>
                       <span className="recognition-cell">{tool.replacesApp}</span>
                       <span className="recognition-cell mono-label">
-                        {(tool.installs7d || 0).toLocaleString()} · $
+                        {(tool.installs7d ?? 0).toLocaleString()} · $
                         {tool.replacesPriceMo}/MO
                       </span>
                       <div className="admin-row-actions">
@@ -607,7 +587,6 @@ function Dashboard() {
                           type="button"
                           onClick={async () => {
                             if (!window.confirm("Delete this tool and its votes?") || !await deleteTool(tool.slug)) return
-                            logAction(`Deleted "${tool.title}"`)
                             setNotice(`Removed "${tool.title}" from catalog.`)
                           }}
                           className="filter-pill mono-label admin-delete-btn"
@@ -1055,7 +1034,6 @@ function Dashboard() {
                 <ActionButton
                   onClick={async () => {
                     if (!window.confirm("Replace the entire shared catalog and clear votes?") || !await resetTools()) return
-                    logAction('Reset catalog to default tools')
                     setNotice('Restored default Unrented catalog.')
                   }}
                   variant="orange"

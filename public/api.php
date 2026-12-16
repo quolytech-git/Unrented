@@ -113,6 +113,12 @@ switch ($action) {
         respond(['user'=>viewer()]);
 }
 if (empty($user['admin'])) fail('Administrator access required.',403);
+if ($action==='record') {
+    $event=field($data,'event');
+    if (!in_array($event,['Exported unrented-catalog.json','Copied generated sitemap.xml','Copied generated llms.txt'],true)) fail('Invalid event.');
+    activity($event);
+    respond(catalog());
+}
 if ($action==='verify') {
     $handle=field($data,'handle',64);
     db()->beginTransaction();

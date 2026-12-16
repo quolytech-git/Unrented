@@ -11,7 +11,8 @@ function catalog(): array {
         $tools[]=$tool;
     }
     $admin=!empty(viewer()['admin']);
-    return ['tools'=>$tools,'builders'=>builders($tools,$admin),'submissions'=>$admin ? pending() : [],
+    $log=$admin ? query("SELECT id,action,DATE_FORMAT(created_at,'%m-%d %H:%i') AS time FROM activity ORDER BY id DESC LIMIT 10")->fetchAll() : [];
+    return ['tools'=>$tools,'activityLog'=>$log,'builders'=>builders($tools,$admin),'submissions'=>$admin ? pending() : [],
         'pendingCount'=>(int)query("SELECT COUNT(*) FROM submissions WHERE status='pending'")->fetchColumn()];
 }
 function activity(string $message): void {

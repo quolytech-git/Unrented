@@ -16,10 +16,14 @@ export function ToolsProvider({ children }) {
 
   useEffect(() => {
     let current = true
-    if (user !== undefined) api('catalog').then(result => {
+    const refresh = () => api('catalog').then(result => {
       if (current) setState(result)
     }).catch(error => console.error(error.message))
-    return () => { current = false }
+    if (user !== undefined) refresh()
+    const timer = setInterval(() => {
+      if (!document.hidden && user !== undefined) refresh()
+    }, 60000)
+    return () => { current = false; clearInterval(timer) }
   }, [user])
 
   async function mutate(action, data) {
@@ -32,6 +36,7 @@ export function ToolsProvider({ children }) {
     <ToolsContext.Provider value={{
       ...state, user, setUser,
       toggleBuilderVerified: handle => mutate('verify', { handle }),
+      logAction: event => mutate('record', { event }),
       addTool: tool => mutate('create', tool),
       updateTool: (slug, tool) => mutate('update', { ...tool, slug }),
       deleteTool: slug => mutate('delete', { slug }),
