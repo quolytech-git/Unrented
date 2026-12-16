@@ -1,3 +1,4 @@
+import { submit } from '../api'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ActionButton from './ActionButton'
@@ -23,9 +24,10 @@ export default function SubscribePopup() {
     localStorage.setItem('unrented_sub_dismissed', '1')
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!email.trim()) return
+    if (!await submit('subscribe', { email, topic })) return
     setSubscribed(true)
     localStorage.setItem('unrented_sub_dismissed', '1')
   }

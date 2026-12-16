@@ -81,6 +81,12 @@ switch ($action) {
             ? 'INSERT IGNORE INTO votes(tool_id,user_id) VALUES (?,?)'
             : 'DELETE FROM votes WHERE tool_id=? AND user_id=?',[$tool,$user['id']]);
         respond(catalog());
+    case 'subscribe':
+        throttle('subscribe',10);
+        $topic=field($data,'topic',40);
+        if (!in_array($topic,['ALL RELEASES','CRM & FORMS','DEV & AI'],true)) fail('Invalid topic.');
+        query('INSERT INTO subscribers(email,topic) VALUES (?,?) ON DUPLICATE KEY UPDATE topic=VALUES(topic)',[emailOf($data),$topic]);
+        respond(['saved'=>true]);
     case 'session': respond(['user'=>$user]);
     case 'logout':
         $_SESSION=[];
