@@ -64,6 +64,10 @@ if (!is_array($data)) fail('Expected JSON.',400);
 $user=viewer();
 require __DIR__.'/catalog.php';
 require __DIR__.'/submissions.php';
+if (in_array($action,['contact','support'],true)) {
+    require __DIR__.'/inbox.php';
+    receiveMessage($action,$data);
+}
 if ($action==='apply') applyProject($data);
 if ($action==='catalog') respond(catalog());
 

@@ -1,3 +1,4 @@
+import { submit } from '../api'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
@@ -16,10 +17,10 @@ export default function SupportPage() {
   const [email, setEmail] = useState('')
   const [sent, setSent] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!details.trim()) return
-    setSent(true)
+    if (await submit('support', { selectedApp, details, email })) setSent(true)
   }
 
   return (

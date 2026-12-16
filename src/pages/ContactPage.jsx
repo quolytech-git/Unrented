@@ -1,3 +1,4 @@
+import { submit } from '../api'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
@@ -27,10 +28,10 @@ export default function ContactPage() {
     )
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!name.trim() || !email.trim()) return
-    setSubmitted(true)
+    if (await submit('contact', { mode, selectedScopes, budget, repoUrl, replacesApp, name, email, brief })) setSubmitted(true)
   }
 
   return (
