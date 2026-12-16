@@ -1,3 +1,4 @@
+import AuthPage from './AuthPage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -77,6 +78,12 @@ function parseEnvVars(raw) {
 }
 
 export default function AdminPage() {
+  const { user } = useTools()
+  if (user === undefined) return null
+  return user?.admin ? <Dashboard /> : <AuthPage />
+}
+
+function Dashboard() {
   const {
     tools,
     addTool,

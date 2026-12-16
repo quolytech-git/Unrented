@@ -1,3 +1,4 @@
+import { api } from '../api'
 import { createContext, useContext, useEffect, useState } from 'react'
 import { PROJECTS } from '../data/projects'
 import unrentedCrmImg from '../assets/unrented-crm.jpg'
@@ -61,6 +62,8 @@ function normalizeToolImage(tool) {
 }
 
 export function ToolsProvider({ children }) {
+  const [user, setUser] = useState(undefined)
+  useEffect(() => { api('session').then(r => setUser(r.user)).catch(() => setUser(null)) }, [])
   const [tools, setTools] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY)
@@ -148,7 +151,7 @@ export function ToolsProvider({ children }) {
 
   return (
     <ToolsContext.Provider
-      value={{
+      value={{ user, setUser,
         tools,
         addTool,
         updateTool,

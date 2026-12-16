@@ -1,3 +1,5 @@
+import { submit } from '../api'
+import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { StarburstIcon } from '../components/Navbar'
@@ -12,17 +14,19 @@ const PERKS = [
 ]
 
 export default function AuthPage() {
-  const [mode, setMode] = useState('login')
+  const [mode, setMode] = useState(location.pathname.endsWith('/signup') ? 'signup' : 'login')
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [authed, setAuthed] = useState(false)
+  const { user: authed, setUser } = useTools()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!email.trim() || !password.trim()) return
-    setAuthed(true)
+    const result = await submit(mode, { email, password, name, handle })
+    setPassword('')
+    if (result) setUser(result.user)
   }
 
   return (
@@ -79,10 +83,10 @@ export default function AuthPage() {
                   [ SIGNED IN ]
                 </span>
                 <h2 className="contact-success__title">
-                  Welcome back{name ? `, ${name}` : ''}.
+                  Welcome back{authed.name ? `, ${authed.name}` : ''}.
                 </h2>
                 <p className="case-copy">
-                  Signed in as <strong>{email}</strong>. You&apos;re ready to
+                  Signed in as <strong>{authed.email}</strong>. You&apos;re ready to
                   browse free tools or publish a repo.
                 </p>
                 <div className="work-filters">
@@ -90,7 +94,7 @@ export default function AuthPage() {
                     BROWSE TOOLS
                   </ActionButton>
                   <ActionButton
-                    onClick={() => setAuthed(false)}
+                    onClick={() => submit('logout').then(result => result && setUser(null))}
                     variant="cream"
                   >
                     SIGN OUT
@@ -126,11 +130,7 @@ export default function AuthPage() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setEmail('builder@quolytech.com')
-                    setName('QuolyTech Builder')
-                    setAuthed(true)
-                  }}
+                  onClick={() => window.alert('GitHub sign-in is unavailable.')}
                   className="auth-github-btn mono-label"
                 >
                   CONTINUE WITH GITHUB ↗
