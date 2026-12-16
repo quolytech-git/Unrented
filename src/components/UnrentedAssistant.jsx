@@ -1,3 +1,4 @@
+import { copyText } from '../clipboard'
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -383,8 +384,8 @@ export default function UnrentedAssistant() {
                   <code className="tour-cmd-code">{activeStep.command}</code>
                   <button
                     type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(activeStep.command)
+                    onClick={async () => {
+                      if (!await copyText(activeStep.command)) return
                       setCopiedCmd(true)
                     }}
                     className="setup-copy-btn mono-label"

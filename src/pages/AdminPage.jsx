@@ -1,3 +1,4 @@
+import { copyText } from '../clipboard'
 import AuthPage from './AuthPage'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -980,8 +981,8 @@ function Dashboard() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(generatedSitemap)
+                    onClick={async () => {
+                      if (!await copyText(generatedSitemap)) return
                       logAction('Copied generated sitemap.xml')
                       setNotice('Copied live sitemap.xml to clipboard.')
                     }}
@@ -1000,8 +1001,8 @@ function Dashboard() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(generatedLlms)
+                    onClick={async () => {
+                      if (!await copyText(generatedLlms)) return
                       logAction('Copied generated llms.txt')
                       setNotice('Copied live llms.txt to clipboard.')
                     }}

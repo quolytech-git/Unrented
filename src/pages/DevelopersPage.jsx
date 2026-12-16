@@ -1,3 +1,4 @@
+import { copyText } from '../clipboard'
 import { useState } from 'react'
 import ActionButton from '../components/ActionButton'
 import CtaBanner from '../components/CtaBanner'
@@ -24,8 +25,8 @@ export default function DevelopersPage() {
   -H "Content-Type: application/json" \\
   -d '{"model":"unrented-balanced","messages":[{"role":"user","content":"Hello"}]}'`
 
-  const copyCurl = () => {
-    navigator.clipboard?.writeText(curlSnippet)
+  const copyCurl = async () => {
+    if (!await copyText(curlSnippet)) return
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }

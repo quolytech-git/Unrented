@@ -1,3 +1,4 @@
+import { copyText } from '../clipboard'
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -20,8 +21,8 @@ export default function CaseStudyPage() {
   if (!project || idx < 0) return <Link to="/unrented/work">Browse tools</Link>
   const handleUpvote = () => toggleUpvote(project.slug, !upvoted)
 
-  const copyCommand = (cmd, index) => {
-    navigator.clipboard?.writeText(cmd)
+  const copyCommand = async (cmd, index) => {
+    if (!await copyText(cmd)) return
     setCopiedIdx(index)
     setTimeout(() => setCopiedIdx(null), 1800)
   }
