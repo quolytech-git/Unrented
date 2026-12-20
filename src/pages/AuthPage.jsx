@@ -15,14 +15,16 @@ const githubErrors = new Map([
   ['failed', 'GitHub sign-in was cancelled or failed. Please try again.'],
 ])
 
-const googleErrors = new Map([
-  ['disabled', 'Google sign-in is not configured yet. Please use email.'],
-  ['expired', 'Google sign-in expired. Please try again.'],
-  ['cancelled', 'Google sign-in was cancelled.'],
-  ['unverified', 'Please verify your email with Google before signing in.'],
+const openIdErrors = (provider) => new Map([
+  ['disabled', `${provider} sign-in is not configured yet. Please use email.`],
+  ['expired', `${provider} sign-in expired. Please try again.`],
+  ['cancelled', `${provider} sign-in was cancelled.`],
+  ['unverified', `Please verify your email with ${provider} before signing in.`],
   ['existing', 'This email already has an account. Use the original sign-in method.'],
-  ['provider', 'Google sign-in failed. Please try again.'],
+  ['provider', `${provider} sign-in failed. Please try again.`],
 ])
+const googleErrors = openIdErrors('Google')
+const gitlabErrors = openIdErrors('GitLab')
 
 const PERKS = [
   { num: '01', text: 'One shared AI balance across every tool (optional).' },
@@ -32,7 +34,9 @@ const PERKS = [
 
 export default function AuthPage() {
   const params = new URLSearchParams(location.search)
-  const authError = googleErrors.get(params.get('google_error')) || githubErrors.get(params.get('github_error'))
+  const authError = googleErrors.get(params.get('google_error'))
+    || githubErrors.get(params.get('github_error'))
+    || gitlabErrors.get(params.get('gitlab_error'))
   const [mode, setMode] = useState(location.pathname.endsWith('/signup') ? 'signup' : 'login')
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
@@ -153,6 +157,14 @@ export default function AuthPage() {
                   className="auth-github-btn mono-label"
                 >
                   CONTINUE WITH GITHUB ↗
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => location.assign(endpoint + '?action=gitlab')}
+                  className="auth-github-btn mono-label"
+                >
+                  CONTINUE WITH GITLAB ↗
                 </button>
 
                 <button
