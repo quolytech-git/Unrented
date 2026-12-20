@@ -6,30 +6,30 @@
 
 # Unrented — Tools you own, not rent.
 
-**Unrented** is the open-source division of **QuolyTech** (`quolytech.com/unrented/`). It holds QuolyTech's free, open-source tools built for teams done with recurring per-seat SaaS subscriptions.
+**Unrented** is the open-source division of **QuolyTech** (`unrented.quolytech.com`). It holds QuolyTech's free, open-source tools built for teams done with recurring per-seat SaaS subscriptions.
 
 > *"Tools you own, not rent."*
 
 ## Key Features
 
-- **Open-Source Tools Catalog** (`/unrented/work`): Searchable, filterable by category and AI mode (`No AI needed`, `Local / BYO Key`, `API / llms.txt`), with approval ratings, 7-day install counts, and monthly SaaS savings.
-- **Full Tool Setup Guides** (`/unrented/work/:slug`): Step-by-step terminal commands (`git clone`, `docker compose up -d`), one-click `COPY` buttons, required environment variables, and `Compared with` cost breakdowns.
+- **Open-Source Tools Catalog** (`/work`): Searchable, filterable by category and AI mode (`No AI needed`, `Local / BYO Key`, `API / llms.txt`), with approval ratings, 7-day install counts, and monthly SaaS savings.
+- **Full Tool Setup Guides** (`/work/:slug`): Step-by-step terminal commands (`git clone`, `docker compose up -d`), one-click `COPY` buttons, required environment variables, and `Compared with` cost breakdowns.
 - **Unrented Guide & FIFA-Style Intro Tutor**: Context-aware assistant (`ASSIST / GUIDE`) with a spotlight walkthrough across the site and step-by-step setup coaching inside every tool page.
 - **Unrented Film Reel & Live Savings Ticker**: Interactive 4-chapter motion reel (`PLAY / PAUSE`, `MUTE / UNMUTE`), catalog-based savings estimate, and Paid → Free replacement pills.
 - **Editorial Motion System**: Initial curtain loading screen, smooth route-switch crossfades (`RouteTransition`), scroll-scrubbed word reveals, 3D click-to-flip cards, and `prefers-reduced-motion` support.
 
 ## Routes
 
-- `/unrented/` — Home overview, Film Reel, Featured Tools, Savings Ticker, Dual-Audience Switcher, FAQ
-- `/unrented/work` — Open-source tools catalog with search & AI-mode filters
-- `/unrented/work/:slug` — Tool detail, `Compared with` savings, and step-by-step self-host setup guide
-- `/unrented/pricing` — `$0` self-hosted vs. shared AI balance & interactive team savings calculator
-- `/unrented/builders` & `/unrented/u/:handle` — 5-tier Builder Ladder (`100` → `100K` weekly users), leaderboard & builder profiles
-- `/unrented/developers` — OpenAI/Anthropic API examples, model aliases & quickstart `curl`
-- `/unrented/services` — Open-source tools, done-for-you setup, SaaS migration & custom builds
-- `/unrented/support` — Tool-specific bug reports & billing guidance
-- `/unrented/contact` — Dual-mode `Drop a Paid App` & `Submit a Repo` form
-- `/unrented/login` & `/unrented/signup` — Editorial authentication page
+- `/` — Home overview, Film Reel, Featured Tools, Savings Ticker, Dual-Audience Switcher, FAQ
+- `/work` — Open-source tools catalog with search & AI-mode filters
+- `/work/:slug` — Tool detail, `Compared with` savings, and step-by-step self-host setup guide
+- `/pricing` — `$0` self-hosted vs. shared AI balance & interactive team savings calculator
+- `/builders` & `/u/:handle` — 5-tier Builder Ladder (`100` → `100K` weekly users), leaderboard & builder profiles
+- `/developers` — OpenAI/Anthropic API examples, model aliases & quickstart `curl`
+- `/services` — Open-source tools, done-for-you setup, SaaS migration & custom builds
+- `/support` — Tool-specific bug reports & billing guidance
+- `/contact` — Dual-mode `Drop a Paid App` & `Submit a Repo` form
+- `/login` & `/signup` — Editorial authentication page
 
 ## Tech Stack
 
@@ -40,7 +40,7 @@
 
 ## Getting Started
 
-Clone the private [PHP API](https://github.com/quolytech-git/Unrented-api) and [MariaDB schema](https://github.com/quolytech-git/Unrented-db) alongside this frontend. The admin dashboard is a separate app, [Unrented CMS](https://github.com/quolytech-git/Unrented-cms), served at `/unrented/admin/`. Follow the [Hostinger and local setup guide](HOSTINGER.md) to import the MariaDB schema, configure PHP 8.2+, and run the local API before starting Vite.
+The site needs the private [PHP API](https://github.com/quolytech-git/Unrented-api) and [MariaDB schema](https://github.com/quolytech-git/Unrented-db). The admin dashboard is a separate app, [Unrented CMS](https://github.com/quolytech-git/Unrented-cms). Follow the [setup guide](HOSTINGER.md) to run or deploy all of them.
 
 ```bash
 npm ci
@@ -50,10 +50,8 @@ npm run dev
 ## Production Build
 
 ```bash
-npm run build:hostinger
+npm run build
 ```
-
-For a frontend-only build use `npm run build`. For Hostinger use the combined build above. Upload the contents of `dist/`, including `.htaccess`, to `public_html/unrented/`. Keep database credentials outside the web root.
 
 ## Licence
 
