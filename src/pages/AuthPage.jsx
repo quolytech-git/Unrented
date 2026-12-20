@@ -1,9 +1,9 @@
-import { endpoint, submit } from '../api'
+import { submit } from '../api'
 import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
 import { StarburstIcon } from '../components/Navbar'
+import ProviderButtons from '../components/ProviderButtons'
 import PrivacyNote from '../components/PrivacyNote'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
@@ -29,9 +29,9 @@ const googleErrors = openIdErrors('Google')
 const gitlabErrors = openIdErrors('GitLab')
 
 const PERKS = [
-  { num: '01', text: 'One shared AI balance across every tool (optional).' },
-  { num: '02', text: 'Track weekly active users on your open-source repos.' },
-  { num: '03', text: 'Sync upvotes, saved tools, and deploy keys.' },
+  { num: '01', text: 'Submit your open-source projects and follow their review.' },
+  { num: '02', text: 'Upvote the tools you want to see first.' },
+  { num: '03', text: 'Coming soon: saved tools, project stats and a shared AI balance.' },
 ]
 
 export default function AuthPage() {
@@ -39,7 +39,8 @@ export default function AuthPage() {
   const authError = googleErrors.get(params.get('google_error'))
     || githubErrors.get(params.get('github_error'))
     || gitlabErrors.get(params.get('gitlab_error'))
-  const [mode, setMode] = useState(location.pathname.endsWith('/signup') ? 'signup' : 'login')
+  // Fixed per page, so the form does not change while the page animates out.
+  const [signup] = useState(location.pathname.endsWith('/signup'))
   const [name, setName] = useState('')
   const [handle, setHandle] = useState('')
   const [email, setEmail] = useState('')
@@ -49,7 +50,7 @@ export default function AuthPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!email.trim() || !password.trim()) return
-    const result = await submit(mode, { email, password, name, handle })
+    const result = await submit(signup ? 'signup' : 'login', { email, password, name, handle })
     setPassword('')
     if (result) setUser(result.user)
   }
@@ -69,7 +70,7 @@ export default function AuthPage() {
                   <span className="auth-panel__star">
                     <StarburstIcon size={24} />
                   </span>
-                  <span className="auth-panel__wordmark">Unrented®</span>
+                  <span className="auth-panel__wordmark">Unrented</span>
                 </div>
                 <span className="mono-label auth-panel__tag">
                   [ TOOLS YOU OWN, NOT RENT. ]
@@ -83,8 +84,8 @@ export default function AuthPage() {
                   Every open tool<span className="accent-dot">.</span>
                 </h1>
                 <p className="auth-panel__sub">
-                  Sign in to publish repos, track your builder ladder, or run
-                  AI tools on one shared balance.
+                  Sign in to submit projects, follow their review and upvote
+                  tools.
                 </p>
               </div>
 
@@ -100,54 +101,9 @@ export default function AuthPage() {
 
             {/* Right Auth Form */}
             <form className="contact-form auth-card-box" onSubmit={handleSubmit}>
-              <div className="auth-tabs" role="tablist" aria-label="Auth mode">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'login'}
-                  onClick={() => setMode('login')}
-                  className={`filter-pill mono-label ${
-                    mode === 'login' ? 'filter-pill--active' : ''
-                  }`}
-                >
-                  LOG IN
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={mode === 'signup'}
-                  onClick={() => setMode('signup')}
-                  className={`filter-pill mono-label ${
-                    mode === 'signup' ? 'filter-pill--active' : ''
-                  }`}
-                >
-                  SIGN UP
-                </button>
-              </div>
+              <h2 className="auth-heading">{signup ? 'Create your account' : 'Log in'}</h2>
 
-              <button
-                type="button"
-                onClick={() => location.assign(endpoint + '?action=github')}
-                className="auth-github-btn mono-label"
-              >
-                CONTINUE WITH GITHUB ↗
-              </button>
-
-              <button
-                type="button"
-                onClick={() => location.assign(endpoint + '?action=gitlab')}
-                className="auth-github-btn mono-label"
-              >
-                CONTINUE WITH GITLAB ↗
-              </button>
-
-              <button
-                type="button"
-                onClick={() => location.assign(endpoint + '?action=google')}
-                className="auth-github-btn mono-label"
-              >
-                Sign in with Google ↗
-              </button>
+              <ProviderButtons />
               {authError && <p className="case-copy" role="alert">{authError}</p>}
 
               <PrivacyNote>
@@ -156,39 +112,30 @@ export default function AuthPage() {
               </PrivacyNote>
               <div className="auth-divider mono-label">OR USE EMAIL</div>
 
-              <AnimatePresence mode="wait">
-                {mode === 'signup' && (
-                  <motion.div
-                    key="signup-fields"
-                    className="form-row"
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.25 }}
-                  >
-                    <label className="form-field">
-                      <span className="mono-label case-label">NAME *</span>
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Léa Marchetti"
-                      />
-                    </label>
-                    <label className="form-field">
-                      <span className="mono-label case-label">HANDLE *</span>
-                      <input
-                        type="text"
-                        required
-                        value={handle}
-                        onChange={(e) => setHandle(e.target.value)}
-                        placeholder="@handle"
-                      />
-                    </label>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {signup && (
+                <div className="form-row">
+                  <label className="form-field">
+                    <span className="mono-label case-label">NAME *</span>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                    />
+                  </label>
+                  <label className="form-field">
+                    <span className="mono-label case-label">HANDLE *</span>
+                    <input
+                      type="text"
+                      required
+                      value={handle}
+                      onChange={(e) => setHandle(e.target.value)}
+                      placeholder="@handle"
+                    />
+                  </label>
+                </div>
+              )}
 
               <label className="form-field">
                 <span className="mono-label case-label">EMAIL *</span>
@@ -213,8 +160,15 @@ export default function AuthPage() {
               </label>
 
               <ActionButton type="submit" variant="orange">
-                {mode === 'login' ? 'LOG IN' : 'CREATE ACCOUNT'}
+                {signup ? 'CREATE ACCOUNT' : 'LOG IN'}
               </ActionButton>
+
+              <p className="auth-switch">
+                {signup ? 'Already have an account?' : 'New to Unrented?'}{' '}
+                <Link to={signup ? '/login' : '/signup'}>
+                  {signup ? 'Log in' : 'Create an account'}
+                </Link>
+              </p>
             </form>
           </div>
         </div>

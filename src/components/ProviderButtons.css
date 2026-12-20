@@ -1,0 +1,53 @@
+.provider-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.provider-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  height: 48px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-btn);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.25s var(--ease-expo);
+}
+
+.provider-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Colors from Google's sign-in branding guidelines, light theme. */
+.provider-btn--google {
+  background-color: #ffffff;
+  border-color: #747775;
+  color: #1f1f1f;
+}
+
+.provider-btn--google:hover {
+  background-color: #f7f8f8;
+}
+
+.provider-btn--github {
+  background-color: #24292f;
+  color: #ffffff;
+}
+
+.provider-btn--github:hover {
+  background-color: #32383f;
+}
+
+.provider-btn--gitlab {
+  background-color: #380d75;
+  color: #ffffff;
+}
+
+.provider-btn--gitlab:hover {
+  background-color: #4b1a94;
+}

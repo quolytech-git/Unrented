@@ -113,27 +113,21 @@
   justify-content: center;
 }
 
-.auth-tabs {
-  display: flex;
-  gap: 8px;
+.auth-heading {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
 }
 
-.auth-github-btn {
-  width: 100%;
-  height: 48px;
-  border-radius: var(--radius-btn);
-  background-color: var(--bg-black);
-  color: var(--bg-cream);
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, transform 0.25s var(--ease-expo);
+.auth-switch {
+  text-align: center;
+  font-size: 15px;
 }
 
-.auth-github-btn:hover {
-  background-color: #1c1c1c;
-  transform: translateY(-1px);
+.auth-switch a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .auth-divider {
