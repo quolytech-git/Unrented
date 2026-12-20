@@ -4,12 +4,13 @@ The build targets https://quolytech.com/unrented/ on PHP 8.2+ with PDO MySQL, se
 
 ## Repository layout
 
-Keep the three checkouts side by side. The two private repositories require GitHub access. Run these commands in the parent directory for a fresh setup.
+Keep the four checkouts side by side. The private repositories require GitHub access. Run these commands in the parent directory for a fresh setup.
 
 ```sh
 git clone https://github.com/quolytech-git/Unrented.git
 git clone https://github.com/quolytech-git/Unrented-api.git
 git clone https://github.com/quolytech-git/Unrented-db.git
+git clone https://github.com/quolytech-git/Unrented-cms.git
 ```
 
 Run frontend commands in Unrented. The Hostinger build reads the PHP allowlist from ../Unrented-api/public. Set UNRENTED_API_DIR to the API repository root to use a different checkout path. All SQL imports below come from Unrented-db. Run PHP and API tests from Unrented-api.
@@ -29,6 +30,7 @@ return [
 ```
 
 3. Run `npm ci` and `npm run build:hostinger` on the build machine. Upload the **contents** of `dist/`, including `.htaccess`, to `public_html/unrented/`. Keep the repository, SQL files, and private configuration outside the web root. Exclude this directory from parent CMS rewrites. Disable caching for api.php and purge cached static feeds. Confirm PHP execution and use HTTPS throughout.
+   Then run `npm ci` and `npm run build` in Unrented-cms and upload the **contents** of its `dist/`, including `.htaccess`, to `public_html/unrented/admin/`. Keep that folder when uploading later releases of the public site.
 4. Sign up at `/unrented/signup`. In phpMyAdmin identify **your own newly created account** by ID and handle. Email addresses entered at signup are unverified. Confirm you control the account before granting access. Run the following with the actual numeric ID.
 
 ```sql
@@ -36,7 +38,7 @@ SELECT id, handle, email, created_at FROM users ORDER BY id DESC;
 UPDATE users SET admin=1 WHERE id=YOUR_NUMERIC_ID;
 ```
 
-5. Reload `/unrented/admin`. Check the editor by creating a temporary tool, opening its URL in a private window, then deleting that tool. Check direct navigation to `/unrented/work`, `/unrented/sitemap.xml` and `/unrented/llms.txt`. Sign out via `/unrented/login`. Confirm a private window sees the sign-in form at the admin URL.
+5. Open `/unrented/admin/`. Check the editor by creating a temporary tool, opening its URL in a private window, then deleting that tool. Check direct navigation to `/unrented/work`, `/unrented/sitemap.xml` and `/unrented/llms.txt`. Sign out from the CMS sidebar. Confirm a private window sees the sign-in form at the admin URL.
 6. For later frontend or PHP releases, back up the database, deploy the updated build and apply any new migrations. Reimporting the seed can resurrect deleted tools. Reset defaults deletes the shared catalog and its votes. Existing browser-only records require manual review and migration.
 
 ## Google sign-in
@@ -89,4 +91,4 @@ $env:UNRENTED_CONFIG = (Resolve-Path .\unrented.local.php).Path
 php -S 127.0.0.1:18487 -t public
 ```
 
-In another terminal run `node smoke.mjs` from Unrented-api. In Unrented run `npm run dev -- --host 127.0.0.1 --port 15487 --strictPort`. Visit the Vite URL under `/unrented/`. The smoke checks write test accounts and messages and are subject to rate limits. Vite proxies api.php to the local PHP process. Vite preview alone cannot execute PHP.
+In another terminal run `node smoke.mjs` from Unrented-api. In Unrented run `npm run dev -- --host 127.0.0.1 --port 15487 --strictPort`. Visit the Vite URL under `/unrented/`. For the CMS run `npm run dev` in Unrented-cms and open `http://127.0.0.1:15488/unrented/admin/`. The smoke checks write test accounts and messages and are subject to rate limits. Vite proxies api.php to the local PHP process. Vite preview alone cannot execute PHP.
