@@ -1,6 +1,7 @@
 import { submit } from '../api'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import PrivacyNote from '../components/PrivacyNote'
 import ActionButton from '../components/ActionButton'
 import { useTools } from '../context/ToolsContext'
 import './Pages.css'
@@ -131,6 +132,7 @@ export default function SupportPage() {
                   />
                 </label>
 
+                <PrivacyNote>We use these details to answer you.</PrivacyNote>
                 <ActionButton type="submit" variant="orange">
                   SEND REPORT
                 </ActionButton>

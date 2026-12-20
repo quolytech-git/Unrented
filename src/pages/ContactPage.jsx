@@ -1,6 +1,7 @@
 import { submit } from '../api'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import PrivacyNote from '../components/PrivacyNote'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
 
@@ -243,6 +244,11 @@ export default function ContactPage() {
                   />
                 </label>
 
+                <PrivacyNote>
+                  {mode === 'submit'
+                    ? 'If approved, your project details are published on this website.'
+                    : 'We use these details to answer you.'}
+                </PrivacyNote>
                 <ActionButton type="submit" variant="orange">
                   {mode === 'submit' ? 'SUBMIT REPO' : 'SEND REQUEST'}
                 </ActionButton>

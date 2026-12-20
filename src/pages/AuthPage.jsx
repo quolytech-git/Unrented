@@ -1,8 +1,10 @@
 import { endpoint, submit } from '../api'
 import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { StarburstIcon } from '../components/Navbar'
+import PrivacyNote from '../components/PrivacyNote'
 import ActionButton from '../components/ActionButton'
 import './Pages.css'
 import './AuthPage.css'
@@ -176,6 +178,10 @@ export default function AuthPage() {
                 </button>
                 {authError && <p className="case-copy" role="alert">{authError}</p>}
 
+                <PrivacyNote>
+                  By creating an account you agree to our{' '}
+                  <Link to="/legal#terms">Terms of Use</Link>. How we use your data:
+                </PrivacyNote>
                 <div className="auth-divider mono-label">OR USE EMAIL</div>
 
                 <AnimatePresence mode="wait">

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
+import PrivacyNote from '../components/PrivacyNote'
 import ActionButton from '../components/ActionButton'
 import unrentedReelPosterImg from '../assets/unrented-reel-poster.jpg'
 import './Pages.css'
@@ -314,6 +315,7 @@ export default function SubmitProjectPage() {
                   />
                 </label>
 
+                <PrivacyNote>If approved, these details are published on this website.</PrivacyNote>
                 <ActionButton type="submit" variant="orange">
                   APPLY TO PUBLISH
                 </ActionButton>

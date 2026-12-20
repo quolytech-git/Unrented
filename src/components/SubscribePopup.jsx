@@ -1,6 +1,7 @@
 import { submit } from '../api'
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import PrivacyNote from './PrivacyNote'
 import ActionButton from './ActionButton'
 import './SubscribePopup.css'
 
@@ -111,6 +112,7 @@ export default function SubscribePopup() {
                 aria-label="Email address for notifications"
               />
 
+              <PrivacyNote>We email you only about new tools. Unsubscribe anytime.</PrivacyNote>
               <ActionButton type="submit" variant="orange" className="sub-popup__btn">
                 NOTIFY ME
               </ActionButton>
