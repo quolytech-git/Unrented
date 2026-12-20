@@ -1,8 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { api, submit } from '../api'
-import { PROJECTS } from '../data/projects'
 
-const initialState = { tools: [], submissions: [], builders: [], activityLog: [] }
+const initialState = { tools: [], builders: [] }
 
 const ToolsContext = createContext(null)
 
@@ -25,14 +24,11 @@ export function ToolsProvider({ children }) {
     let current = true
     const refresh = () => api('catalog').then(result => {
       if (!current) return
-      if (result.viewer?.id !== user?.id || result.viewer?.admin !== user?.admin) {
+      if (result.viewer?.id !== user?.id) {
         setAccount(result.viewer)
       }
       setState(result)
-    }).catch(error => {
-      if (current && user?.admin) setUser(null)
-      console.error(error.message)
-    })
+    }).catch(error => console.error(error.message))
     if (user !== undefined) refresh()
     const timer = setInterval(() => {
       if (!document.hidden && user !== undefined) refresh()
@@ -49,15 +45,8 @@ export function ToolsProvider({ children }) {
   return (
     <ToolsContext.Provider value={{
       ...state, user, setUser, ready: Boolean(state.viewer !== undefined),
-      toggleBuilderVerified: handle => mutate('verify', { handle }),
-      logAction: event => mutate('record', { event }),
-      addTool: tool => mutate('create', tool),
-      updateTool: (slug, tool) => mutate('update', { ...tool, slug }),
-      deleteTool: slug => mutate('delete', { slug }),
-      resetTools: () => mutate('reset', { tools: PROJECTS }),
       toggleUpvote: (slug, voted) => mutate('vote', { slug, voted }),
       addSubmission: data => mutate('apply', data),
-      removeSubmission: (id, tool) => mutate(tool ? 'approve' : 'reject', { id, tool }),
     }}>
       {children}
     </ToolsContext.Provider>
