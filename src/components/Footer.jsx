@@ -42,11 +42,6 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/blogs" className="footer-link">
-                      Notes
-                    </Link>
-                  </li>
-                  <li>
                     <Link to="/pricing" className="footer-link">
                       Pricing
                     </Link>
@@ -97,11 +92,6 @@ export default function Footer() {
                       Terms
                     </Link>
                   </li>
-                  <li>
-                    <Link to="/support#billing" className="footer-link">
-                      Cancel a plan
-                    </Link>
-                  </li>
                 </ul>
               </div>
 
@@ -145,7 +135,6 @@ export default function Footer() {
 
           <div className="footer-wordmark" aria-hidden="true">
             Unrented
-            <span className="footer-wordmark__badge">®</span>
           </div>
 
           <div className="footer-meta mono-label">

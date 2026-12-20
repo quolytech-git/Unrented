@@ -13,7 +13,6 @@ import WorkPage from './pages/WorkPage'
 import CaseStudyPage from './pages/CaseStudyPage'
 import ServicesPage from './pages/ServicesPage'
 import StudioPage from './pages/StudioPage'
-import BlogsPage from './pages/BlogsPage'
 import ContactPage from './pages/ContactPage'
 import AccountPage from './pages/AccountPage'
 import LegalPage from './pages/LegalPage'
@@ -69,7 +68,6 @@ export default function App() {
             <Route path="/work/:slug" element={<CaseStudyPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/studio" element={<StudioPage />} />
-            <Route path="/blogs" element={<BlogsPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/legal" element={<LegalPage />} />
             <Route path="/pricing" element={<PricingPage />} />
