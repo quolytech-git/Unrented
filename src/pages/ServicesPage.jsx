@@ -16,9 +16,8 @@ export default function ServicesPage() {
             Services<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Every Unrented tool is free to clone and run yourself. Want a clean
-            exit from HubSpot, Typeform, or Zapier? We handle setup, migration,
-            and custom builds for a single flat scope.
+            We can take on custom builds now. Setup and migration for our own
+            tools are coming soon, together with the tools themselves.
           </p>
         </div>
       </section>
@@ -42,7 +41,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
                 <ActionButton to="/contact" variant="dark">
-                  GET STARTED
+                  ASK US
                 </ActionButton>
               </div>
             ))}

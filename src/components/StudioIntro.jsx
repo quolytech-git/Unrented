@@ -4,7 +4,7 @@ import ActionButton from './ActionButton'
 import './StudioIntro.css'
 
 const INTRO_TEXT =
-  'Tools you own, not rent. Every month SaaS vendors bill you again for software you already paid for ten times over. Unrented is where QuolyTech ships free, open-source replacements you actually own.'
+  'Tools you own, not rent. Most business software is billed again every month, for every person on your team. Unrented is where QuolyTech is building free, open-source alternatives you actually own.'
 
 function RevealWord({ word, range, progress }) {
   const color = useTransform(progress, range, ['#b5aea4', '#0b0b0b'])

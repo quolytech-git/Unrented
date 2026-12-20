@@ -14,7 +14,7 @@ const METHOD_STEPS = [
     num: '02',
     title: '2. Pick the replacement',
     description:
-      'Choose the free Unrented alternative—QuolyCRM, QuolyForms, Pulse, Flow, or QuolyDocs.',
+      'Choose the free Unrented alternative. QuolyCRM, QuolyForms, Pulse, Flow and QuolyDocs are coming soon.',
     duration: 'DAY 2',
     theme: 'wave-obsidian',
   },
@@ -22,8 +22,8 @@ const METHOD_STEPS = [
     num: '03',
     title: '3. Run it yourself',
     description:
-      'Clone the MIT repo and boot it with Docker on any VPS or cloud box you already pay for.',
-    duration: '10 MINS',
+      'Copy the repo and run it on a server you already pay for.',
+    duration: 'DAY 3',
     theme: 'wave-silver',
   },
   {
@@ -83,12 +83,12 @@ export default function StudioMethod() {
           >
             <span className="eyebrow method-eyebrow">[ DROP A PAID APP ]</span>
             <h2 className="display-section">
-              How you switch<span className="accent-dot">.</span>
+              How you&apos;ll switch<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
           <p className="method-subtitle">
-            Five steps from rented SaaS bills to tools you own, not rent.
+            Five steps from rented SaaS bills to tools you own, once our tools are released.
           </p>
         </div>
       </div>

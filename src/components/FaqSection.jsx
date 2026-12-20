@@ -6,30 +6,36 @@ import './FaqSection.css'
 const FAQ_ITEMS = [
   {
     num: '01',
-    question: 'Why are these tools free?',
+    question: 'Can I use the tools now?',
     answer:
-      'Unrented is the open-source part of quolytech.com. Every tool here is MIT-licensed so anyone can clone it, run it, and drop a monthly SaaS bill—Tools you own, not rent.',
+      'Not yet. Our first five tools are coming soon. Sign up for alerts and we will email you when one is released.',
   },
   {
     num: '02',
-    question: 'Is there a per-seat fee or catch?',
+    question: 'Why will these tools be free?',
     answer:
-      'Zero seat fees, zero feature paywalls, zero trial timers. You host it on your own server or cloud, and add as many teammates as you want.',
+      'Unrented is the open-source part of quolytech.com. Our tools will be open source, so anyone can copy them, run them, and drop a monthly SaaS bill.',
   },
   {
     num: '03',
-    question: 'What if we want QuolyTech to set it up?',
+    question: 'Will there be a per-seat fee or catch?',
     answer:
-      'You can deploy everything yourself for free, or hire QuolyTech for a one-time setup, clean SaaS data migration, or custom integrations you own outright.',
+      'No seat fees, no feature paywalls and no trial timers. You will host it on your own server or cloud, and add as many teammates as you want.',
   },
   {
     num: '04',
-    question: 'Where does our data live?',
+    question: 'What if we want QuolyTech to set it up?',
     answer:
-      'On your own database and your own domain. We never touch your records, meter your usage, or hold your exports hostage.',
+      'You will be able to run everything yourself for free, or hire QuolyTech for setup, data migration, or custom integrations you own outright.',
   },
   {
     num: '05',
+    question: 'Where will our data live?',
+    answer:
+      'On your own database and your own domain. The tools are designed to run without sending your records to us.',
+  },
+  {
+    num: '06',
     question: 'Where does Unrented live?',
     answer:
       'Right here at unrented.quolytech.com, sharing the same React app, CMS pipeline, sitemap.xml, and llms.txt.',
@@ -59,8 +65,8 @@ export default function FaqSection() {
               Got questions<span className="accent-dot">?</span>
             </h2>
             <p className="faq-desc">
-              Plain answers on how Unrented works, what it replaces, and why
-              you never have to rent these tools.
+              Plain answers on what Unrented is, what is coming, and when you can
+              use it.
             </p>
             <ActionButton to="/contact" variant="dark">
               DROP A PAID APP

@@ -33,8 +33,7 @@ export default function SupportPage() {
             Support<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Report a bug in any Unrented tool or ask for help—with zero support
-            hoops.
+            Report a problem, ask for help or send us an idea.
           </p>
         </div>
       </section>
@@ -57,10 +56,9 @@ export default function SupportPage() {
                 </a>
               </div>
               <div className="contact-info-block">
-                <span className="mono-label case-label">DATA OWNERSHIP</span>
+                <span className="mono-label case-label">YOUR DATA</span>
                 <p className="case-copy">
-                  Export your full database or delete your account anytime—no
-                  retention dark patterns.
+                  Write to us to get a copy of your data or delete your account.
                 </p>
               </div>
             </div>
@@ -74,7 +72,7 @@ export default function SupportPage() {
               >
                 <span className="mono-label contact-success__tag">[ REPORT SENT ]</span>
                 <h2 className="contact-success__title">
-                  Got it. Our maintainers will review this today.
+                  Got it. We will look at it as soon as we can.
                 </h2>
                 <p className="case-copy">Tool: {selectedApp}</p>
                 <ActionButton

@@ -19,18 +19,18 @@ export default function BuildersPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ BUILDER LADDER &amp; LEADERBOARD ]</span>
+          <span className="eyebrow subpage-eyebrow">[ BUILDERS ]</span>
           <h1 className="display-section">
             Builders<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Publish your open-source repo on Unrented. Climb a tier when your
-            weekly active users reach a mark—and earn 50% of the markup on
-            shared AI usage inside your app.
+            Submit your open-source project to be listed on Unrented. Builder
+            tiers and revenue sharing are coming soon. The plan below isn&apos;t
+            active yet and may change.
           </p>
           <div style={{ marginTop: 28 }}>
             <ActionButton to="/submit" variant="orange">
-              APPLY TO PUBLISH A REPO
+              SUBMIT A PROJECT
             </ActionButton>
           </div>
         </div>
@@ -38,13 +38,13 @@ export default function BuildersPage() {
 
       <section className="subpage-section">
         <div className="container">
-          <span className="mono-label case-label">[ THE BUILDER LADDER ]</span>
+          <span className="mono-label case-label">[ PLANNED BUILDER LADDER — COMING SOON ]</span>
           <div className="recognition-table-wrap" style={{ marginBottom: 64 }}>
             <div className="recognition-head mono-label">
               <span>TIER</span>
               <span>WEEKLY USERS</span>
-              <span>PERKS</span>
-              <span className="recognition-year-col">REVENUE SHARE</span>
+              <span>PLANNED PERKS</span>
+              <span className="recognition-year-col">PLANNED SHARE</span>
             </div>
             <div className="recognition-rows">
               {LADDER_TIERS.map((row) => (
@@ -60,7 +60,7 @@ export default function BuildersPage() {
             </div>
           </div>
 
-          <span className="mono-label case-label">[ TOP BUILDERS — LAST 7 DAYS ]</span>
+          <span className="mono-label case-label">[ LISTED BUILDERS ]</span>
           <div className="blogs-grid">
             {builders.map((b) => (
               <Link
@@ -71,17 +71,16 @@ export default function BuildersPage() {
                 <div>
                   <div className="blog-card__meta mono-label" style={{ marginBottom: 14 }}>
                     <span>@{b.handle}</span>
-                    <span>{b.tier.toUpperCase()}</span>
                   </div>
                   <h2 className="blog-card__title" style={{ marginBottom: 8 }}>
                     {b.name}
                   </h2>
                   <p className="blog-card__excerpt">
-                    {b.weeklyUsers} weekly users · {b.verified ? 'Verified' : 'Unverified'}
+                    {b.verified ? 'Verified' : 'Unverified'}
                   </p>
                 </div>
                 <div className="blog-card__footer">
-                  <span className="mono-label">{b.apps} OPEN TOOLS</span>
+                  <span className="mono-label">{b.apps} {b.apps === 1 ? 'TOOL' : 'TOOLS'}</span>
                   <span className="mono-label blog-read-btn">PROFILE ↗</span>
                 </div>
               </Link>

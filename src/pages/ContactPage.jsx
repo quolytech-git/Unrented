@@ -88,7 +88,7 @@ export default function ContactPage() {
               </div>
               <div className="contact-info-block">
                 <span className="mono-label case-label">LICENSE</span>
-                <p className="case-copy">MIT open-source tools, free forever.</p>
+                <p className="case-copy">Our tools will be open source and free to host.</p>
               </div>
             </div>
 
@@ -103,7 +103,7 @@ export default function ContactPage() {
                   [ {mode === 'submit' ? 'REPO QUEUED' : 'BRIEF RECEIVED'} ]
                 </span>
                 <h2 className="contact-success__title">
-                  Thank you, {name}. We’ll be in touch within 24 hours.
+                  Thank you, {name}. We’ll reply as soon as we can.
                 </h2>
                 <p className="case-copy">
                   {mode === 'submit'

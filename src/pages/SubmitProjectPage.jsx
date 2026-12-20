@@ -96,8 +96,7 @@ export default function SubmitProjectPage() {
           </h1>
           <p className="subpage-lead">
             Write your project pitch and apply to get listed on Unrented. Once
-            approved in our CMS, your tool goes live on the catalog and earns
-            50% of shared AI usage.
+            approved, your tool appears in the catalog.
           </p>
         </div>
       </section>
@@ -153,7 +152,7 @@ export default function SubmitProjectPage() {
                       required
                       value={builderName}
                       onChange={(e) => setBuilderName(e.target.value)}
-                      placeholder="Léa Marchetti"
+                      placeholder="Your name"
                     />
                   </label>
                   <label className="form-field">
@@ -165,7 +164,7 @@ export default function SubmitProjectPage() {
                       required
                       value={handle}
                       onChange={(e) => setHandle(e.target.value)}
-                      placeholder="@marchetti"
+                      placeholder="@handle"
                     />
                   </label>
                 </div>
@@ -180,7 +179,7 @@ export default function SubmitProjectPage() {
                       required
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      placeholder="e.g. QuolyMail replaces Mailchimp"
+                      placeholder="e.g. YourTool replaces Paid App"
                     />
                   </label>
                   <label className="form-field">
@@ -192,7 +191,7 @@ export default function SubmitProjectPage() {
                       required
                       value={replacesApp}
                       onChange={(e) => setReplacesApp(e.target.value)}
-                      placeholder="e.g. Mailchimp"
+                      placeholder="e.g. Paid App"
                     />
                   </label>
                 </div>
@@ -378,7 +377,7 @@ export default function SubmitProjectPage() {
                   to="/builders"
                   className="mono-label submit-rules-link"
                 >
-                  VIEW BUILDER LADDER &amp; PAYOUTS ↗
+                  SEE THE PLANNED BUILDER LADDER ↗
                 </Link>
               </div>
             </aside>

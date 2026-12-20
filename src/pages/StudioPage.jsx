@@ -16,8 +16,8 @@ export default function StudioPage() {
           </h1>
           <p className="subpage-lead">
             Tools you own, not rent. Unrented is the open-source part of
-            quolytech.com—built for teams done paying monthly rent for basic
-            software.
+            quolytech.com, for teams done paying monthly rent for basic
+            software. Our first tools are coming soon.
           </p>
         </div>
       </section>

@@ -12,7 +12,7 @@ export default function ServicesSection() {
     <section className="services-wrapper">
       <div className="services-card section-card-shell">
         <div className="services-header">
-          <span className="eyebrow services-eyebrow">[ HOW IT WORKS ]</span>
+          <span className="eyebrow services-eyebrow">[ SERVICES ]</span>
           <h2 className="display-section">
             Own your stack<span className="accent-dot-dark">.</span>
           </h2>
