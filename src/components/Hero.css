@@ -200,14 +200,6 @@
   white-space: nowrap;
 }
 
-.hero-wordmark__reg {
-  font-size: 0.14em;
-  vertical-align: top;
-  margin-left: 0.04em;
-  letter-spacing: 0;
-  font-weight: 500;
-}
-
 @media (max-width: 960px) {
   .hero-card {
     min-height: auto;

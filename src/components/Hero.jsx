@@ -25,7 +25,7 @@ export default function Hero() {
   }
 
   const scrollToExplore = () => {
-    const el = document.getElementById('trusted-logos')
+    const el = document.getElementById('explore')
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
@@ -117,12 +117,12 @@ export default function Hero() {
               transition={{ duration: 0.75, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <p className="hero-desc">
-                Other companies charge a monthly fee for every app. Unrented
-                gives you free, open-source tools you self-host once and own
-                outright—zero seat taxes, zero lock-in.
+                Other companies charge a monthly fee for every app. We&apos;re
+                building free, open-source tools you host yourself and own
+                outright. The first ones are coming soon.
               </p>
               <ActionButton to="/work" variant="dark">
-                BROWSE FREE TOOLS
+                SEE THE TOOLS
               </ActionButton>
             </motion.div>
           </div>
@@ -162,7 +162,7 @@ export default function Hero() {
           transition={{ duration: 0.85, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hero-wordmark" aria-hidden="true">
-            Unrented<sup className="hero-wordmark__reg">®</sup>
+            Unrented
           </div>
         </motion.div>
       </div>

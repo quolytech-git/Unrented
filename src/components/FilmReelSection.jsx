@@ -10,7 +10,7 @@ const REEL_SCENES = [
     id: '01',
     eyebrow: '01 / 04 — THE PROBLEM',
     headline: 'STOP PAYING MONTHLY RENT.',
-    sub: '$150/seat CRMs and $59/mo form tools replaced with MIT code you host once.',
+    sub: 'CRMs, forms, analytics, automation and docs you host yourself. Coming soon.',
     image: unrentedReelPosterImg,
   },
   {
@@ -22,16 +22,16 @@ const REEL_SCENES = [
   },
   {
     id: '03',
-    eyebrow: '03 / 04 — SHARED BALANCE',
+    eyebrow: '03 / 04 — COMING SOON',
     headline: 'ONE SHARED AI BALANCE.',
-    sub: 'Or run local models at $0. Never paste API keys into ten separate apps.',
+    sub: 'One balance for every AI-enabled tool, or your own local models.',
     image: unrentedReelPosterImg,
   },
   {
     id: '04',
     eyebrow: '04 / 04 — QUOLYTECH',
     headline: 'TOOLS YOU OWN, NOT RENT.',
-    sub: 'Free, open-source software living at unrented.quolytech.com.',
+    sub: 'Free, open-source software, coming to unrented.quolytech.com.',
     image: unrentedCrmImg,
   },
 ]
@@ -106,7 +106,7 @@ export default function FilmReelSection() {
   const scene = REEL_SCENES[sceneIdx]
 
   return (
-    <section className="reel-wrapper">
+    <section id="explore" className="reel-wrapper">
       <div className="reel-card section-card-shell">
         {/* Background Keyframe with Smooth Ken Burns */}
         <AnimatePresence mode="wait">
