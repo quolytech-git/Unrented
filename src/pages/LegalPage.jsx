@@ -1,6 +1,6 @@
 import './Pages.css'
 
-const EMAIL = 'hello@quolytech.com'
+const EMAIL = 'quolytech@gmail.com'
 const Mail = () => <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
 const Out = ({ href, children }) => (
   <a href={href} target="_blank" rel="noreferrer">{children}</a>

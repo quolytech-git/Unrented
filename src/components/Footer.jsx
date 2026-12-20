@@ -12,8 +12,8 @@ export default function Footer() {
             <div className="footer-brand-info">
               <div className="footer-company">Unrented by QuolyTech</div>
               <div className="footer-location">unrented.quolytech.com</div>
-              <a href="mailto:hello@quolytech.com" className="footer-email">
-                hello@quolytech.com
+              <a href="mailto:quolytech@gmail.com" className="footer-email">
+                quolytech@gmail.com
               </a>
             </div>
 

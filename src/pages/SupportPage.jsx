@@ -53,8 +53,8 @@ export default function SupportPage() {
               </div>
               <div className="contact-info-block">
                 <span className="mono-label case-label">HUMAN SUPPORT</span>
-                <a href="mailto:hello@quolytech.com" className="contact-email">
-                  hello@quolytech.com
+                <a href="mailto:quolytech@gmail.com" className="contact-email">
+                  quolytech@gmail.com
                 </a>
               </div>
               <div className="contact-info-block">
