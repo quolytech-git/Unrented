@@ -72,11 +72,6 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/admin" className="footer-link">
-                      Admin CMS
-                    </Link>
-                  </li>
-                  <li>
                     <Link to="/unrented/login" className="footer-link">
                       Sign in
                     </Link>

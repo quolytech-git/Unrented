@@ -9,7 +9,7 @@ import './UnrentedAssistant.css'
 const SITE_TOUR_STEPS = [
   {
     id: 'welcome',
-    badge: 'STEP 01 / 04 — WELCOME',
+    badge: 'STEP 01 / 03 — WELCOME',
     title: 'Welcome to Unrented.',
     text: 'Tools you own, not rent. Let me show you how to drop monthly SaaS bills in 30 seconds.',
     route: '/unrented/',
@@ -18,7 +18,7 @@ const SITE_TOUR_STEPS = [
   },
   {
     id: 'catalog',
-    badge: 'STEP 02 / 04 — FREE TOOLS',
+    badge: 'STEP 02 / 03 — FREE TOOLS',
     title: 'Pick a paid app to replace.',
     text: 'Each card shows the SaaS app it replaces (HubSpot, Typeform, Zapier) and how much you save every month.',
     route: '/unrented/work',
@@ -27,20 +27,11 @@ const SITE_TOUR_STEPS = [
   },
   {
     id: 'setup',
-    badge: 'STEP 03 / 04 — SELF-HOST',
+    badge: 'STEP 03 / 03 — SELF-HOST',
     title: 'One-click setup commands.',
     text: 'Every tool page includes copy-paste Docker & Git steps plus required environment variables—zero guesswork.',
     route: '/unrented/work/quoly-crm-open-source',
     selector: '.setup-guide-card',
-    cta: 'OPEN ADMIN CMS',
-  },
-  {
-    id: 'admin',
-    badge: 'STEP 04 / 04 — ADMIN CMS',
-    title: 'Command your catalog.',
-    text: 'Use the Admin CMS Dashboard anytime to publish new tools, edit setup guides, or approve community repos.',
-    route: '/unrented/admin',
-    selector: '.admin-sidebar',
     cta: 'FINISH TOUR',
   },
 ]
@@ -49,7 +40,7 @@ const QUICK_PROMPTS = [
   'Which tool replaces HubSpot?',
   'How do I self-host?',
   'Show me Pricing',
-  'Open Admin CMS',
+  'Submit a repo',
 ]
 
 export default function UnrentedAssistant() {
@@ -194,12 +185,12 @@ export default function UnrentedAssistant() {
         actionLabel: `OPEN ${matchedTool.title.split(' ')[0].toUpperCase()} GUIDE ↗`,
         actionRoute: `/unrented/work/${matchedTool.slug}`,
       }
-    } else if (lower.includes('admin') || lower.includes('cms') || lower.includes('post')) {
+    } else if (lower.includes('submit') || lower.includes('publish') || lower.includes('post')) {
       reply = {
         role: 'bot',
-        text: 'You can add, edit, or delete tools and setup steps directly in the Admin CMS Dashboard.',
-        actionLabel: 'OPEN ADMIN CMS ↗',
-        actionRoute: '/unrented/admin',
+        text: 'Built an open-source tool? Submit the repo and its setup steps. Maintainers review it before it goes live.',
+        actionLabel: 'SUBMIT A REPO ↗',
+        actionRoute: '/unrented/submit',
       }
     } else if (lower.includes('pric') || lower.includes('cost') || lower.includes('free')) {
       reply = {

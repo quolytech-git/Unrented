@@ -119,13 +119,13 @@ export default function SubmitProjectPage() {
                   Your project is in the review queue.
                 </h2>
                 <p className="case-copy">
-                  <strong>{title}</strong> has been added to the Admin CMS
-                  Submissions queue ({pendingCount} pending). Maintainers
+                  <strong>{title}</strong> has been added to the
+                  submissions queue ({pendingCount} pending). Maintainers
                   verify the repo and setup steps before publishing it live.
                 </p>
                 <div className="work-filters">
-                  <ActionButton to="/unrented/admin" variant="orange">
-                    REVIEW IN ADMIN CMS
+                  <ActionButton to="/unrented/work" variant="orange">
+                    BROWSE TOOLS
                   </ActionButton>
                   <ActionButton
                     onClick={() => {
