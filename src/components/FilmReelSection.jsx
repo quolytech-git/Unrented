@@ -31,7 +31,7 @@ const REEL_SCENES = [
     id: '04',
     eyebrow: '04 / 04 — QUOLYTECH',
     headline: 'TOOLS YOU OWN, NOT RENT.',
-    sub: 'Free, open-source software living at quolytech.com/unrented/.',
+    sub: 'Free, open-source software living at unrented.quolytech.com.',
     image: unrentedCrmImg,
   },
 ]

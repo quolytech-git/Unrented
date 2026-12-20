@@ -18,7 +18,7 @@ export default function CaseStudyPage() {
   const [copiedIdx, setCopiedIdx] = useState(null)
 
   if (!ready) return null
-  if (!project || idx < 0) return <Link to="/unrented/work">Browse tools</Link>
+  if (!project || idx < 0) return <Link to="/work">Browse tools</Link>
   const handleUpvote = () => toggleUpvote(project.slug, !upvoted)
 
   const copyCommand = async (cmd, index) => {
@@ -38,7 +38,7 @@ export default function CaseStudyPage() {
               [ {project.client} — {project.approvalPct}% APPROVAL ·{' '}
               {(project.installs7d || 0).toLocaleString()} INSTALLS ]
             </span>
-            <Link to="/unrented/work" className="mono-label case-back-link">
+            <Link to="/work" className="mono-label case-back-link">
               ← ALL TOOLS
             </Link>
           </div>
@@ -192,7 +192,7 @@ export default function CaseStudyPage() {
               <h2 className="case-next-title">{nextProject.title}</h2>
             </div>
             <ActionButton
-              to={`/unrented/work/${nextProject.slug}`}
+              to={`/work/${nextProject.slug}`}
               variant="dark"
             >
               VIEW TOOL

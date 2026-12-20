@@ -12,7 +12,7 @@ const SITE_TOUR_STEPS = [
     badge: 'STEP 01 / 03 — WELCOME',
     title: 'Welcome to Unrented.',
     text: 'Tools you own, not rent. Let me show you how to drop monthly SaaS bills in 30 seconds.',
-    route: '/unrented/',
+    route: '/',
     selector: '.hero-card',
     cta: 'SHOW ME THE TOOLS',
   },
@@ -21,7 +21,7 @@ const SITE_TOUR_STEPS = [
     badge: 'STEP 02 / 03 — FREE TOOLS',
     title: 'Pick a paid app to replace.',
     text: 'Each card shows the SaaS app it replaces (HubSpot, Typeform, Zapier) and how much you save every month.',
-    route: '/unrented/work',
+    route: '/work',
     selector: '.work-archive-grid',
     cta: 'HOW DO I SET IT UP?',
   },
@@ -30,7 +30,7 @@ const SITE_TOUR_STEPS = [
     badge: 'STEP 03 / 03 — SELF-HOST',
     title: 'One-click setup commands.',
     text: 'Every tool page includes copy-paste Docker & Git steps plus required environment variables—zero guesswork.',
-    route: '/unrented/work/quoly-crm-open-source',
+    route: '/work/quoly-crm-open-source',
     selector: '.setup-guide-card',
     cta: 'FINISH TOUR',
   },
@@ -61,7 +61,7 @@ export default function UnrentedAssistant() {
   ])
 
   // Detect if user is currently on a tool detail/setup page
-  const toolSlugMatch = pathname.match(/^\/(?:unrented\/)?work\/([^/]+)$/)
+  const toolSlugMatch = pathname.match(/^\/work\/([^/]+)$/)
   const currentTool = toolSlugMatch
     ? tools.find((t) => t.slug === toolSlugMatch[1])
     : null
@@ -119,7 +119,7 @@ export default function UnrentedAssistant() {
     const example = tools.find(t => t.setupSteps?.length)
     setTourSteps(SITE_TOUR_STEPS.flatMap(step => {
       if (step.id !== 'setup') return [step]
-      return example ? [{ ...step, route: '/unrented/work/' + example.slug }] : []
+      return example ? [{ ...step, route: '/work/' + example.slug }] : []
     }))
     setTourIndex(0)
     const first = SITE_TOUR_STEPS[0]
@@ -166,7 +166,7 @@ export default function UnrentedAssistant() {
       role: 'bot',
       text: `We have ${tools.length} free open-source tools live right now. Tell me which paid app you want to drop (e.g. HubSpot, Typeform, Zapier, Mixpanel, Notion).`,
       actionLabel: 'BROWSE ALL TOOLS ↗',
-      actionRoute: '/unrented/work',
+      actionRoute: '/work',
     }
 
     const matchedTool = tools.find(
@@ -183,28 +183,28 @@ export default function UnrentedAssistant() {
         role: 'bot',
         text: `${matchedTool.title} ($${matchedTool.replacesPriceMo}/mo saved). Quick setup: "${firstCmd}"`,
         actionLabel: `OPEN ${matchedTool.title.split(' ')[0].toUpperCase()} GUIDE ↗`,
-        actionRoute: `/unrented/work/${matchedTool.slug}`,
+        actionRoute: `/work/${matchedTool.slug}`,
       }
     } else if (lower.includes('submit') || lower.includes('publish') || lower.includes('post')) {
       reply = {
         role: 'bot',
         text: 'Built an open-source tool? Submit the repo and its setup steps. Maintainers review it before it goes live.',
         actionLabel: 'SUBMIT A REPO ↗',
-        actionRoute: '/unrented/submit',
+        actionRoute: '/submit',
       }
     } else if (lower.includes('pric') || lower.includes('cost') || lower.includes('free')) {
       reply = {
         role: 'bot',
         text: 'All Unrented tools are $0/mo to self-host forever. Optional shared AI balance starts at $8/mo.',
         actionLabel: 'VIEW PRICING ↗',
-        actionRoute: '/unrented/pricing',
+        actionRoute: '/pricing',
       }
     } else if (lower.includes('host') || lower.includes('set up') || lower.includes('setup') || lower.includes('install')) {
       reply = {
         role: 'bot',
         text: 'Pick any tool, copy its git clone + docker compose command from the Setup Guide section, and run it on your own VPS or Docker host.',
         actionLabel: 'SEE EXAMPLE SETUP ↗',
-        actionRoute: tools.length ? '/unrented/work/' + tools[0].slug : '/unrented/work',
+        actionRoute: tools.length ? '/work/' + tools[0].slug : '/work',
       }
     }
 

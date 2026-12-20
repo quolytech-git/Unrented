@@ -97,7 +97,7 @@ export default function ServicesSection() {
 
             <div className="services-details__footer">
               <span className="mono-label services-price">{active.price}</span>
-              <ActionButton to="/unrented/services" variant="dark">
+              <ActionButton to="/services" variant="dark">
                 EXPLORE
               </ActionButton>
             </div>

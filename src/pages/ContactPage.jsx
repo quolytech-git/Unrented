@@ -80,7 +80,7 @@ export default function ContactPage() {
               <div className="contact-info-block">
                 <span className="mono-label case-label">HOME</span>
                 <p className="case-copy">
-                  quolytech.com/unrented/
+                  unrented.quolytech.com
                   <br />
                   Tools you own, not rent.
                 </p>

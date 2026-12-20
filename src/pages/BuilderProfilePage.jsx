@@ -22,7 +22,7 @@ export default function BuilderProfilePage() {
             <span className="eyebrow subpage-eyebrow">
               [ {builder?.verified ? 'VERIFIED BY UNRENTED' : 'UNVERIFIED'} · @{displayHandle.toUpperCase()} ]
             </span>
-            <Link to="/unrented/builders" className="mono-label case-back-link">
+            <Link to="/builders" className="mono-label case-back-link">
               ← ALL BUILDERS
             </Link>
           </div>
@@ -66,7 +66,7 @@ export default function BuilderProfilePage() {
                     {p.approvalPct}% APPROVAL
                   </span>
                 </div>
-                <Link to={`/unrented/work/${p.slug}`} className="filter-pill mono-label">
+                <Link to={`/work/${p.slug}`} className="filter-pill mono-label">
                   OPEN TOOL ↗
                 </Link>
               </div>

@@ -63,7 +63,7 @@ export default function AudienceSwitcherSection() {
               {tools.slice(0, 3).map((tool) => (
                 <Link
                   key={tool.slug}
-                  to={`/unrented/work/${tool.slug}`}
+                  to={`/work/${tool.slug}`}
                   className="audience-card"
                 >
                   <div className="audience-card__meta mono-label">
@@ -91,7 +91,7 @@ export default function AudienceSwitcherSection() {
               {builders.slice(0, 3).map((b) => (
                 <Link
                   key={b.handle}
-                  to={`/unrented/u/${b.handle}`}
+                  to={`/u/${b.handle}`}
                   className="audience-card"
                 >
                   <div className="audience-card__meta mono-label">
@@ -114,7 +114,7 @@ export default function AudienceSwitcherSection() {
 
         <div className="audience-cta-row">
           <ActionButton
-            to={mode === 'users' ? '/unrented/work' : '/unrented/submit'}
+            to={mode === 'users' ? '/work' : '/submit'}
             variant="dark"
           >
             {mode === 'users' ? 'BROWSE ALL FREE TOOLS' : 'APPLY TO PUBLISH A REPO'}

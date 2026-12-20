@@ -109,7 +109,7 @@ export default function AuthPage() {
                   browse free tools or publish a repo.
                 </p>
                 <div className="work-filters">
-                  <ActionButton to="/unrented/work" variant="dark">
+                  <ActionButton to="/work" variant="dark">
                     BROWSE TOOLS
                   </ActionButton>
                   <ActionButton

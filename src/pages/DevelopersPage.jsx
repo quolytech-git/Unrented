@@ -20,7 +20,7 @@ const TIERS = [
 
 export default function DevelopersPage() {
   const [copied, setCopied] = useState(false)
-  const curlSnippet = `curl https://quolytech.com/unrented/api/v1/chat/completions \\
+  const curlSnippet = `curl https://unrented.quolytech.com/api/v1/chat/completions \\
   -H "Authorization: Bearer qt_live_..." \\
   -H "Content-Type: application/json" \\
   -d '{"model":"unrented-balanced","messages":[{"role":"user","content":"Hello"}]}'`
@@ -52,7 +52,7 @@ export default function DevelopersPage() {
             >
               {copied ? 'COPIED CURL ✓' : 'COPY QUICKSTART CURL'}
             </button>
-            <ActionButton to="/unrented/submit" variant="dark">
+            <ActionButton to="/submit" variant="dark">
               PUBLISH A REPO
             </ActionButton>
           </div>

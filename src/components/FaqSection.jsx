@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
     num: '05',
     question: 'Where does Unrented live?',
     answer:
-      'Right here at quolytech.com/unrented/, sharing the same React app, CMS pipeline, sitemap.xml, and llms.txt.',
+      'Right here at unrented.quolytech.com, sharing the same React app, CMS pipeline, sitemap.xml, and llms.txt.',
   },
 ]
 
@@ -62,7 +62,7 @@ export default function FaqSection() {
               Plain answers on how Unrented works, what it replaces, and why
               you never have to rent these tools.
             </p>
-            <ActionButton to="/unrented/contact" variant="dark">
+            <ActionButton to="/contact" variant="dark">
               DROP A PAID APP
             </ActionButton>
           </motion.div>

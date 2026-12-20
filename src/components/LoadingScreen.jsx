@@ -43,7 +43,7 @@ export default function LoadingScreen() {
           <div className="loader-glow" />
 
           <div className="loader-top mono-label">
-            <span>[ QUOLYTECH.COM/UNRENTED/ ]</span>
+            <span>[ UNRENTED.QUOLYTECH.COM ]</span>
             <span>TOOLS YOU OWN, NOT RENT.</span>
           </div>
 

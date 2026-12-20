@@ -64,7 +64,7 @@ export default function RecognitionSection() {
             {rows.map((row, index) => (
               <Link
                 key={row.slug}
-                to={`/unrented/work/${row.slug}`}
+                to={`/work/${row.slug}`}
                 className="recognition-row"
                 onMouseEnter={() => setHoveredIndex(index)}
               >

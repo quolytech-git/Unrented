@@ -36,7 +36,7 @@ export default function FeaturedWork() {
               Free, open-source replacements for the SaaS apps charging you
               monthly rent. Clone once, host anywhere, own it forever.
             </p>
-            <ActionButton to="/unrented/work" variant="dark">
+            <ActionButton to="/work" variant="dark">
               SEE ALL TOOLS
             </ActionButton>
           </motion.div>
@@ -56,7 +56,7 @@ export default function FeaturedWork() {
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
-              <Link to={`/unrented/work/${project.slug}`} className="work-card__link">
+              <Link to={`/work/${project.slug}`} className="work-card__link">
                 <img
                   src={project.image}
                   alt={project.title}

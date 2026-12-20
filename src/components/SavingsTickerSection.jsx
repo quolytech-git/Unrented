@@ -37,7 +37,7 @@ export default function SavingsTickerSection() {
             </p>
           </div>
 
-          <ActionButton to="/unrented/pricing" variant="cream">
+          <ActionButton to="/pricing" variant="cream">
             CALCULATE YOUR SAVINGS
           </ActionButton>
         </div>
@@ -46,7 +46,7 @@ export default function SavingsTickerSection() {
           {pairs.map((pair) => (
             <Link
               key={pair.slug}
-              to={`/unrented/work/${pair.slug}`}
+              to={`/work/${pair.slug}`}
               className="savings-pair-pill"
             >
               <span className="savings-pair-pill__paid">{pair.paid}</span>

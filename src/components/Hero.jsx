@@ -121,7 +121,7 @@ export default function Hero() {
                 gives you free, open-source tools you self-host once and own
                 outright—zero seat taxes, zero lock-in.
               </p>
-              <ActionButton to="/unrented/work" variant="dark">
+              <ActionButton to="/work" variant="dark">
                 BROWSE FREE TOOLS
               </ActionButton>
             </motion.div>

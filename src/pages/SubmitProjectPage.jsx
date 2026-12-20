@@ -124,7 +124,7 @@ export default function SubmitProjectPage() {
                   verify the repo and setup steps before publishing it live.
                 </p>
                 <div className="work-filters">
-                  <ActionButton to="/unrented/work" variant="orange">
+                  <ActionButton to="/work" variant="orange">
                     BROWSE TOOLS
                   </ActionButton>
                   <ActionButton
@@ -373,7 +373,7 @@ export default function SubmitProjectPage() {
                   ))}
                 </div>
                 <Link
-                  to="/unrented/builders"
+                  to="/builders"
                   className="mono-label submit-rules-link"
                 >
                   VIEW BUILDER LADDER &amp; PAYOUTS ↗

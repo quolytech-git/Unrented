@@ -115,7 +115,7 @@ export default function WorkPage() {
                   }}
                 >
                   <Link
-                    to={`/unrented/work/${project.slug}`}
+                    to={`/work/${project.slug}`}
                     className="work-card__link"
                   >
                     <img

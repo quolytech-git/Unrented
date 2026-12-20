@@ -29,7 +29,7 @@ export default function BuildersPage() {
             shared AI usage inside your app.
           </p>
           <div style={{ marginTop: 28 }}>
-            <ActionButton to="/unrented/submit" variant="orange">
+            <ActionButton to="/submit" variant="orange">
               APPLY TO PUBLISH A REPO
             </ActionButton>
           </div>
@@ -65,7 +65,7 @@ export default function BuildersPage() {
             {builders.map((b) => (
               <Link
                 key={b.handle}
-                to={`/unrented/u/${b.handle}`}
+                to={`/u/${b.handle}`}
                 className="blog-card"
               >
                 <div>

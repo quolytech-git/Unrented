@@ -34,7 +34,7 @@ export default function CtaBanner() {
             <span className="accent-dot">SUBSCRIPTIONS.</span>
           </h2>
 
-          <ActionButton to="/unrented/contact" variant="dark">
+          <ActionButton to="/contact" variant="dark">
             DROP A PAID APP
           </ActionButton>
         </motion.div>

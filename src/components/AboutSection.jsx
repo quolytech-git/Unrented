@@ -23,7 +23,7 @@ export default function AboutSection() {
             </h2>
           </div>
           <span className="mono-label about-est">
-            QUOLYTECH.COM/UNRENTED/
+            UNRENTED.QUOLYTECH.COM
           </span>
         </div>
 

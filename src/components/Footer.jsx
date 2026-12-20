@@ -11,7 +11,7 @@ export default function Footer() {
           <div className="footer-top">
             <div className="footer-brand-info">
               <div className="footer-company">Unrented by QuolyTech</div>
-              <div className="footer-location">quolytech.com/unrented/</div>
+              <div className="footer-location">unrented.quolytech.com</div>
               <a href="mailto:hello@quolytech.com" className="footer-email">
                 hello@quolytech.com
               </a>
@@ -22,62 +22,62 @@ export default function Footer() {
                 <span className="mono-label footer-col__title">INDEX</span>
                 <ul className="footer-col__list">
                   <li>
-                    <Link to="/unrented/" className="footer-link">
+                    <Link to="/" className="footer-link">
                       Home
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/work" className="footer-link">
+                    <Link to="/work" className="footer-link">
                       Tools
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/services" className="footer-link">
+                    <Link to="/services" className="footer-link">
                       Services
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/studio" className="footer-link">
+                    <Link to="/studio" className="footer-link">
                       About
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/blogs" className="footer-link">
+                    <Link to="/blogs" className="footer-link">
                       Notes
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/pricing" className="footer-link">
+                    <Link to="/pricing" className="footer-link">
                       Pricing
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/builders" className="footer-link">
+                    <Link to="/builders" className="footer-link">
                       Builders
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/developers" className="footer-link">
+                    <Link to="/developers" className="footer-link">
                       Developers
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/support" className="footer-link">
+                    <Link to="/support" className="footer-link">
                       Support
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/submit" className="footer-link">
+                    <Link to="/submit" className="footer-link">
                       Submit a Repo
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/login" className="footer-link">
+                    <Link to="/login" className="footer-link">
                       Sign in
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/contact" className="footer-link">
+                    <Link to="/contact" className="footer-link">
                       Contact
                     </Link>
                   </li>
@@ -88,17 +88,17 @@ export default function Footer() {
                 <span className="mono-label footer-col__title">LEGAL</span>
                 <ul className="footer-col__list">
                   <li>
-                    <Link to="/unrented/legal#privacy" className="footer-link">
+                    <Link to="/legal#privacy" className="footer-link">
                       Privacy Policy
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/legal#terms" className="footer-link">
+                    <Link to="/legal#terms" className="footer-link">
                       Terms
                     </Link>
                   </li>
                   <li>
-                    <Link to="/unrented/support#billing" className="footer-link">
+                    <Link to="/support#billing" className="footer-link">
                       Cancel a plan
                     </Link>
                   </li>
@@ -151,7 +151,7 @@ export default function Footer() {
           <div className="footer-meta mono-label">
             <span>© 2026 QUOLYTECH — UNRENTED</span>
             <span>TOOLS YOU OWN, NOT RENT.</span>
-            <span className="footer-coords">QUOLYTECH.COM/UNRENTED/</span>
+            <span className="footer-coords">UNRENTED.QUOLYTECH.COM</span>
           </div>
         </div>
       </div>

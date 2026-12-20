@@ -112,7 +112,7 @@ export default function PricingPage() {
               ))}
             </div>
             <div>
-              <ActionButton to="/unrented/work" variant="dark">
+              <ActionButton to="/work" variant="dark">
                 BROWSE FREE TOOLS
               </ActionButton>
             </div>

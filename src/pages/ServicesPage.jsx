@@ -41,7 +41,7 @@ export default function ServicesPage() {
                     {service.price}
                   </span>
                 </div>
-                <ActionButton to="/unrented/contact" variant="dark">
+                <ActionButton to="/contact" variant="dark">
                   GET STARTED
                 </ActionButton>
               </div>

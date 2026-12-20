@@ -65,7 +65,7 @@ export default function StudioIntro() {
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             >
-              <ActionButton to="/unrented/contact" variant="orange">
+              <ActionButton to="/contact" variant="orange">
                 DROP A PAID APP
               </ActionButton>
             </motion.div>

@@ -5,10 +5,10 @@ import { StarburstIcon } from './Navbar'
 import './RouteTransition.css'
 
 function getRouteLabel(pathname) {
-  if (pathname === '/' || pathname === '/unrented' || pathname === '/unrented/') {
+  if (pathname === '/') {
     return 'HOME'
   }
-  const clean = pathname.replace(/^\/unrented\/?/, '').replace(/^\//, '')
+  const clean = pathname.replace(/^\//, '')
   const segment = clean.split('/')[0] || 'HOME'
   return segment.toUpperCase()
 }

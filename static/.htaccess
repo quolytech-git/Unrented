@@ -1,7 +1,7 @@
 DirectoryIndex index.html
 RewriteEngine On
-RewriteRule ^(sitemap\.xml|llms\.txt)$ feeds.php?format=$1 [L]
-RewriteRule ^(database|catalog|github|google|submissions|inbox)\.php$ - [F,NC]
+# The API builds these from the live catalog.
+RewriteRule ^(sitemap\.xml|llms\.txt)$ https://unrented-api.quolytech.com/$1 [R=302,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ index.html [L]
