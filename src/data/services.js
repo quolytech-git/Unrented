@@ -2,49 +2,49 @@ export const SERVICES = [
   {
     id: 'self-hosted',
     title: 'Free Open-Source',
-    badge: '01 — FREE FOREVER',
+    badge: '01 — COMING SOON',
     description:
-      'Grab the repo, spin up Docker, and drop a paid SaaS app today. Zero seat fees, zero subscriptions, zero catch.',
-    tags: ['MIT LICENSE', 'DOCKER', 'ZERO LOCK-IN', 'FREE FOREVER'],
+      'Open-source tools you run on your own server, with no seat fees and no subscription. The first ones are coming soon.',
+    tags: ['OPEN SOURCE', 'SELF-HOSTED', 'NO LOCK-IN', 'COMING SOON'],
     price: '$0 / FOREVER',
-    timeline: 'DEPLOY IN 10 MINS',
+    timeline: 'COMING SOON',
     image:
-      'https://framerusercontent.com/images/9f01floGXlUaoAMH13xgrx94Zk.png?width=810&height=1200',
+      '/images/self-hosted.svg',
   },
   {
     id: 'setup',
     title: 'Done-For-You Setup',
-    badge: '02 — ONE-TIME SETUP',
+    badge: '02 — COMING SOON',
     description:
-      'Don’t want to touch servers? We install and lock down your Unrented stack on your own cloud, then hand you the keys.',
+      'Don’t want to touch servers? Once our tools are released, we can install them on your own cloud and hand you the keys.',
     tags: ['YOUR CLOUD', 'SSL & BACKUPS', 'SSO', 'FULL HANDOVER'],
     price: 'ONE-TIME FEE',
-    timeline: '1 — 2 WEEKS',
+    timeline: 'COMING SOON',
     image:
-      'https://framerusercontent.com/images/rL8ynNHB8Gky168aERB2dw6vDw.png?width=904&height=1200',
+      '/images/setup.svg',
   },
   {
     id: 'migration',
     title: 'Drop a Paid App',
-    badge: '03 — CLEAN EXIT',
+    badge: '03 — COMING SOON',
     description:
-      'We pull your contacts, forms, and history out of rented SaaS tools and move everything cleanly into databases you own.',
-    tags: ['DATA EXPORT', 'SCHEMA MAP', 'ZERO DOWNTIME', 'CLEANUP'],
+      'Once our tools are released, we can move your contacts, forms, and history out of rented SaaS tools and into databases you own.',
+    tags: ['DATA EXPORT', 'SCHEMA MAP', 'PLANNED SWITCH', 'CLEANUP'],
     price: 'FIXED SCOPE',
-    timeline: '2 — 3 WEEKS',
+    timeline: 'COMING SOON',
     image:
-      'https://framerusercontent.com/images/D72AieMUE2d0OQ15rl4YleGb9E.jpg?width=1600&height=1205',
+      '/images/migration.svg',
   },
   {
     id: 'custom',
     title: 'Custom Builds',
     badge: '04 — YOUR CODE',
     description:
-      'Need a specific workflow or integration? We build it directly on top of Unrented and hand over 100% of the source.',
+      'Need a specific workflow or integration? We build it for you and hand over the full source code.',
     tags: ['REACT', 'NODE / API', 'WEBHOOKS', 'YOU OWN THE CODE'],
     price: 'CUSTOM QUOTE',
-    timeline: '2 — 4 WEEKS',
+    timeline: 'AGREED PER PROJECT',
     image:
-      'https://framerusercontent.com/images/YzHMRPeTPF888EdRDBsmrm5WfI.png?width=600&height=1200',
+      '/images/custom.svg',
   },
 ]

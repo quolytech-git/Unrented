@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { StarburstIcon } from './Navbar'
 import './AboutSection.css'
 
 const STATS = [
   { value: '100', suffix: '%', label: 'OPEN-SOURCE CODE' },
   { value: '0', suffix: '$', label: 'MONTHLY SEAT TAX' },
-  { value: '5', suffix: '+', label: 'PAID APPS REPLACED' },
+  { value: '5', suffix: '', label: 'TOOLS PLANNED' },
 ]
 
 export default function AboutSection() {
@@ -69,7 +70,7 @@ export default function AboutSection() {
               role="button"
               tabIndex={0}
               aria-pressed={flipped}
-              aria-label="Flip founder card to read note"
+              aria-label="Flip card to read our note"
             >
               <motion.div
                 className="polaroid-inner"
@@ -79,12 +80,7 @@ export default function AboutSection() {
                 {/* Front */}
                 <div className="polaroid-face polaroid-front">
                   <div className="polaroid-photo-wrap">
-                    <img
-                      src="https://framerusercontent.com/images/kRNPBVSC0t5bEu7xwcPgNBTjnc.png?width=937&height=1678"
-                      alt="Léa Marchetti — Founder & Creative Director"
-                      className="polaroid-photo"
-                      loading="lazy"
-                    />
+                    <StarburstIcon size={120} />
                   </div>
                   <div className="polaroid-caption">QuolyTech Open Source</div>
                 </div>
@@ -97,8 +93,8 @@ export default function AboutSection() {
                   <p className="polaroid-back__note">
                     Tools you own, not rent. Other companies charge a monthly
                     fee for every single app your team uses. Unrented is where
-                    QuolyTech puts free, open-source replacements you can run on
-                    your own server and keep forever.
+                    QuolyTech is building free, open-source replacements you can
+                    run on your own server and keep forever.
                   </p>
                   <span className="polaroid-back__sig">— QuolyTech Team</span>
                 </div>
@@ -106,7 +102,7 @@ export default function AboutSection() {
             </div>
 
             <span className="mono-label about-flip-hint">
-              [ {flipped ? 'CLICK TO FLIP BACK' : 'CLICK ON THE IMAGE'} ]
+              [ {flipped ? 'CLICK TO FLIP BACK' : 'CLICK ON THE CARD'} ]
             </span>
           </motion.div>
 
@@ -123,13 +119,13 @@ export default function AboutSection() {
               <div className="about-availability">
                 <span className="about-availability__dot" aria-hidden="true" />
                 <span className="mono-label">
-                  MIT LICENSED — FREE FOREVER
+                  COMING SOON
                 </span>
               </div>
               <p className="about-bio__copy">
-                Unrented holds QuolyTech&apos;s free, open-source tools. Clone
-                the repo, spin it up on your own server, and stop paying monthly
-                rent for software your team should already own.
+                Unrented will hold QuolyTech&apos;s free, open-source tools:
+                software you run on your own server, without paying monthly rent
+                for something your team should already own.
               </p>
             </div>
 

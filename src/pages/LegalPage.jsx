@@ -116,9 +116,9 @@ export default function LegalPage() {
                 them. Their own privacy policies apply.
               </li>
               <li>
-                <strong>Google Fonts, Framer and Unsplash</strong> deliver fonts
-                and images. Your browser contacts them directly when pages load,
-                so they receive your IP address and browser details. Legal
+                <strong>Google Fonts</strong> delivers our fonts. Your browser
+                contacts it directly when pages load, so Google receives your IP
+                address and browser details. Legal
                 basis: our legitimate interest in presenting the website.
               </li>
               <li>
