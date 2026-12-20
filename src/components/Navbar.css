@@ -107,6 +107,36 @@
   gap: 12px;
 }
 
+.navbar-cta-desktop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-login {
+  padding: 13px 16px;
+  border: 1px solid rgba(244, 239, 232, 0.28);
+  border-radius: var(--radius-btn);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--bg-cream);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-login:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.navbar-mobile-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .navbar-toggle {
   display: none;
   width: 44px;

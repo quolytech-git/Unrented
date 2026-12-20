@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import ActionButton from './ActionButton'
+import { useTools } from '../context/ToolsContext'
 import './Navbar.css'
 
 const NAV_ITEMS = [
@@ -38,6 +39,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
+  const { user } = useTools()
+  const account = user ? { to: '/account', label: 'MY ACCOUNT' } : { to: '/login', label: 'LOG IN' }
 
   useEffect(() => {
     setMobileOpen(false)
@@ -85,9 +88,12 @@ export default function Navbar() {
 
         <div className="navbar-actions">
           <div className="navbar-cta-desktop">
-            <ActionButton to="/contact" variant="cream">
-              GET STARTED
-            </ActionButton>
+            <Link to={account.to} className="navbar-login">{account.label}</Link>
+            {!user && (
+              <ActionButton to="/signup" variant="cream">
+                GET STARTED
+              </ActionButton>
+            )}
           </div>
           <button
             type="button"
@@ -126,9 +132,12 @@ export default function Navbar() {
               ))}
             </ul>
             <div className="navbar-mobile-cta">
-              <ActionButton to="/contact" variant="cream">
-                GET STARTED
-              </ActionButton>
+              <Link to={account.to} className="navbar-login">{account.label}</Link>
+              {!user && (
+                <ActionButton to="/signup" variant="cream">
+                  GET STARTED
+                </ActionButton>
+              )}
             </div>
           </motion.div>
         )}
