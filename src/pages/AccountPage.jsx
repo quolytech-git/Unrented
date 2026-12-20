@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { api, submit } from '../api'
+import { isReleased, toolName } from '../tools'
 import ActionButton from '../components/ActionButton'
 import { useTools } from '../context/ToolsContext'
 import './Pages.css'
@@ -94,8 +95,8 @@ export default function AccountPage() {
               {upvoted.map(tool => (
                 <li key={tool.slug}>
                   <div>
-                    <Link to={`/work/${tool.slug}`}>{tool.title}</Link>
-                    <span>Replaces {tool.replacesApp}</span>
+                    <Link to={`/work/${tool.slug}`}>{toolName(tool)}</Link>
+                    <span>{isReleased(tool) ? 'Replaces' : 'Coming soon · Alternative to'} {tool.replacesApp}</span>
                   </div>
                 </li>
               ))}

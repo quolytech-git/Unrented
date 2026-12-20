@@ -1,9 +1,8 @@
 import { useParams, Link } from 'react-router-dom'
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
-
-const MILESTONES = ['First app', '10', '100', '1K', '2.5K', '10K', '100K']
 
 export default function BuilderProfilePage() {
   const { handle } = useParams()
@@ -12,7 +11,6 @@ export default function BuilderProfilePage() {
 
   const builder = builders.find(b => b.handle.toLowerCase() === displayHandle.toLowerCase())
   const tools = catalog.filter(t => (t.builder || 'quolytech').toLowerCase() === displayHandle.toLowerCase())
-  const weekly = builder?.weeklyUsers || 0
 
   return (
     <main className="subpage">
@@ -31,39 +29,25 @@ export default function BuilderProfilePage() {
             <span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            {weekly.toLocaleString()} weekly users across {tools.length} open-source tools.
+            {tools.length} open-source {tools.length === 1 ? 'tool' : 'tools'} on Unrented.
           </p>
-
-          <div className="work-filters" aria-label="Builder milestones">
-            {MILESTONES.map((m, idx) => (
-              <span
-                key={m}
-                className={`filter-pill mono-label ${
-                  (idx === 0 ? tools.length > 0 : weekly >= [0, 10, 100, 1000, 2500, 10000, 100000][idx]) ? 'filter-pill--active' : ''
-                }`}
-              >
-                {m}
-              </span>
-            ))}
-          </div>
         </div>
       </section>
 
       <section className="subpage-section">
         <div className="container">
-          <span className="mono-label case-label">[ PUBLISHED OPEN TOOLS ]</span>
+          <span className="mono-label case-label">[ TOOLS ]</span>
           <div className="services-matrix">
             {tools.map((p) => (
               <div key={p.slug} className="service-matrix-row">
                 <div>
                   <span className="mono-label case-label">{p.category}</span>
-                  <h2 className="service-matrix-title">{p.title}</h2>
+                  <h2 className="service-matrix-title">{isReleased(p) ? p.title : toolName(p)}</h2>
                 </div>
                 <p className="case-copy">{p.summary}</p>
                 <div className="service-matrix-meta">
-                  <span className="mono-label">{p.installs7d.toLocaleString()} INSTALLS</span>
                   <span className="mono-label service-matrix-price">
-                    {p.approvalPct}% APPROVAL
+                    {isReleased(p) ? `${p.upvotes} UPVOTES` : 'COMING SOON'}
                   </span>
                 </div>
                 <Link to={`/work/${p.slug}`} className="filter-pill mono-label">

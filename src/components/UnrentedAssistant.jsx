@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import { StarburstIcon } from './Navbar'
 import './UnrentedAssistant.css'
 
@@ -11,25 +12,25 @@ const SITE_TOUR_STEPS = [
     id: 'welcome',
     badge: 'STEP 01 / 03 — WELCOME',
     title: 'Welcome to Unrented.',
-    text: 'Tools you own, not rent. Let me show you how to drop monthly SaaS bills in 30 seconds.',
+    text: 'Tools you own, not rent. Let me show you what we are building.',
     route: '/',
     selector: '.hero-card',
     cta: 'SHOW ME THE TOOLS',
   },
   {
     id: 'catalog',
-    badge: 'STEP 02 / 03 — FREE TOOLS',
-    title: 'Pick a paid app to replace.',
-    text: 'Each card shows the SaaS app it replaces (HubSpot, Typeform, Zapier) and how much you save every month.',
+    badge: 'STEP 02 / 03 — TOOLS',
+    title: 'See what is coming.',
+    text: 'Each card shows a tool and the paid app it is an alternative to. Our own tools are coming soon.',
     route: '/work',
     selector: '.work-archive-grid',
-    cta: 'HOW DO I SET IT UP?',
+    cta: 'NEXT',
   },
   {
     id: 'setup',
     badge: 'STEP 03 / 03 — SELF-HOST',
-    title: 'One-click setup commands.',
-    text: 'Every tool page includes copy-paste Docker & Git steps plus required environment variables—zero guesswork.',
+    title: 'Copy the setup commands.',
+    text: 'Each released tool has setup steps you can copy, plus the settings it needs.',
     route: '/work/quoly-crm-open-source',
     selector: '.setup-guide-card',
     cta: 'FINISH TOUR',
@@ -56,7 +57,7 @@ export default function UnrentedAssistant() {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: 'Hey! I’m your Unrented Guide. Ask me which free tool replaces a paid app, how to self-host, or start the FIFA-style guided tour.',
+      text: 'Hey! I’m your Unrented Guide. Ask me about a planned tool, pricing or submitting a project, or start the guided tour.',
     },
   ])
 
@@ -104,7 +105,7 @@ export default function UnrentedAssistant() {
     setPanelOpen(false)
     setCopiedCmd(false)
 
-    if (currentTool?.setupSteps?.length || currentTool?.envVars?.length) {
+    if (currentTool && isReleased(currentTool) && (currentTool.setupSteps?.length || currentTool.envVars?.length)) {
       const steps = buildToolTour(currentTool)
       setTourSteps(steps)
       setTourIndex(0)
@@ -116,7 +117,7 @@ export default function UnrentedAssistant() {
       return
     }
 
-    const example = tools.find(t => t.setupSteps?.length)
+    const example = tools.find(t => isReleased(t) && t.setupSteps?.length)
     setTourSteps(SITE_TOUR_STEPS.flatMap(step => {
       if (step.id !== 'setup') return [step]
       return example ? [{ ...step, route: '/work/' + example.slug }] : []
@@ -161,10 +162,11 @@ export default function UnrentedAssistant() {
     const q = rawQuery.trim()
     if (!q) return
     const lower = q.toLowerCase()
+    const released = tools.filter(isReleased).length
 
     let reply = {
       role: 'bot',
-      text: `We have ${tools.length} free open-source tools live right now. Tell me which paid app you want to drop (e.g. HubSpot, Typeform, Zapier, Mixpanel, Notion).`,
+      text: `We list ${tools.length} open-source tools, ${released} of them released. Tell me which paid app you want to replace.`,
       actionLabel: 'BROWSE ALL TOOLS ↗',
       actionRoute: '/work',
     }
@@ -177,7 +179,14 @@ export default function UnrentedAssistant() {
         lower.includes(t.title.toLowerCase().split(' ')[0])
     )
 
-    if (matchedTool) {
+    if (matchedTool && !isReleased(matchedTool)) {
+      reply = {
+        role: 'bot',
+        text: `${toolName(matchedTool)} is our planned alternative to ${matchedTool.replacesApp}. It is coming soon, so you can't download it yet.`,
+        actionLabel: 'SEE THE PLAN ↗',
+        actionRoute: `/work/${matchedTool.slug}`,
+      }
+    } else if (matchedTool) {
       const firstCmd = matchedTool.setupSteps?.[0]?.command || 'docker compose up -d'
       reply = {
         role: 'bot',
@@ -195,16 +204,18 @@ export default function UnrentedAssistant() {
     } else if (lower.includes('pric') || lower.includes('cost') || lower.includes('free')) {
       reply = {
         role: 'bot',
-        text: 'All Unrented tools are $0/mo to self-host forever. A shared AI balance from $8/mo is coming soon.',
+        text: 'Our tools will be free to host yourself. An optional shared AI balance is coming soon too. Nothing is on sale yet.',
         actionLabel: 'VIEW PRICING ↗',
         actionRoute: '/pricing',
       }
     } else if (lower.includes('host') || lower.includes('set up') || lower.includes('setup') || lower.includes('install')) {
       reply = {
         role: 'bot',
-        text: 'Pick any tool, copy its git clone + docker compose command from the Setup Guide section, and run it on your own VPS or Docker host.',
-        actionLabel: 'SEE EXAMPLE SETUP ↗',
-        actionRoute: tools.length ? '/work/' + tools[0].slug : '/work',
+        text: released
+          ? 'Open a released tool, copy the commands from its setup guide, and run them on your own server.'
+          : 'Our tools are coming soon. Each one will have a setup guide with commands to copy once it is released.',
+        actionLabel: 'SEE THE TOOLS ↗',
+        actionRoute: '/work',
       }
     }
 
@@ -227,7 +238,7 @@ export default function UnrentedAssistant() {
           <StarburstIcon size={16} />
         </span>
         <span className="mono-label">
-          {currentTool ? 'GUIDE THIS SETUP' : 'ASSIST / GUIDE'}
+          {currentTool && isReleased(currentTool) ? 'GUIDE THIS SETUP' : 'ASSIST / GUIDE'}
         </span>
       </button>
 
@@ -256,7 +267,7 @@ export default function UnrentedAssistant() {
                   onClick={startTour}
                   className="assist-tour-btn mono-label"
                 >
-                  {currentTool ? '▶ SETUP TOUR' : '▶ INTRO TOUR'}
+                  {currentTool && isReleased(currentTool) ? '▶ SETUP TOUR' : '▶ INTRO TOUR'}
                 </button>
                 <button
                   type="button"

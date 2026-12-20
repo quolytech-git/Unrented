@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import ActionButton from '../components/ActionButton'
 import CtaBanner from '../components/CtaBanner'
 import './Pages.css'
@@ -27,6 +28,7 @@ export default function CaseStudyPage() {
     setTimeout(() => setCopiedIdx(null), 1800)
   }
 
+  const released = isReleased(project)
   const steps = project.setupSteps || []
 
   return (
@@ -35,15 +37,14 @@ export default function CaseStudyPage() {
         <div className="container">
           <div className="case-meta-top">
             <span className="eyebrow subpage-eyebrow">
-              [ {project.client} — {project.approvalPct}% APPROVAL ·{' '}
-              {(project.installs7d || 0).toLocaleString()} INSTALLS ]
+              [ {released ? project.client : 'COMING SOON'} ]
             </span>
             <Link to="/work" className="mono-label case-back-link">
               ← ALL TOOLS
             </Link>
           </div>
           <h1 className="display-subsection case-title">
-            {project.title}
+            {released ? project.title : toolName(project)}
             <span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">{project.summary}</p>
@@ -83,7 +84,23 @@ export default function CaseStudyPage() {
             <img src={project.image} alt={project.title} />
           </motion.div>
 
-          <div className="case-details-grid">
+          {!released && (
+            <div className="contact-form" style={{ marginBottom: 48 }}>
+              <h2 className="case-next-title">Coming soon.</h2>
+              <p className="case-copy">
+                {toolName(project)} is our planned alternative to {project.replacesApp}.
+                You can&apos;t download it yet, and details may change before it is
+                released. Upvote it to tell us you want it.
+              </p>
+              <div className="case-deliverables">
+                {(project.deliverables || []).map((item) => (
+                  <span key={item} className="filter-pill mono-label">PLANNED: {item}</span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {released && <><div className="case-details-grid">
             <div className="case-detail-block">
               <span className="mono-label case-label">COMPARED WITH</span>
               <p className="case-copy" style={{ marginBottom: 16 }}>
@@ -184,12 +201,12 @@ export default function CaseStudyPage() {
                 </div>
               </div>
             )}
-          </div>
+          </div></>}
 
           <div className="case-next-bar">
             <div>
-              <span className="mono-label case-label">NEXT FREE TOOL</span>
-              <h2 className="case-next-title">{nextProject.title}</h2>
+              <span className="mono-label case-label">NEXT TOOL</span>
+              <h2 className="case-next-title">{isReleased(nextProject) ? nextProject.title : toolName(nextProject)}</h2>
             </div>
             <ActionButton
               to={`/work/${nextProject.slug}`}

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import ActionButton from '../components/ActionButton'
+import { isReleased } from '../tools'
 import CtaBanner from '../components/CtaBanner'
 import { useTools } from '../context/ToolsContext'
 import './Pages.css'
@@ -9,9 +10,9 @@ const PLANS = [
   {
     name: 'Self-Hosted',
     price: '$0 / MO',
-    badge: '01 — FREE FOREVER',
-    desc: 'Clone any Unrented MIT repo, boot Docker on your own server, and add unlimited teammates.',
-    features: ['ALL 5+ OPEN TOOLS', 'UNLIMITED SEATS', 'FULL SOURCE CODE'],
+    badge: '01 — FREE',
+    desc: 'Coming soon. Run any Unrented tool on your own server, with unlimited teammates.',
+    features: ['ALL OPEN TOOLS', 'UNLIMITED SEATS', 'FULL SOURCE CODE'],
   },
   {
     name: 'Shared Balance',
@@ -30,7 +31,8 @@ const PLANS = [
 ]
 
 export default function PricingPage() {
-  const { tools } = useTools()
+  const { tools: catalog } = useTools()
+  const tools = catalog.filter(isReleased)
   const [seats, setSeats] = useState(5)
   const saasCost = tools.reduce((acc, p) => acc + (p.replacesPriceMo || 0), 0) * Math.max(1, Math.round(seats / 3))
 
@@ -38,14 +40,13 @@ export default function PricingPage() {
     <main className="subpage">
       <section className="subpage-hero">
         <div className="container">
-          <span className="eyebrow subpage-eyebrow">[ PRICING &amp; SAVINGS ]</span>
+          <span className="eyebrow subpage-eyebrow">[ PRICING ]</span>
           <h1 className="display-section">
             Pricing<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            The apps are free. Host them yourself for $0, or soon, run AI
-            across every tool on one shared balance—instead of paying $22.99/mo
-            per app.
+            Our tools will be free to host yourself. An optional shared balance
+            will let you run AI across all of them.
           </p>
         </div>
       </section>
@@ -53,8 +54,8 @@ export default function PricingPage() {
       <section className="subpage-section">
         <div className="container">
           <p className="case-copy" style={{ marginBottom: 24 }}>
-            The paid AI plans aren&apos;t set up yet. They&apos;re coming soon, and you
-            can&apos;t buy one today. Hosting the tools yourself is free right now.
+            None of this is available yet. Our tools and the paid AI plans are
+            coming soon, and you can&apos;t buy anything today. Prices may change.
           </p>
           <div className="blogs-grid" style={{ marginBottom: 48 }}>
             {PLANS.map((plan) => (
@@ -87,7 +88,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="contact-form">
+          {tools.length > 0 && <div className="contact-form">
             <span className="mono-label case-label">
               [ WHAT A MONTH OF RENTED SAAS COSTS ]
             </span>
@@ -97,9 +98,7 @@ export default function PricingPage() {
               owning your stack.
             </h2>
             <p className="case-copy">
-              Median rented app costs $22.99/mo per seat. Unrented replaces
-              HubSpot, Typeform, Mixpanel, Zapier, and Notion with $0
-              self-hosted open-source tools.
+              An estimate from the prices listed for each released tool.
             </p>
             <div className="form-pills">
               {[1, 5, 10, 25, 50].map((n) => (
@@ -120,7 +119,7 @@ export default function PricingPage() {
                 BROWSE FREE TOOLS
               </ActionButton>
             </div>
-          </div>
+          </div>}
         </div>
       </section>
 

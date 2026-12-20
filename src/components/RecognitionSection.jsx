@@ -1,4 +1,5 @@
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -9,10 +10,10 @@ export default function RecognitionSection() {
   const { tools } = useTools()
   const rows = tools.map(tool => ({
     ...tool,
-    project: tool.title.split(' replaces ')[0],
-    recognition: 'Replaces ' + tool.replacesApp,
+    project: toolName(tool),
+    recognition: tool.replacesApp,
     category: tool.category.split(',')[0],
-    year: 'FREE',
+    year: isReleased(tool) ? 'FREE' : 'COMING SOON',
   }))
   const [hoveredIndex, setHoveredIndex] = useState(null)
   const [pointer, setPointer] = useState({ x: 0, y: 0 })
@@ -36,10 +37,10 @@ export default function RecognitionSection() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow recognition-eyebrow">
-              [ WHAT IT REPLACES ]
+              [ WHAT WE&apos;RE BUILDING ]
             </span>
             <h2 className="display-subsection">
-              Swap paid apps<span className="accent-dot">.</span>
+              Planned tools<span className="accent-dot">.</span>
             </h2>
           </motion.div>
 
@@ -55,9 +56,9 @@ export default function RecognitionSection() {
         >
           <div className="recognition-head mono-label">
             <span>TOOL</span>
-            <span>REPLACES</span>
+            <span>ALTERNATIVE TO</span>
             <span>CATEGORY</span>
-            <span className="recognition-year-col">PRICE</span>
+            <span className="recognition-year-col">STATUS</span>
           </div>
 
           <div className="recognition-rows">

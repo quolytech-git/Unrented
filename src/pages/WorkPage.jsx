@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import CtaBanner from '../components/CtaBanner'
 import unrentedCrmImg from '../assets/unrented-crm.jpg'
 import './Pages.css'
@@ -37,14 +38,14 @@ export default function WorkPage() {
       <section className="subpage-hero">
         <div className="container">
           <span className="eyebrow subpage-eyebrow">
-            [ FREE ALTERNATIVES — 2025/26 ]
+            [ FREE ALTERNATIVES ]
           </span>
           <h1 className="display-section">
             Tools<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Tools you own, not rent. Free, open-source replacements for the
-            monthly SaaS apps charging your team per seat.
+            Free, open-source alternatives to apps you rent every month. Tools
+            marked coming soon can&apos;t be downloaded yet.
           </p>
 
           <div className="work-filters" role="group" aria-label="Filter tools">
@@ -133,15 +134,16 @@ export default function WorkPage() {
                         {project.category} · {project.aiMode}
                       </span>
                       <span className="work-pill work-pill--cream">
-                        SAVE ${project.replacesPriceMo}/MO
+                        {isReleased(project) ? `SAVE $${project.replacesPriceMo}/MO` : 'COMING SOON'}
                       </span>
                     </div>
                     <div className="work-card__bottom">
                       <span className="mono-label work-card__client">
-                        {project.approvalPct}% APPROVAL ·{' '}
-                        {project.installs7d.toLocaleString()} INSTALLS
+                        {isReleased(project)
+                          ? `${project.upvotes} UPVOTES`
+                          : `ALTERNATIVE TO ${project.replacesApp}`}
                       </span>
-                      <h2 className="work-card__title">{project.title}</h2>
+                      <h2 className="work-card__title">{isReleased(project) ? project.title : toolName(project)}</h2>
                     </div>
                   </Link>
                 </motion.article>

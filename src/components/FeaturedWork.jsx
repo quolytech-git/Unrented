@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import ActionButton from './ActionButton'
 import { useTools } from '../context/ToolsContext'
+import { isReleased, toolName } from '../tools'
 import unrentedCrmImg from '../assets/unrented-crm.jpg'
 import './FeaturedWork.css'
 
@@ -18,7 +19,7 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="eyebrow featured-work__eyebrow">
-              [ FREE ALTERNATIVES — 2025/26 ]
+              [ FREE ALTERNATIVES — COMING SOON ]
             </span>
             <h2 className="display-section">
               Drop paid apps<span className="accent-dot">.</span>
@@ -33,8 +34,8 @@ export default function FeaturedWork() {
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <p className="featured-work__sub">
-              Free, open-source replacements for the SaaS apps charging you
-              monthly rent. Clone once, host anywhere, own it forever.
+              We&apos;re building free, open-source alternatives to the apps you
+              rent every month. These are the first five.
             </p>
             <ActionButton to="/work" variant="dark">
               SEE ALL TOOLS
@@ -74,15 +75,15 @@ export default function FeaturedWork() {
                     {project.category}
                   </span>
                   <span className="work-pill work-pill--cream">
-                    {project.year}
+                    {isReleased(project) ? project.year : 'COMING SOON'}
                   </span>
                 </div>
 
                 <div className="work-card__bottom">
                   <span className="mono-label work-card__client">
-                    {project.client}
+                    {isReleased(project) ? project.client : `ALTERNATIVE TO ${project.replacesApp}`}
                   </span>
-                  <h3 className="work-card__title">{project.title}</h3>
+                  <h3 className="work-card__title">{isReleased(project) ? project.title : toolName(project)}</h3>
                 </div>
               </Link>
             </motion.article>
