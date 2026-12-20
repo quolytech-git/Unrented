@@ -33,8 +33,8 @@ export default function SupportPage() {
             Support<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            Report a bug in any Unrented tool, request a refund, or manage your
-            shared balance—with zero support hoops.
+            Report a bug in any Unrented tool or ask for help—with zero support
+            hoops.
           </p>
         </div>
       </section>
@@ -46,9 +46,8 @@ export default function SupportPage() {
               <div id="billing" className="contact-info-block">
                 <span className="mono-label case-label">CANCEL A PLAN</span>
                 <p className="case-copy">
-                  Open your billing portal and press Cancel plan. Your balance
-                  stays active until the end of the paid month, and trials end
-                  with zero charge.
+                  Paid plans aren&apos;t available yet, so there is nothing to
+                  cancel or refund. They&apos;re coming soon.
                 </p>
               </div>
               <div className="contact-info-block">

@@ -17,14 +17,14 @@ const PLANS = [
     name: 'Shared Balance',
     price: '$8 / MO',
     badge: '02 — OPTIONAL AI',
-    desc: 'One $8 balance works across every AI-enabled Unrented tool. No API keys or vendor accounts needed.',
+    desc: 'Coming soon. One $8 balance works across every AI-enabled Unrented tool. No API keys or vendor accounts needed.',
     features: ['~800 BALANCED USES', '50/50 DEV SPLIT', 'CANCEL ANYTIME'],
   },
   {
     name: 'Pro Balance',
     price: '$20 / MO',
     badge: '03 — HEAVY TEAMS',
-    desc: 'For teams running daily workflows, summaries, and automation jobs across all tools.',
+    desc: 'Coming soon. For teams running daily workflows, summaries, and automation jobs across all tools.',
     features: ['~2,000 BALANCED USES', 'PRIORITY JOBS', 'NO SEAT TAX'],
   },
 ]
@@ -43,7 +43,7 @@ export default function PricingPage() {
             Pricing<span className="accent-dot">.</span>
           </h1>
           <p className="subpage-lead">
-            The apps are free. Host them yourself for $0, or optionally run AI
+            The apps are free. Host them yourself for $0, or soon, run AI
             across every tool on one shared balance—instead of paying $22.99/mo
             per app.
           </p>
@@ -52,6 +52,10 @@ export default function PricingPage() {
 
       <section className="subpage-section">
         <div className="container">
+          <p className="case-copy" style={{ marginBottom: 24 }}>
+            The paid AI plans aren&apos;t set up yet. They&apos;re coming soon, and you
+            can&apos;t buy one today. Hosting the tools yourself is free right now.
+          </p>
           <div className="blogs-grid" style={{ marginBottom: 48 }}>
             {PLANS.map((plan) => (
               <motion.article

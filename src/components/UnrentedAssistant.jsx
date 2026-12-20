@@ -195,7 +195,7 @@ export default function UnrentedAssistant() {
     } else if (lower.includes('pric') || lower.includes('cost') || lower.includes('free')) {
       reply = {
         role: 'bot',
-        text: 'All Unrented tools are $0/mo to self-host forever. Optional shared AI balance starts at $8/mo.',
+        text: 'All Unrented tools are $0/mo to self-host forever. A shared AI balance from $8/mo is coming soon.',
         actionLabel: 'VIEW PRICING ↗',
         actionRoute: '/pricing',
       }
