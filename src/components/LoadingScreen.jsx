@@ -62,13 +62,13 @@ export default function LoadingScreen() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              Unrented<sup className="loader-reg">®</sup>
+              Unrented
             </motion.div>
           </div>
 
           <div className="loader-bottom">
             <div className="loader-meta mono-label">
-              <span>LOADING OPEN TOOLS</span>
+              <span>LOADING</span>
               <span>{String(progress).padStart(3, '0')}%</span>
             </div>
             <div className="loader-track">

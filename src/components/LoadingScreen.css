@@ -67,13 +67,6 @@
   color: var(--bg-cream);
 }
 
-.loader-reg {
-  font-size: 0.2em;
-  vertical-align: top;
-  margin-left: 4px;
-  color: var(--accent-orange);
-}
-
 .loader-bottom {
   position: relative;
   z-index: 2;
