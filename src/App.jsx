@@ -5,6 +5,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import LoadingScreen from './components/LoadingScreen'
 import RouteTransition from './components/RouteTransition'
+import BackToTop from './components/BackToTop'
 import SubscribePopup from './components/SubscribePopup'
 import UnrentedAssistant from './components/UnrentedAssistant'
 import HomePage from './pages/HomePage'
@@ -50,6 +51,7 @@ export default function App() {
       <RouteTransition />
       <SubscribePopup />
       <UnrentedAssistant />
+      <BackToTop />
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.div

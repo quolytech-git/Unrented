@@ -1,0 +1,24 @@
+/* Bottom right, opposite the assistant. The alerts pop-up opens above it. */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 140;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background-color: var(--bg-black);
+  color: var(--bg-cream);
+  border: 1px solid var(--border-light-14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--ease-expo), border-color 0.2s ease, color 0.2s ease;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
