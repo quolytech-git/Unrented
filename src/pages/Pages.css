@@ -522,6 +522,7 @@
 }
 
 .legal-block {
+  scroll-margin-top: 110px;
   padding-top: 28px;
   border-top: 1px solid var(--border-dark-12);
 }
@@ -531,6 +532,45 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   margin-bottom: 12px;
+}
+
+.legal-block h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 28px 0 8px;
+}
+
+.legal-block p,
+.legal-block li {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.legal-block p + p,
+.legal-block ul + p {
+  margin-top: 12px;
+}
+
+.legal-block ul {
+  list-style: disc;
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+.legal-block li + li {
+  margin-top: 8px;
+}
+
+.legal-block p a,
+.privacy-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-note {
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 @media (max-width: 960px) {
