@@ -61,8 +61,9 @@ export default function LegalPage() {
               <li>
                 <strong>Project submissions.</strong> The name, handle,
                 repository link and project details you send. We use them to
-                review the project. If we approve it, they are published on
-                this website. Legal basis: our legitimate interest in running
+                review the project. If you are logged in, we link it to your
+                account so you can follow the review. If we approve it, the
+                project details are published on this website. Legal basis: our legitimate interest in running
                 the catalog you asked to join.
               </li>
               <li>

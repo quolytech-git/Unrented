@@ -14,6 +14,7 @@ import ServicesPage from './pages/ServicesPage'
 import StudioPage from './pages/StudioPage'
 import BlogsPage from './pages/BlogsPage'
 import ContactPage from './pages/ContactPage'
+import AccountPage from './pages/AccountPage'
 import LegalPage from './pages/LegalPage'
 import PricingPage from './pages/PricingPage'
 import BuildersPage from './pages/BuildersPage'
@@ -74,8 +75,9 @@ export default function App() {
             <Route path="/u/:handle" element={<BuilderProfilePage />} />
             <Route path="/developers" element={<DevelopersPage />} />
             <Route path="/support" element={<SupportPage />} />
-            <Route path="/login" element={<AuthPage />} />
-            <Route path="/signup" element={<AuthPage />} />
+            <Route path="/login" element={<AuthPage key="login" />} />
+            <Route path="/signup" element={<AuthPage key="signup" />} />
+            <Route path="/account" element={<AccountPage />} />
             <Route path="/submit" element={<SubmitProjectPage />} />
             <Route path="/apply" element={<SubmitProjectPage />} />
             <Route path="*" element={<HomePage />} />

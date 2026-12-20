@@ -1,7 +1,7 @@
 import { endpoint, submit } from '../api'
 import { useTools } from '../context/ToolsContext'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { StarburstIcon } from '../components/Navbar'
 import PrivacyNote from '../components/PrivacyNote'
@@ -44,7 +44,7 @@ export default function AuthPage() {
   const [handle, setHandle] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const { user: authed, setUser } = useTools()
+  const { user, setUser } = useTools()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -53,6 +53,8 @@ export default function AuthPage() {
     setPassword('')
     if (result) setUser(result.user)
   }
+
+  if (user) return <Navigate to="/account" replace />
 
   return (
     <main className="subpage">
@@ -97,154 +99,123 @@ export default function AuthPage() {
             </div>
 
             {/* Right Auth Form */}
-            {authed ? (
-              <motion.div
-                className="contact-success auth-card-box"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            <form className="contact-form auth-card-box" onSubmit={handleSubmit}>
+              <div className="auth-tabs" role="tablist" aria-label="Auth mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'login'}
+                  onClick={() => setMode('login')}
+                  className={`filter-pill mono-label ${
+                    mode === 'login' ? 'filter-pill--active' : ''
+                  }`}
+                >
+                  LOG IN
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={mode === 'signup'}
+                  onClick={() => setMode('signup')}
+                  className={`filter-pill mono-label ${
+                    mode === 'signup' ? 'filter-pill--active' : ''
+                  }`}
+                >
+                  SIGN UP
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => location.assign(endpoint + '?action=github')}
+                className="auth-github-btn mono-label"
               >
-                <span className="mono-label contact-success__tag">
-                  [ SIGNED IN ]
-                </span>
-                <h2 className="contact-success__title">
-                  Welcome back{authed.name ? `, ${authed.name}` : ''}.
-                </h2>
-                <p className="case-copy">
-                  Signed in as <strong>{authed.email}</strong>. You&apos;re ready to
-                  browse free tools or publish a repo.
-                </p>
-                <div className="work-filters">
-                  <ActionButton to="/work" variant="dark">
-                    BROWSE TOOLS
-                  </ActionButton>
-                  <ActionButton
-                    onClick={() => submit('logout').then(result => result && setUser(null))}
-                    variant="cream"
+                CONTINUE WITH GITHUB ↗
+              </button>
+
+              <button
+                type="button"
+                onClick={() => location.assign(endpoint + '?action=gitlab')}
+                className="auth-github-btn mono-label"
+              >
+                CONTINUE WITH GITLAB ↗
+              </button>
+
+              <button
+                type="button"
+                onClick={() => location.assign(endpoint + '?action=google')}
+                className="auth-github-btn mono-label"
+              >
+                Sign in with Google ↗
+              </button>
+              {authError && <p className="case-copy" role="alert">{authError}</p>}
+
+              <PrivacyNote>
+                By creating an account you agree to our{' '}
+                <Link to="/legal#terms">Terms of Use</Link>. How we use your data:
+              </PrivacyNote>
+              <div className="auth-divider mono-label">OR USE EMAIL</div>
+
+              <AnimatePresence mode="wait">
+                {mode === 'signup' && (
+                  <motion.div
+                    key="signup-fields"
+                    className="form-row"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.25 }}
                   >
-                    SIGN OUT
-                  </ActionButton>
-                </div>
-              </motion.div>
-            ) : (
-              <form className="contact-form auth-card-box" onSubmit={handleSubmit}>
-                <div className="auth-tabs" role="tablist" aria-label="Auth mode">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'login'}
-                    onClick={() => setMode('login')}
-                    className={`filter-pill mono-label ${
-                      mode === 'login' ? 'filter-pill--active' : ''
-                    }`}
-                  >
-                    LOG IN
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={mode === 'signup'}
-                    onClick={() => setMode('signup')}
-                    className={`filter-pill mono-label ${
-                      mode === 'signup' ? 'filter-pill--active' : ''
-                    }`}
-                  >
-                    SIGN UP
-                  </button>
-                </div>
+                    <label className="form-field">
+                      <span className="mono-label case-label">NAME *</span>
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Léa Marchetti"
+                      />
+                    </label>
+                    <label className="form-field">
+                      <span className="mono-label case-label">HANDLE *</span>
+                      <input
+                        type="text"
+                        required
+                        value={handle}
+                        onChange={(e) => setHandle(e.target.value)}
+                        placeholder="@handle"
+                      />
+                    </label>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                <button
-                  type="button"
-                  onClick={() => location.assign(endpoint + '?action=github')}
-                  className="auth-github-btn mono-label"
-                >
-                  CONTINUE WITH GITHUB ↗
-                </button>
+              <label className="form-field">
+                <span className="mono-label case-label">EMAIL *</span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                />
+              </label>
 
-                <button
-                  type="button"
-                  onClick={() => location.assign(endpoint + '?action=gitlab')}
-                  className="auth-github-btn mono-label"
-                >
-                  CONTINUE WITH GITLAB ↗
-                </button>
+              <label className="form-field">
+                <span className="mono-label case-label">PASSWORD *</span>
+                <input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                />
+              </label>
 
-                <button
-                  type="button"
-                  onClick={() => location.assign(endpoint + '?action=google')}
-                  className="auth-github-btn mono-label"
-                >
-                  Sign in with Google ↗
-                </button>
-                {authError && <p className="case-copy" role="alert">{authError}</p>}
-
-                <PrivacyNote>
-                  By creating an account you agree to our{' '}
-                  <Link to="/legal#terms">Terms of Use</Link>. How we use your data:
-                </PrivacyNote>
-                <div className="auth-divider mono-label">OR USE EMAIL</div>
-
-                <AnimatePresence mode="wait">
-                  {mode === 'signup' && (
-                    <motion.div
-                      key="signup-fields"
-                      className="form-row"
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      <label className="form-field">
-                        <span className="mono-label case-label">NAME *</span>
-                        <input
-                          type="text"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Léa Marchetti"
-                        />
-                      </label>
-                      <label className="form-field">
-                        <span className="mono-label case-label">HANDLE *</span>
-                        <input
-                          type="text"
-                          required
-                          value={handle}
-                          onChange={(e) => setHandle(e.target.value)}
-                          placeholder="@handle"
-                        />
-                      </label>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <label className="form-field">
-                  <span className="mono-label case-label">EMAIL *</span>
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span className="mono-label case-label">PASSWORD *</span>
-                  <input
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                  />
-                </label>
-
-                <ActionButton type="submit" variant="orange">
-                  {mode === 'login' ? 'LOG IN' : 'CREATE ACCOUNT'}
-                </ActionButton>
-              </form>
-            )}
+              <ActionButton type="submit" variant="orange">
+                {mode === 'login' ? 'LOG IN' : 'CREATE ACCOUNT'}
+              </ActionButton>
+            </form>
           </div>
         </div>
       </section>
